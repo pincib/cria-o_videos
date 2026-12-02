@@ -1,0 +1,145 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      font-family: "Inter", "Montserrat", sans-serif;
+    }
+
+    /* Pinciara Caption Band: strictly inside 9:16 cross-platform safe zone (x: 120..780, y <= 1248) */
+    .cap-slot {
+      position: absolute;
+      left: 120px;
+      top: 1105px;
+      width: 660px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cap-box {
+      background: rgba(5, 5, 5, 0.85);
+      border: 1.5px solid rgba(255, 187, 0, 0.36);
+      border-radius: 12px;
+      padding: 18px 24px;
+      color: #ffffff;
+      font-size: 31px;
+      font-weight: 600;
+      line-height: 1.24;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .hi {
+      color: #ffbb00;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <!-- GANCHO -->
+    <div id="c01" class="clip cap-slot" data-start="0.08" data-duration="3.3" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c01-in" class="cap-box">Vai alugar <span class="hi">loja, sala ou galpão</span> em Niterói?</div>
+    </div>
+    <div id="c02" class="clip cap-slot" data-start="3.42" data-duration="2.65" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c02-in" class="cap-box">Esses <span class="hi">3 descuidos no contrato</span> podem fazer</div>
+    </div>
+    <div id="c03" class="clip cap-slot" data-start="6.1" data-duration="2.15" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c03-in" class="cap-box">você pagar aluguel de <span class="hi">porta fechada</span>.</div>
+    </div>
+
+    <!-- ERRO 1 -->
+    <div id="c04" class="clip cap-slot" data-start="8.35" data-duration="2.9" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c04-in" class="cap-box"><span class="hi">Erro 1:</span> assinar antes de consultar a viabilidade</div>
+    </div>
+    <div id="c05" class="clip cap-slot" data-start="11.28" data-duration="2.65" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c05-in" class="cap-box">do seu <span class="hi">CNAE</span> naquele endereço.</div>
+    </div>
+    <div id="c06" class="clip cap-slot" data-start="14.0" data-duration="3.1" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c06-in" class="cap-box">Em Niterói, o <span class="hi">zoneamento</span> — e até a <span class="hi">convenção do prédio</span> —</div>
+    </div>
+    <div id="c07" class="clip cap-slot" data-start="17.15" data-duration="2.95" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c07-in" class="cap-box">pode impedir o <span class="hi">alvará</span> da sua atividade.</div>
+    </div>
+    <div id="c08" class="clip cap-slot" data-start="20.15" data-duration="3.4" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c08-in" class="cap-box">Checa isso <span class="hi">antes da assinatura</span>, não depois.</div>
+    </div>
+
+    <!-- ERRO 2 -->
+    <div id="c09" class="clip cap-slot" data-start="23.65" data-duration="3.1" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c09-in" class="cap-box"><span class="hi">Erro 2:</span> fechar conta olhando só o <span class="hi">aluguel</span>.</div>
+    </div>
+    <div id="c10" class="clip cap-slot" data-start="27.1" data-duration="3.5" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c10-in" class="cap-box">O que pesa no caixa é o <span class="hi">custo total de ocupação</span>:</div>
+    </div>
+    <div id="c11" class="clip cap-slot" data-start="30.65" data-duration="2.6" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c11-in" class="cap-box"><span class="hi">condomínio, IPTU</span> e <span class="hi">seguro incêndio</span> obrigatório</div>
+    </div>
+    <div id="c12" class="clip cap-slot" data-start="33.3" data-duration="2.65" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c12-in" class="cap-box">e o <span class="hi">índice de reajuste anual</span>.</div>
+    </div>
+    <div id="c13" class="clip cap-slot" data-start="36.0" data-duration="2.75" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c13-in" class="cap-box">Sem isso na ponta do lápis, a <span class="hi">margem some</span>.</div>
+    </div>
+
+    <!-- ERRO 3 -->
+    <div id="c14" class="clip cap-slot" data-start="38.88" data-duration="4.5" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c14-in" class="cap-box"><span class="hi">Erro 3:</span> fazer obra sem combinar <span class="hi">carência e benfeitorias</span> por escrito.</div>
+    </div>
+    <div id="c15" class="clip cap-slot" data-start="43.6" data-duration="2.0" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c15-in" class="cap-box">Quem paga a <span class="hi">reforma</span>?</div>
+    </div>
+    <div id="c16" class="clip cap-slot" data-start="45.62" data-duration="3.0" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c16-in" class="cap-box">Quantos dias de <span class="hi">carência</span> você tem enquanto quebra parede?</div>
+    </div>
+    <div id="c17" class="clip cap-slot" data-start="48.7" data-duration="2.9" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c17-in" class="cap-box">E o que fica no imóvel <span class="hi">quando sair</span>?</div>
+    </div>
+    <div id="c18" class="clip cap-slot" data-start="51.65" data-duration="2.9" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c18-in" class="cap-box">Tudo precisa estar na <span class="hi">vistoria e no contrato</span>.</div>
+    </div>
+
+    <!-- CTA -->
+    <div id="c19" class="clip cap-slot" data-start="54.68" data-duration="3.65" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c19-in" class="cap-box"><span class="hi">Salva esse vídeo</span> pra revisar antes da sua próxima visita.</div>
+    </div>
+    <div id="c20" class="clip cap-slot" data-start="58.4" data-duration="4.35" data-track-index="0" data-layout-allow-caption-zone>
+      <div id="c20-in" class="cap-box">Quer achar um ponto seguro em Niterói? Manda <span class="hi">PONTO</span> no direct.</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      ["#c01-in", 0.08, 3.3],
+      ["#c02-in", 3.42, 2.65],
+      ["#c03-in", 6.1, 2.15],
+      ["#c04-in", 8.35, 2.9],
+      ["#c05-in", 11.28, 2.65],
+      ["#c06-in", 14.0, 3.1],
+      ["#c07-in", 17.15, 2.95],
+      ["#c08-in", 20.15, 3.4],
+      ["#c09-in", 23.65, 3.1],
+      ["#c10-in", 27.1, 3.5],
+      ["#c11-in", 30.65, 2.6],
+      ["#c12-in", 33.3, 2.65],
+      ["#c13-in", 36.0, 2.75],
+      ["#c14-in", 38.88, 4.5],
+      ["#c15-in", 43.6, 2.0],
+      ["#c16-in", 45.62, 3.0],
+      ["#c17-in", 48.7, 2.9],
+      ["#c18-in", 51.65, 2.9],
+      ["#c19-in", 54.68, 3.65],
+      ["#c20-in", 58.4, 4.35],
+    ];
+
+    for (const [sel, start, dur] of cues) {
+      tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, start);
+      tl.fromTo(sel, { opacity: 1, y: 0 }, { opacity: 0, y: -6, duration: 0.12, ease: "power2.in", immediateRender: false }, start + dur - 0.14);
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

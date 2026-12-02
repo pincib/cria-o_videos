@@ -1,0 +1,453 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 885 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\avaliacao-imovel-blueprint\\compositions\\blueprint-stage.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 395 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\avaliacao-imovel-blueprint\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 92 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\avaliacao-imovel-blueprint\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\avaliacao-imovel-blueprint\\compositions\\hud-overlay.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 130,
+    "samples": [
+      7.222,
+      21.667,
+      36.111,
+      50.556,
+      65,
+      79.444,
+      93.889,
+      108.333,
+      122.778
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.13:1; WCAG AA requires 4.5:1.",
+        "text": "·",
+        "fg": "rgb(96,96,96)",
+        "bg": "rgb(11,11,11)",
+        "ratio": 3.13,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(121,121,121)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(2) > div > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 282.40625,
+          "y": 255,
+          "width": 12.25,
+          "height": 22
+        },
+        "time": 7.222,
+        "times": [
+          7.222
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.13:1; WCAG AA requires 4.5:1.",
+        "text": "·",
+        "fg": "rgb(96,96,96)",
+        "bg": "rgb(11,11,11)",
+        "ratio": 3.13,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(121,121,121)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(3) > div > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 282.40625,
+          "y": 255,
+          "width": 12.25,
+          "height": 22
+        },
+        "time": 36.111,
+        "times": [
+          36.111
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.13:1; WCAG AA requires 4.5:1.",
+        "text": "·",
+        "fg": "rgb(96,96,96)",
+        "bg": "rgb(11,11,11)",
+        "ratio": 3.13,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(121,121,121)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(4) > div > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 282.40625,
+          "y": 255,
+          "width": 12.25,
+          "height": 22
+        },
+        "time": 65,
+        "times": [
+          65
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.13:1; WCAG AA requires 4.5:1.",
+        "text": "·",
+        "fg": "rgb(96,96,96)",
+        "bg": "rgb(11,11,11)",
+        "ratio": 3.13,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(121,121,121)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(6) > div > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 282.40625,
+          "y": 255,
+          "width": 12.25,
+          "height": 22
+        },
+        "time": 93.889,
+        "times": [
+          93.889
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.13:1; WCAG AA requires 4.5:1.",
+        "text": "·",
+        "fg": "rgb(96,96,96)",
+        "bg": "rgb(11,11,11)",
+        "ratio": 3.13,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(121,121,121)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(8) > div > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 221.203125,
+          "y": 255,
+          "width": 12.25,
+          "height": 22
+        },
+        "time": 122.778,
+        "times": [
+          122.778
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      7.222,
+      36.111,
+      65,
+      93.889,
+      122.778
+    ],
+    "checked": 27,
+    "passed": 22
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 17 text elements stay under it for 0.5 s or more, the smallest \"*exemplo ilustrativo\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "*exemplo ilustrativo",
+        "selector": "#hud-b2-in > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 125.43,
+          "y": 294,
+          "width": 168,
+          "height": 16
+        },
+        "time": 6.728,
+        "times": [
+          6.728,
+          6.728,
+          6.728,
+          23.873,
+          23.873,
+          41.452,
+          41.452,
+          66.845,
+          66.845,
+          85.943,
+          85.943,
+          85.943,
+          107.212,
+          107.212,
+          117.629,
+          117.629,
+          117.629
+        ],
+        "fontPx": 12,
+        "floorPx": 28,
+        "seconds": 16.711,
+        "elements": [
+          {
+            "selector": "#hud-b2-in > div:nth-of-type(2)",
+            "text": "*exemplo ilustrativo",
+            "fontPx": 12,
+            "time": 6.728,
+            "seconds": 16.711
+          },
+          {
+            "selector": "#hud-b6-in > div:nth-of-type(2)",
+            "text": "*exemplo ilustrativo",
+            "fontPx": 12,
+            "time": 85.943,
+            "seconds": 20.835
+          },
+          {
+            "selector": "#hud-b2-in > div:nth-of-type(1)",
+            "text": "OFERTA × VALOR REAL",
+            "fontPx": 17,
+            "time": 6.728,
+            "seconds": 16.711
+          },
+          {
+            "selector": "#hud-b2-in > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "PRANCHA 01",
+            "fontPx": 17,
+            "time": 6.728,
+            "seconds": 16.711
+          },
+          {
+            "selector": "#hud-b3-in",
+            "text": "BASE TÉCNICA · NBR 14653",
+            "fontPx": 17,
+            "time": 23.873,
+            "seconds": 17.145
+          },
+          {
+            "selector": "#hud-b3-in > span:nth-of-type(1)",
+            "text": "PRANCHA 02",
+            "fontPx": 17,
+            "time": 23.873,
+            "seconds": 17.145
+          },
+          {
+            "selector": "#hud-b4-in",
+            "text": "MÉTODO COMPARATIVO · HOMOGENEIZAÇÃO",
+            "fontPx": 17,
+            "time": 41.452,
+            "seconds": 24.959
+          },
+          {
+            "selector": "#hud-b4-in > span:nth-of-type(1)",
+            "text": "PRANCHA 03",
+            "fontPx": 17,
+            "time": 41.452,
+            "seconds": 24.959
+          },
+          {
+            "selector": "#hud-b5-in",
+            "text": "DOCUMENTAÇÃO & LIQUIDEZ",
+            "fontPx": 17,
+            "time": 66.845,
+            "seconds": 18.664
+          },
+          {
+            "selector": "#hud-b5-in > span:nth-of-type(1)",
+            "text": "PRANCHA 04",
+            "fontPx": 17,
+            "time": 66.845,
+            "seconds": 18.664
+          },
+          {
+            "selector": "#hud-b6-in > div:nth-of-type(1)",
+            "text": "FAIXA TÉCNICA DE VALOR",
+            "fontPx": 17,
+            "time": 85.943,
+            "seconds": 20.835
+          },
+          {
+            "selector": "#hud-b6-in > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "PRANCHA 05",
+            "fontPx": 17,
+            "time": 85.943,
+            "seconds": 20.835
+          },
+          {
+            "selector": "#hud-b7-in",
+            "text": "DADO REAL · MELHOR DECISÃO",
+            "fontPx": 17,
+            "time": 107.212,
+            "seconds": 9.983
+          },
+          {
+            "selector": "#hud-b7-in > span:nth-of-type(1)",
+            "text": "PRANCHA 06",
+            "fontPx": 17,
+            "time": 107.212,
+            "seconds": 9.983
+          },
+          {
+            "selector": "#hud-b8-in",
+            "text": "DIRECT:",
+            "fontPx": 17,
+            "time": 117.629,
+            "seconds": 9.116
+          },
+          {
+            "selector": "#hud-b8-in > span:nth-of-type(1)",
+            "text": "SALVA",
+            "fontPx": 17,
+            "time": 117.629,
+            "seconds": 9.116
+          },
+          {
+            "selector": "#hud-b8-in > span:nth-of-type(3)",
+            "text": "VALOR",
+            "fontPx": 17,
+            "time": 117.629,
+            "seconds": 9.116
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.21699999999999875,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "version": 1,
+  "historyId": "bc63b9d0-ad65-4c70-bb87-d29c4f872e69",
+  "currentRevision": "a19fe123-e778-4c79-b875-57111bd13333",
+  "pendingChanges": false,
+  "files": {
+    "assets/logo-pinciara.svg": {
+      "hash": "7d9f9faa2c6aa1e3e1f72c774636a2f1f2bd7da37f54fcf7055b646aca3ff941",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\7d\\7d9f9faa2c6aa1e3e1f72c774636a2f1f2bd7da37f54fcf7055b646aca3ff941"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "4c5ae80334a794e25b6f084b1d733fed306eb55d3302899bbf2c0c5ccb7ba298",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\4c\\4c5ae80334a794e25b6f084b1d733fed306eb55d3302899bbf2c0c5ccb7ba298"
+    },
+    "meta.json": {
+      "hash": "3adbf0f34a695a9e5f6ad66071d46e05b4c99ad24f83a2a0af898cddd8c697af",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\3a\\3adbf0f34a695a9e5f6ad66071d46e05b4c99ad24f83a2a0af898cddd8c697af"
+    },
+    "package.json": {
+      "hash": "a694d70a6bfc91ec8e8ae8366a9848740da7c3dad05166da0aabe3049a891b88",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\a6\\a694d70a6bfc91ec8e8ae8366a9848740da7c3dad05166da0aabe3049a891b88"
+    },
+    "assets/voz/c1.mp3": {
+      "hash": "afc454ed13cda2ff5b108edae0551400d300bbe2b621facf2516bb185e8230d7",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\af\\afc454ed13cda2ff5b108edae0551400d300bbe2b621facf2516bb185e8230d7"
+    },
+    "assets/voz/c1.srt": {
+      "hash": "79d4687aa458452c0bcbd2e26c6c8c77ccec3ba94c794c1fc36fd05a1a73f3af",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\79\\79d4687aa458452c0bcbd2e26c6c8c77ccec3ba94c794c1fc36fd05a1a73f3af"
+    },
+    "assets/voz/c2.mp3": {
+      "hash": "3e75dbc4b8a17879002b6b9575004db02fe182121cba0809e81f7b520a8f2032",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\3e\\3e75dbc4b8a17879002b6b9575004db02fe182121cba0809e81f7b520a8f2032"
+    },
+    "assets/voz/c2.srt": {
+      "hash": "c2d8d637142f51441d97c8ce331f8c5cca0452f0ab1b551ce2399b7b7989d5c6",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\c2\\c2d8d637142f51441d97c8ce331f8c5cca0452f0ab1b551ce2399b7b7989d5c6"
+    },
+    "assets/voz/c3.mp3": {
+      "hash": "ae0ce3b5effcd5d4229b819c5bc269a1ad0dcf8b48e941ab1ebea6cc189e9b15",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\ae\\ae0ce3b5effcd5d4229b819c5bc269a1ad0dcf8b48e941ab1ebea6cc189e9b15"
+    },
+    "assets/voz/c3.srt": {
+      "hash": "76221be7b8d5f2bf9d7f1f9a61467dadf7a02148a3cd593dced2aa8294ce981f",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\76\\76221be7b8d5f2bf9d7f1f9a61467dadf7a02148a3cd593dced2aa8294ce981f"
+    },
+    "assets/voz/c4.mp3": {
+      "hash": "3002aee22cb87bb34a42a2656060d96f9e15a70cf28e671ba1638f731b90979d",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\30\\3002aee22cb87bb34a42a2656060d96f9e15a70cf28e671ba1638f731b90979d"
+    },
+    "assets/voz/c4.srt": {
+      "hash": "805c00444deed0bb872cda7302142d03eb8adfd80cd6d330ff7596c745bb5d98",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\80\\805c00444deed0bb872cda7302142d03eb8adfd80cd6d330ff7596c745bb5d98"
+    },
+    "assets/voz/c5.mp3": {
+      "hash": "acf453893894c2a5cdabc0c323f335265ceacb829681e07d7ddef149f5636f8f",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\ac\\acf453893894c2a5cdabc0c323f335265ceacb829681e07d7ddef149f5636f8f"
+    },
+    "assets/voz/c5.srt": {
+      "hash": "8a08a97f9bd27ac0db8c0f7e6f3f46eb771037fe39a41ebd012a1391853489bf",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\8a\\8a08a97f9bd27ac0db8c0f7e6f3f46eb771037fe39a41ebd012a1391853489bf"
+    },
+    "assets/voz/c6.mp3": {
+      "hash": "ea6917414507fd2c32ad88b6c90cd037bd0cda028ab412374509b3297d73b50d",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\ea\\ea6917414507fd2c32ad88b6c90cd037bd0cda028ab412374509b3297d73b50d"
+    },
+    "assets/voz/c6.srt": {
+      "hash": "9460af9e56ae60b7cc6ed5eeba7a91f133f6eb529e66ef848b26384e7d9b5a26",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\94\\9460af9e56ae60b7cc6ed5eeba7a91f133f6eb529e66ef848b26384e7d9b5a26"
+    },
+    "assets/voz/c7.mp3": {
+      "hash": "abe7c863e7d3d3d347a909b9062cce25a8c3cf5ef59b1c78f6941274f25d51fd",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\ab\\abe7c863e7d3d3d347a909b9062cce25a8c3cf5ef59b1c78f6941274f25d51fd"
+    },
+    "assets/voz/c7.srt": {
+      "hash": "384f975d7e7164ab7a5ba67942b875f507cd5b8cfdb6f255829ec15a8e8d0c7d",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\38\\384f975d7e7164ab7a5ba67942b875f507cd5b8cfdb6f255829ec15a8e8d0c7d"
+    },
+    "assets/voz/c8.mp3": {
+      "hash": "c490848a7e96fbeb1ab36a4abb6fbdef557a59fced909374b7a03d7cbf584a90",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\c4\\c490848a7e96fbeb1ab36a4abb6fbdef557a59fced909374b7a03d7cbf584a90"
+    },
+    "assets/voz/c8.srt": {
+      "hash": "a9674705f607c20b42a5c2cddf71285a8b79a9466a20c41b54db5841ca352e13",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\a9\\a9674705f607c20b42a5c2cddf71285a8b79a9466a20c41b54db5841ca352e13"
+    },
+    "gerar_voz.py": {
+      "hash": "1f5f4a6fc2fece5064abf4bd15fae3f7d88063fb169d01a6a6ce432e3103351d",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\1f\\1f5f4a6fc2fece5064abf4bd15fae3f7d88063fb169d01a6a6ce432e3103351d"
+    }
+  },
+  "revisions": {
+    "dd638f41-5356-4b4f-adc3-8ec470a14aa0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796235840806,
+      "endedAt": 1796235840808,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\0d\\0dcfa78de18db36830b52027a3ebadf83995364d1bed9b22845674020ad85b0d",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\22\\227a704a55f6f2215576eb1845c7de44d54c5c458315707f75000458b86796fe"
+        }
+      }
+    },
+    "bbf6a0ea-f4d0-4170-9035-ef0d11a30618": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796235968525,
+      "endedAt": 1796235969042,
+      "files": {
+        "assets/voz/c1.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\af\\afc454ed13cda2ff5b108edae0551400d300bbe2b621facf2516bb185e8230d7"
+        },
+        "assets/voz/c1.srt": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\79\\79d4687aa458452c0bcbd2e26c6c8c77ccec3ba94c794c1fc36fd05a1a73f3af"
+        },
+        "assets/voz/c2.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\3e\\3e75dbc4b8a17879002b6b9575004db02fe182121cba0809e81f7b520a8f2032"
+        },
+        "assets/voz/c2.srt": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\c2\\c2d8d637142f51441d97c8ce331f8c5cca0452f0ab1b551ce2399b7b7989d5c6"
+        },
+        "assets/voz/c3.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\ae\\ae0ce3b5effcd5d4229b819c5bc269a1ad0dcf8b48e941ab1ebea6cc189e9b15"
+        },
+        "assets/voz/c3.srt": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\76\\76221be7b8d5f2bf9d7f1f9a61467dadf7a02148a3cd593dced2aa8294ce981f"
+        },
+        "assets/voz/c4.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\30\\3002aee22cb87bb34a42a2656060d96f9e15a70cf28e671ba1638f731b90979d"
+        },
+        "assets/voz/c4.srt": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\80\\805c00444deed0bb872cda7302142d03eb8adfd80cd6d330ff7596c745bb5d98"
+        },
+        "assets/voz/c5.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\ac\\acf453893894c2a5cdabc0c323f335265ceacb829681e07d7ddef149f5636f8f"
+        },
+        "assets/voz/c5.srt": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\8a\\8a08a97f9bd27ac0db8c0f7e6f3f46eb771037fe39a41ebd012a1391853489bf"
+        },
+        "assets/voz/c6.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\ea\\ea6917414507fd2c32ad88b6c90cd037bd0cda028ab412374509b3297d73b50d"
+        },
+        "assets/voz/c6.srt": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\94\\9460af9e56ae60b7cc6ed5eeba7a91f133f6eb529e66ef848b26384e7d9b5a26"
+        },
+        "assets/voz/c7.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\ab\\abe7c863e7d3d3d347a909b9062cce25a8c3cf5ef59b1c78f6941274f25d51fd"
+        },
+        "assets/voz/c7.srt": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\38\\384f975d7e7164ab7a5ba67942b875f507cd5b8cfdb6f255829ec15a8e8d0c7d"
+        },
+        "assets/voz/c8.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\c4\\c490848a7e96fbeb1ab36a4abb6fbdef557a59fced909374b7a03d7cbf584a90"
+        },
+        "assets/voz/c8.srt": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\a9\\a9674705f607c20b42a5c2cddf71285a8b79a9466a20c41b54db5841ca352e13"
+        },
+        "gerar_voz.py": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\1f\\1f5f4a6fc2fece5064abf4bd15fae3f7d88063fb169d01a6a6ce432e3103351d"
+        },
+        "index.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\22\\227a704a55f6f2215576eb1845c7de44d54c5c458315707f75000458b86796fe",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\d5\\d5a96a27679c160fc57811edf3c968eeee09228f0947a3daf48c6e63b4e11c4d"
+        }
+      }
+    },
+    "a19fe123-e778-4c79-b875-57111bd13333": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796235994478,
+      "endedAt": 1796235994482,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\d5\\d5a96a27679c160fc57811edf3c968eeee09228f0947a3daf48c6e63b4e11c4d",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\bc63b9d0-ad65-4c70-bb87-d29c4f872e69\\blobs\\4c\\4c5ae80334a794e25b6f084b1d733fed306eb55d3302899bbf2c0c5ccb7ba298"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "a19fe123-e778-4c79-b875-57111bd13333",
+      "id": "e83b9349-3f7c-4cd1-853a-7af4e6fa6291"
+    },
+    "revisions": {
+      "bbf6a0ea-f4d0-4170-9035-ef0d11a30618": [
+        {
+          "id": "485deb2a-f592-47eb-a5e7-01544ca51efb",
+          "scope": "project",
+          "report": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\checks\\485deb2a-f592-47eb-a5e7-01544ca51efb.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796235984518,
+          "contentHash": "98f847bfd0ecfb10787b1316538c39a7d05af874d94cdeb6dad1fcdc68cfa854",
+          "revision": "bbf6a0ea-f4d0-4170-9035-ef0d11a30618",
+          "inputFingerprint": "8fb406037ebff10c34f2c3428db5355fd799350529b3dcdff46a1c719448bce0",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "a19fe123-e778-4c79-b875-57111bd13333": [
+        {
+          "id": "e83b9349-3f7c-4cd1-853a-7af4e6fa6291",
+          "scope": "project",
+          "report": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\checks\\e83b9349-3f7c-4cd1-853a-7af4e6fa6291.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796236010893,
+          "contentHash": "5441fb931f29347b1dd149bd5f1bc5b38a1591db76aeba58dd5d79ce2eb7c201",
+          "revision": "a19fe123-e778-4c79-b875-57111bd13333",
+          "inputFingerprint": "cf0e569c1b06e81641517793d8ba953239e53d6ef88117326b3bf190156bb037",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "d254e3cb-4852-496a-8074-58e1f4c23494",
+        "scope": "project",
+        "report": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\checks\\d254e3cb-4852-496a-8074-58e1f4c23494.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796235798056,
+        "contentHash": "889a05f0be7e8029d6c5e66a954eacef6c5fbfb097b6d2feee0c128bef87420a",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "dd638f41-5356-4b4f-adc3-8ec470a14aa0",
+      "id": "a8d203cf-b16c-4121-9305-643a5723fd56-3"
+    },
+    "revisions": {
+      "dd638f41-5356-4b4f-adc3-8ec470a14aa0": [
+        {
+          "scope": "full",
+          "id": "a8d203cf-b16c-4121-9305-643a5723fd56-0",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\dd230534-e8b8-46bb-80f0-094a52b07321\\frame-00-at-4s.png",
+          "time": 4,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796235846743,
+          "contentHash": "3a5888cbbb5723dde988852c748184cc772741c7631901279b56d26ce8c90bbd",
+          "revision": "dd638f41-5356-4b4f-adc3-8ec470a14aa0",
+          "inputFingerprint": "9c821e82819dedc5411576045a25e66c4ac182a4045aa2ebbabedcaa3a4c4bce",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8d203cf-b16c-4121-9305-643a5723fd56-1",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\dd230534-e8b8-46bb-80f0-094a52b07321\\frame-01-at-15s.png",
+          "time": 15,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796235846744,
+          "contentHash": "da1305b24662ca0f23e47123179d49e17915ea2ad3ed8d4e37cb2e55c63d10f7",
+          "revision": "dd638f41-5356-4b4f-adc3-8ec470a14aa0",
+          "inputFingerprint": "9c821e82819dedc5411576045a25e66c4ac182a4045aa2ebbabedcaa3a4c4bce",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8d203cf-b16c-4121-9305-643a5723fd56-2",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\dd230534-e8b8-46bb-80f0-094a52b07321\\frame-02-at-46s.png",
+          "time": 46,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796235846745,
+          "contentHash": "eeb1fea25974b15e72965534ba08be4af311daa60a28a97248474f3daebd95ee",
+          "revision": "dd638f41-5356-4b4f-adc3-8ec470a14aa0",
+          "inputFingerprint": "9c821e82819dedc5411576045a25e66c4ac182a4045aa2ebbabedcaa3a4c4bce",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8d203cf-b16c-4121-9305-643a5723fd56-3",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\dd230534-e8b8-46bb-80f0-094a52b07321\\frame-03-at-109.75s.png",
+          "time": 109.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796235846747,
+          "contentHash": "c4a859499b5bbf4abc8ca21a7b7bf111c017d6d7d12ba631e0edd15e533c3cf2",
+          "revision": "dd638f41-5356-4b4f-adc3-8ec470a14aa0",
+          "inputFingerprint": "9c821e82819dedc5411576045a25e66c4ac182a4045aa2ebbabedcaa3a4c4bce",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-0",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-00-at-4s.png",
+        "time": 4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823275,
+        "contentHash": "2a2a5253339ecc84d6749a26cc97ed6938148b19184cb9927105e76dd672526e",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-1",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-01-at-15s.png",
+        "time": 15,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823275,
+        "contentHash": "b8e6bda218648ea87a887c12f4371ebd431e8cc6e2a82cc61b5ed9e322e426e7",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-2",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-02-at-30s.png",
+        "time": 30,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823275,
+        "contentHash": "9d9e49342eb60f5ec0cee7493ce0feee3a1c861dc1e02db1a323bd74825d7c82",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-3",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-03-at-50s.png",
+        "time": 50,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823276,
+        "contentHash": "8854d39195ef66af672e0db14d1883eaec1f19c15407a3f68c259847506506ca",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-4",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-04-at-72s.png",
+        "time": 72,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823276,
+        "contentHash": "d20967fd44028a2b9443e3544cb60e124e51656eee6b85216b0c898ffb93bb21",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-5",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-05-at-82s.png",
+        "time": 82,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823277,
+        "contentHash": "350108fb9606920014aeaa9528d58055f2cc16ef6e489a39cd109ddda06f8c25",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-6",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-06-at-97s.png",
+        "time": 97,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823277,
+        "contentHash": "36a62d9d1a2753638bb5124767b4034f91086bf0e3d833dbd2d0dc1e52dfcdc6",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-7",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-07-at-103s.png",
+        "time": 103,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823278,
+        "contentHash": "18086f94d80d56ab8af7a42d85de21b0046eb8c5e9094ff5f5b6ee985c90cd5e",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-8",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-08-at-108s.png",
+        "time": 108,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823278,
+        "contentHash": "c4a859499b5bbf4abc8ca21a7b7bf111c017d6d7d12ba631e0edd15e533c3cf2",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "73e3ca9f-8646-43e8-8858-9c893d364453-9",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\CLAUDE\\avaliacao-imovel-blueprint\\.hyperframes\\artifacts\\snapshots\\eea809cf-576e-4b04-b06a-25d579fea8b7\\frame-09-at-109.75s.png",
+        "time": 109.75,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796235823279,
+        "contentHash": "c4a859499b5bbf4abc8ca21a7b7bf111c017d6d7d12ba631e0edd15e533c3cf2",
+        "revision": null,
+        "inputFingerprint": "d9e514751fade7d6efb736e3b68ec76acb2822c9910f0edf80a0d6928cf5b546",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}

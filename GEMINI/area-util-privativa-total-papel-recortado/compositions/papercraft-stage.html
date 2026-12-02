@@ -1,0 +1,1668 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Montserrat", "Inter", sans-serif;
+      background: #f6f3ec;
+    }
+
+    /* Warm Canson Cotton Drafting Table Background */
+    .drafting-table {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 26% 18%, rgba(255, 252, 245, 0.92) 0%, rgba(246, 243, 236, 0.96) 55%, #eae4d7 100%);
+    }
+
+    .paper-grain-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0.34;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .drafting-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(51, 51, 51, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(51, 51, 51, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(51, 51, 51, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(51, 51, 51, 0.04) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      opacity: 0.9;
+    }
+
+    /* Subtle architectural crop marks on drafting board */
+    .board-marks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+
+    /* Continuous Panning World (Main Blueprint @ x=0, Price Trap @ x=1080) */
+    .board-world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2160px;
+      height: 1920px;
+    }
+
+    /* ============================================================
+       PANEL A: MAIN ARCHITECTURAL BLUEPRINT STAGE (x: 0..1080)
+       Safe zone: top 220, bottom 380, left 60, right 140
+       Visual center: x = 500px, y = 840px
+       ============================================================ */
+    .blueprint-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1400px;
+    }
+
+    .camera-rig {
+      position: absolute;
+      left: 500px;
+      top: 840px;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    /* Common Area Stone Ring (Block 5) */
+    .common-ring {
+      position: absolute;
+      left: -455px;
+      top: -420px;
+      width: 910px;
+      height: 840px;
+    }
+
+    .common-tile {
+      position: absolute;
+      background: linear-gradient(145deg, #ece8e0 0%, #ded9ce 100%);
+      border: 2px solid #d46e00;
+      border-radius: 6px;
+      box-shadow:
+        6px 10px 18px rgba(34, 28, 20, 0.16),
+        1px 2px 0 rgba(255, 255, 255, 0.72) inset,
+        -1px -2px 0 rgba(140, 128, 110, 0.25) inset;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #333333;
+      padding: 10px 12px;
+    }
+
+    .common-tile-label {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #333333;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Index Divider Tabs along top of blueprint (Block 2+) */
+    .tabs-bar {
+      position: absolute;
+      left: -270px;
+      top: -318px;
+      width: 540px;
+      height: 62px;
+      display: flex;
+      gap: 10px;
+      z-index: 4;
+    }
+
+    .paper-tab {
+      flex: 1;
+      height: 58px;
+      border-radius: 10px 10px 2px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        4px 6px 14px rgba(34, 28, 20, 0.18),
+        0 1px 0 rgba(255, 255, 255, 0.5) inset;
+      border: 1.5px solid rgba(51, 51, 51, 0.15);
+    }
+
+    .tab-util {
+      background: linear-gradient(135deg, #ffd04d 0%, #ffbb00 55%, #e69d00 100%);
+      color: #1c1812;
+    }
+
+    .tab-priv {
+      background: linear-gradient(145deg, #424242 0%, #2c2c2c 100%);
+      color: #ffffff;
+    }
+
+    .tab-total {
+      background: linear-gradient(145deg, #eae6de 0%, #d8d3c8 100%);
+      color: #2c2c2c;
+      border-color: #d46e00;
+    }
+
+    .tab-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      opacity: 0.78;
+    }
+
+    .tab-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    /* The 3 Stacked 2.5D Papercraft Layers Container */
+    .layers-stack {
+      position: absolute;
+      left: -290px;
+      top: -260px;
+      width: 580px;
+      height: 520px;
+      transform-style: preserve-3d;
+    }
+
+    /* Layer 1 (Bottom): Stone-Grey Total Footprint Sheet (110 m²) */
+    .layer-total-sheet {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 580px;
+      height: 520px;
+      background: linear-gradient(155deg, #ece8df 0%, #dfd9cd 100%);
+      border: 2.5px dashed rgba(212, 110, 0, 0.75);
+      border-radius: 6px;
+      box-shadow:
+        14px 22px 34px rgba(34, 28, 20, 0.22),
+        2px 2px 0 rgba(255, 255, 255, 0.7) inset;
+    }
+
+    .total-corner-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #6b5f4f;
+    }
+
+    /* Layer 2 (Middle): Graphite Cardstock Private Walls (82 m²) */
+    .layer-priv-sheet {
+      position: absolute;
+      left: 52px;
+      top: 48px;
+      width: 476px;
+      height: 410px;
+      transform-style: preserve-3d;
+    }
+
+    .graphite-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 404px;
+      height: 410px;
+      background: linear-gradient(145deg, #3c3c3c 0%, #272727 100%);
+      border-radius: 4px;
+      box-shadow:
+        12px 18px 28px rgba(18, 15, 10, 0.34),
+        1px 1px 0 rgba(255, 255, 255, 0.16) inset,
+        -3px -3px 0 rgba(0, 0, 0, 0.35) inset;
+    }
+
+    /* Folding Paper Balcony Flap (Block 4b) */
+    .balcony-flap {
+      position: absolute;
+      left: 404px;
+      top: 42px;
+      width: 78px;
+      height: 230px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #2d2d2d 0%, #3d3d3d 14%, #484848 100%);
+      border: 2px solid #ffbb00;
+      border-left: 2px dashed rgba(255, 187, 0, 0.85);
+      border-radius: 0 6px 6px 0;
+      box-shadow:
+        10px 14px 22px rgba(18, 15, 10, 0.28),
+        inset 10px 0 14px rgba(0, 0, 0, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .balcony-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #ffbb00;
+    }
+
+    /* Layer 3 (Top): Brushed Gold Foil Usable Interior Floor (72 m²) */
+    .layer-util-sheet {
+      position: absolute;
+      left: 74px;
+      top: 70px;
+      width: 360px;
+      height: 366px;
+      border-radius: 3px;
+      background:
+        linear-gradient(132deg, #ffd85c 0%, #ffbb00 38%, #eca300 72%, #d46e00 100%);
+      box-shadow:
+        8px 12px 22px rgba(24, 18, 10, 0.26),
+        1px 1px 0 rgba(255, 255, 255, 0.65) inset,
+        -1px -1px 0 rgba(140, 74, 0, 0.35) inset;
+      overflow: hidden;
+    }
+
+    /* Subtle brushed metallic foil texture lines */
+    .foil-sheen {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.08) 0px,
+        rgba(255, 255, 255, 0.08) 2px,
+        transparent 2px,
+        transparent 7px
+      );
+      pointer-events: none;
+    }
+
+    /* Architectural SVG inside Gold Sheet (Interior Rooms + White Cut-Paper Furniture) */
+    .floorplan-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Paper Architect's Scale Ruler (Escalímetro) */
+    .scale-ruler {
+      position: absolute;
+      left: 62px;
+      top: 238px;
+      width: 384px;
+      height: 44px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f1ece1 100%);
+      border: 1.5px solid #333333;
+      border-radius: 3px;
+      box-shadow: 6px 10px 18px rgba(34, 28, 20, 0.26);
+      z-index: 12;
+      overflow: hidden;
+    }
+
+    /* Detachable Garage / Deposit Accessory Card (Block 4b) */
+    .accessory-card {
+      position: absolute;
+      left: 336px;
+      top: 484px;
+      width: 244px;
+      padding: 12px 16px;
+      background: linear-gradient(145deg, #3a3a3a 0%, #262626 100%);
+      border: 2px solid #ffbb00;
+      border-radius: 6px;
+      box-shadow: 8px 12px 22px rgba(20, 16, 10, 0.28);
+      color: #ffffff;
+      z-index: 10;
+    }
+
+    .accessory-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffbb00;
+    }
+
+    .accessory-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e8e4dc;
+      margin-top: 2px;
+    }
+
+    /* Rubber Stamp: MATRÍCULA · NBR 12721 */
+    .matricula-stamp {
+      position: absolute;
+      left: -260px;
+      top: 224px;
+      padding: 10px 18px;
+      border: 3px solid #b55400;
+      border-radius: 6px;
+      background: rgba(246, 243, 236, 0.92);
+      box-shadow: 4px 6px 14px rgba(34, 28, 20, 0.16);
+      color: #8f4200;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .stamp-main {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .stamp-sub {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    /* Gold Foil Fração Ideal Slice (Block 5b — sits cleanly in top-right band above common tiles) */
+    .fracao-slice {
+      position: absolute;
+      left: 110px;
+      top: -555px;
+      width: 245px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #ffd452 0%, #ffbb00 60%, #d46e00 100%);
+      border: 2px solid #333333;
+      border-radius: 8px;
+      box-shadow: 10px 16px 26px rgba(34, 28, 20, 0.28);
+      color: #1a1610;
+      text-align: center;
+      z-index: 16;
+    }
+
+    .fracao-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .fracao-val {
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    /* Active Area Counter Badge (Paper Sticker — cleanly above tabs, zero floorplan overlap) */
+    .area-badge {
+      position: absolute;
+      left: -275px;
+      top: -458px;
+      width: 210px;
+      padding: 12px 16px;
+      background: #fffdf8;
+      border: 2px solid #333333;
+      border-left: 7px solid #ffbb00;
+      border-radius: 5px;
+      box-shadow: 8px 14px 24px rgba(24, 18, 10, 0.22);
+      z-index: 18;
+    }
+
+    .badge-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #6b6358;
+      text-transform: uppercase;
+    }
+
+    .badge-num {
+      font-size: 40px;
+      font-weight: 900;
+      color: #1c1a17;
+      line-height: 1.05;
+      margin-top: 2px;
+    }
+
+    .badge-note {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8c7b65;
+      margin-top: 4px;
+    }
+
+    /* Hook Listing Flyer (Block 1: Frame 0 Alive!) */
+    .hook-flyer {
+      position: absolute;
+      left: -255px;
+      top: -215px;
+      width: 510px;
+      height: 410px;
+      background: linear-gradient(160deg, #fffefb 0%, #f5efe3 100%);
+      border: 2px solid #333333;
+      border-radius: 6px;
+      box-shadow:
+        18px 28px 42px rgba(24, 18, 10, 0.28),
+        1px 1px 0 #ffffff inset;
+      padding: 34px 36px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flyer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e4ddd0;
+      padding-bottom: 14px;
+    }
+
+    .flyer-tag {
+      background: #333333;
+      color: #ffbb00;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 6px 14px;
+      border-radius: 3px;
+    }
+
+    .flyer-ref {
+      font-size: 14px;
+      font-weight: 700;
+      color: #7c7366;
+      letter-spacing: 0.08em;
+    }
+
+    .flyer-big {
+      font-size: 76px;
+      font-weight: 900;
+      color: #1d1b18;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .flyer-big span {
+      color: #d46e00;
+    }
+
+    .flyer-sub {
+      font-size: 22px;
+      font-weight: 700;
+      color: #4a453e;
+      margin-top: 8px;
+    }
+
+    .flyer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px dashed #c8bfb0;
+      padding-top: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #6b6358;
+    }
+
+    /* Exploded Stack Callouts (Block 7 — elevated in Z so 3D layers never intersect) */
+    .stack-callouts {
+      position: absolute;
+      left: -340px;
+      top: -360px;
+      width: 820px;
+      height: 760px;
+      pointer-events: none;
+      z-index: 35;
+      transform: translateZ(260px);
+    }
+
+    .stack-pill {
+      position: absolute;
+      padding: 11px 18px;
+      border-radius: 5px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 8px 12px 22px rgba(24, 18, 10, 0.24);
+      white-space: nowrap;
+    }
+
+    .pill-util {
+      right: 18px;
+      top: 115px;
+      background: linear-gradient(135deg, #ffd452 0%, #ffbb00 100%);
+      color: #1a1610;
+      border: 2px solid #333333;
+    }
+
+    .pill-priv {
+      right: 18px;
+      top: 265px;
+      background: #2f2f2f;
+      color: #ffffff;
+      border: 2px solid #ffbb00;
+    }
+
+    .pill-total {
+      right: 18px;
+      top: 415px;
+      background: #e6e1d7;
+      color: #2b2722;
+      border: 2px solid #d46e00;
+    }
+
+    .summary-ribbon {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      background: #333333;
+      color: #ffbb00;
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 8px 12px 24px rgba(20, 16, 10, 0.28);
+      white-space: nowrap;
+    }
+
+    /* Architectural Folder CTA (Block 8) */
+    .cta-folio {
+      position: absolute;
+      left: -275px;
+      top: -270px;
+      width: 550px;
+      height: 460px;
+      background: linear-gradient(155deg, #fffdf8 0%, #efe9dc 100%);
+      border: 2.5px solid #333333;
+      border-radius: 10px;
+      box-shadow:
+        20px 30px 46px rgba(24, 18, 10, 0.28),
+        inset 16px 0 24px rgba(51, 51, 51, 0.06);
+      z-index: 28;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .folio-spine {
+      position: absolute;
+      left: 26px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(51, 51, 51, 0.2);
+    }
+
+    .folio-band {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52px;
+      height: 54px;
+      background: linear-gradient(135deg, #ffd04d 0%, #ffbb00 60%, #d46e00 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #1c1812;
+      box-shadow: 0 6px 14px rgba(24, 18, 10, 0.18);
+    }
+
+    .folio-title {
+      font-size: 38px;
+      font-weight: 900;
+      color: #22201d;
+      line-height: 1.15;
+      margin-top: 52px;
+    }
+
+    .folio-metrics {
+      display: flex;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .folio-chip {
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .cta-action-tag {
+      position: absolute;
+      left: -305px;
+      top: 224px;
+      width: 610px;
+      padding: 18px 24px;
+      background: #222222;
+      border: 2.5px solid #ffbb00;
+      border-radius: 8px;
+      box-shadow: 10px 16px 28px rgba(20, 16, 10, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 29;
+    }
+
+    .cta-save {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .cta-direct {
+      background: linear-gradient(135deg, #ffd04d 0%, #ffbb00 100%);
+      color: #17140f;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       PANEL B: PRICE PER M² TRAP COMPARISON SHEET (x: 1080..2160)
+       Safe zone respected: content x within [1140..1990], y [340..1300]
+       ============================================================ */
+    .trap-stage {
+      position: absolute;
+      left: 1080px;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .trap-header-note {
+      position: absolute;
+      left: 80px;
+      top: 345px;
+      width: 840px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #6b6358;
+      text-transform: uppercase;
+    }
+
+    .trap-cards-row {
+      position: absolute;
+      left: 72px;
+      top: 405px;
+      width: 856px;
+      display: flex;
+      gap: 28px;
+    }
+
+    .listing-card {
+      flex: 1;
+      background: linear-gradient(160deg, #fffefb 0%, #f4eee1 100%);
+      border: 2.5px solid #333333;
+      border-radius: 8px;
+      padding: 28px 24px 30px;
+      box-shadow:
+        14px 22px 34px rgba(24, 18, 10, 0.22),
+        1px 1px 0 #ffffff inset;
+      position: relative;
+    }
+
+    .card-top-bar {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .bar-stone {
+      background: #e2ddd3;
+      color: #333333;
+      border: 1.5px solid #d46e00;
+    }
+
+    .bar-graphite {
+      background: #333333;
+      color: #ffbb00;
+    }
+
+    .card-price {
+      font-size: 46px;
+      font-weight: 900;
+      color: #1c1a17;
+      margin-top: 22px;
+      line-height: 1.05;
+    }
+
+    .card-area-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: rgba(51, 51, 51, 0.06);
+      border-left: 5px solid #d46e00;
+      border-radius: 3px;
+    }
+
+    .card-area-num {
+      font-size: 36px;
+      font-weight: 900;
+      color: #2b2722;
+    }
+
+    .card-area-type {
+      font-size: 16px;
+      font-weight: 800;
+      color: #6b6358;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .price-m2-stamp {
+      margin-top: 26px;
+      padding: 16px 14px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 6px 10px 18px rgba(24, 18, 10, 0.2);
+    }
+
+    .stamp-cheap {
+      background: linear-gradient(135deg, #ffd452 0%, #ffbb00 100%);
+      border: 2.5px solid #333333;
+      color: #1a1610;
+    }
+
+    .stamp-expensive {
+      background: #292929;
+      border: 2.5px solid #ffbb00;
+      color: #ffffff;
+    }
+
+    .stamp-m2-val {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .stamp-m2-sub {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* Gold Ribbon Bridge & Seal: É O MESMO APARTAMENTO */
+    .same-apt-bridge {
+      position: absolute;
+      left: 112px;
+      top: 995px;
+      width: 776px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gold-connector-line {
+      width: 440px;
+      height: 5px;
+      background: linear-gradient(90deg, #d46e00, #ffbb00, #d46e00);
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+
+    .same-apt-seal {
+      background: #1f1f1f;
+      color: #ffbb00;
+      border: 3px solid #ffbb00;
+      padding: 20px 38px;
+      border-radius: 6px;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 12px 18px 30px rgba(20, 16, 10, 0.34);
+      text-align: center;
+    }
+
+    /* ============================================================
+       BLOCK 9: FINAL 3s INSTITUTIONAL BLACK CARDSTOCK VIGNETTE
+       ============================================================ */
+    .outro-sheet {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, #171410 0%, #050505 72%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .outro-logo-wrap {
+      position: relative;
+      width: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .outro-logo-img {
+      width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    .outro-sheen {
+      position: absolute;
+      top: -40px;
+      left: -260px;
+      width: 180px;
+      height: 360px;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 215, 90, 0.04) 30%,
+        rgba(255, 224, 120, 0.34) 50%,
+        rgba(255, 215, 90, 0.04) 70%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .outro-rule {
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffbb00, transparent);
+      margin-top: 28px;
+    }
+
+    .outro-tagline {
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: rgba(255, 255, 255, 0.72);
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="papercraft-stage" data-width="1080" data-height="1920">
+    <!-- Subtle Canson Paper Texture Filter -->
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <filter id="paper-fiber" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="noise" />
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0.45  0 0 0 0 0.40  0 0 0 0 0.32  0 0 0 0.14 0"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="drafting-table"></div>
+    <div class="drafting-grid"></div>
+    <svg class="paper-grain-overlay" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <rect width="1080" height="1920" filter="url(#paper-fiber)" />
+    </svg>
+
+    <!-- Corner Architectural Crop Marks -->
+    <svg class="board-marks" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g stroke="#333333" stroke-width="1.5" fill="none">
+        <path d="M48 232 L48 208 L72 208" />
+        <path d="M948 208 L972 208 L972 232" />
+        <path d="M48 1480 L48 1504 L72 1504" />
+        <path d="M948 1504 L972 1504 L972 1480" />
+      </g>
+      <text x="64" y="1585" fill="#333333" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" letter-spacing="2" opacity="0.72">
+        ESC. 1:50 · PRANCHETA ARQUITETÔNICA · NBR 12721
+      </text>
+    </svg>
+
+    <!-- Continuous Panning Board World -->
+    <div id="board-world" class="board-world">
+      <!-- PANEL A: MAIN BLUEPRINT PAPERCRAFT STAGE -->
+      <div class="blueprint-stage">
+        <div id="camera-rig" class="camera-rig">
+
+          <!-- BLOCK 5: Stone-Grey Condominium Common Area Cutout Tiles -->
+          <div id="common-ring" class="common-ring">
+            <div id="tile-hall" class="common-tile" style="left: 110px; top: 0px; width: 196px; height: 112px;">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#333333" stroke-width="2.2">
+                <rect x="6" y="6" width="24" height="24" rx="2" />
+                <path d="M14 30 V16 H22 V30" stroke="#d46e00" />
+              </svg>
+              <div class="common-tile-label">Hall</div>
+            </div>
+
+            <div id="tile-escada" class="common-tile" style="left: 355px; top: 0px; width: 196px; height: 112px;">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#333333" stroke-width="2.4">
+                <path d="M6 28 H13 V22 H20 V16 H27 V10 H31" stroke="#d46e00" />
+                <path d="M6 31 H31" />
+              </svg>
+              <div class="common-tile-label">Escada</div>
+            </div>
+
+            <div id="tile-elevador" class="common-tile" style="left: 600px; top: 0px; width: 196px; height: 112px;">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#333333" stroke-width="2.2">
+                <rect x="8" y="6" width="20" height="24" rx="2" />
+                <line x1="18" y1="6" x2="18" y2="30" />
+                <path d="M13 16 L15 13 L17 16 M21 20 L23 23 L25 20" stroke="#d46e00" />
+              </svg>
+              <div class="common-tile-label">Elevador</div>
+            </div>
+
+            <div id="tile-portaria" class="common-tile" style="left: 110px; top: 722px; width: 196px; height: 112px;">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#333333" stroke-width="2.2">
+                <path d="M6 26 H30 M10 26 V16 H26 V26" />
+                <circle cx="18" cy="11" r="3.5" stroke="#d46e00" />
+              </svg>
+              <div class="common-tile-label">Portaria</div>
+            </div>
+
+            <div id="tile-piscina" class="common-tile" style="left: 355px; top: 722px; width: 196px; height: 112px;">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#333333" stroke-width="2.2">
+                <rect x="6" y="8" width="24" height="20" rx="4" />
+                <path d="M10 16 Q14 13 18 16 T26 16 M10 22 Q14 19 18 22 T26 22" stroke="#d46e00" />
+              </svg>
+              <div class="common-tile-label">Piscina</div>
+            </div>
+
+            <div id="tile-festas" class="common-tile" style="left: 600px; top: 722px; width: 196px; height: 112px;">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#333333" stroke-width="2.2">
+                <path d="M11 8 L15 18 V28 M11 28 H19" stroke="#d46e00" />
+                <path d="M25 8 L21 18 V28 M17 28 H25" />
+                <circle cx="18" cy="9" r="2" fill="#d46e00" stroke="none" />
+              </svg>
+              <div class="common-tile-label">Salão Festas</div>
+            </div>
+          </div>
+
+          <!-- BLOCK 2+: 3 Index Divider Paper Tabs -->
+          <div id="tabs-bar" class="tabs-bar">
+            <div id="tab-util" class="paper-tab tab-util">
+              <span class="tab-num">CAMADA 01</span>
+              <span class="tab-name">ÚTIL</span>
+            </div>
+            <div id="tab-priv" class="paper-tab tab-priv">
+              <span class="tab-num">CAMADA 02</span>
+              <span class="tab-name">PRIVATIVA</span>
+            </div>
+            <div id="tab-total" class="paper-tab tab-total">
+              <span class="tab-num">CAMADA 03</span>
+              <span class="tab-name">TOTAL</span>
+            </div>
+          </div>
+
+          <!-- 3 STACKED PAPERCRAFT LAYERS (2.5D) -->
+          <div id="layers-stack" class="layers-stack">
+            <!-- LAYER 1: Stone-Grey Total Sheet (110 m²) -->
+            <div id="layer-total" class="layer-total-sheet">
+              <svg width="580" height="520" viewBox="0 0 580 520" style="position:absolute;inset:0;opacity:0.35">
+                <line x1="20" y1="20" x2="560" y2="20" stroke="#8a7e6d" stroke-width="1" stroke-dasharray="6 5" />
+                <line x1="20" y1="500" x2="560" y2="500" stroke="#8a7e6d" stroke-width="1" stroke-dasharray="6 5" />
+                <line x1="20" y1="20" x2="20" y2="500" stroke="#8a7e6d" stroke-width="1" stroke-dasharray="6 5" />
+                <line x1="560" y1="20" x2="560" y2="500" stroke="#8a7e6d" stroke-width="1" stroke-dasharray="6 5" />
+              </svg>
+              <div class="total-corner-tag">ÁREA TOTAL · 110 m² (COM FRAÇÃO COMUM)</div>
+            </div>
+
+            <!-- LAYER 2: Graphite Structural Walls + Folding Balcony (82 m²) -->
+            <div id="layer-priv" class="layer-priv-sheet">
+              <div class="graphite-card">
+                <!-- Structural Wall Thickness & Neighbor Half-Axis Cutline -->
+                <svg width="404" height="410" viewBox="0 0 404 410" style="position:absolute;inset:0">
+                  <!-- Outer facade thick wall highlight -->
+                  <rect x="6" y="6" width="392" height="398" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+                  <!-- Structural columns (pilares) -->
+                  <rect x="8" y="8" width="22" height="22" fill="#181818" stroke="#ffbb00" stroke-width="1.5" />
+                  <rect x="374" y="8" width="22" height="22" fill="#181818" stroke="#ffbb00" stroke-width="1.5" />
+                  <rect x="8" y="380" width="22" height="22" fill="#181818" stroke="#ffbb00" stroke-width="1.5" />
+                  <rect x="374" y="380" width="22" height="22" fill="#181818" stroke="#ffbb00" stroke-width="1.5" />
+                  <!-- Neighbor half-wall axis dashed gold line (left side) -->
+                  <g id="axis-cutline">
+                    <line x1="12" y1="22" x2="12" y2="388" stroke="#ffbb00" stroke-width="3.5" stroke-dasharray="10 7" />
+                    <rect x="-2" y="168" width="126" height="28" rx="3" fill="#ffbb00" />
+                    <text x="61" y="187" text-anchor="middle" fill="#17140f" font-family="Montserrat, sans-serif" font-size="12" font-weight="900">
+                      ½ PAREDE VIZINHO
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Folding Balcony Flap (Paper Fold) -->
+              <div id="balcony-flap" class="balcony-flap">
+                <div class="balcony-label">VARANDA</div>
+              </div>
+            </div>
+
+            <!-- LAYER 3: Brushed Gold Foil Usable Interior (72 m²) -->
+            <div id="layer-util" class="layer-util-sheet">
+              <div class="foil-sheen"></div>
+              <svg class="floorplan-svg" viewBox="0 0 360 366">
+                <!-- Crisp Architectural Interior Room Partitions -->
+                <g stroke="#2a241b" stroke-width="3.5" fill="none" stroke-linecap="round">
+                  <!-- Living / Dining / Kitchen divider -->
+                  <line x1="210" y1="0" x2="210" y2="145" />
+                  <!-- Horizontal bedroom corridor wall -->
+                  <line x1="0" y1="195" x2="155" y2="195" />
+                  <line x1="210" y1="195" x2="360" y2="195" />
+                  <!-- Suite / Bath / Bedroom 2 divider -->
+                  <line x1="185" y1="195" x2="185" y2="366" />
+                  <!-- Door swing arcs -->
+                  <path d="M155 195 A42 42 0 0 1 197 153" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.7" />
+                  <path d="M210 145 A36 36 0 0 0 246 181" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.7" />
+                </g>
+
+                <!-- Room Names (Subtle Architectural Ink) -->
+                <g fill="#42341b" font-family="Montserrat, sans-serif" font-size="11" font-weight="800" letter-spacing="1.2" opacity="0.82">
+                  <text x="16" y="24">SALA ESTAR / JANTAR</text>
+                  <text x="226" y="24">COZINHA</text>
+                  <text x="16" y="218">SUÍTE</text>
+                  <text x="200" y="218">QUARTO 02</text>
+                </g>
+
+                <!-- Structural Pillar Exclusion Crosses (Block 3) -->
+                <g id="pillar-marks" opacity="0">
+                  <rect x="0" y="0" width="18" height="18" fill="#333333" />
+                  <rect x="342" y="0" width="18" height="18" fill="#333333" />
+                  <rect x="0" y="348" width="18" height="18" fill="#333333" />
+                  <rect x="342" y="348" width="18" height="18" fill="#333333" />
+                </g>
+
+                <!-- Cut-Paper White Miniature Furniture (Block 3b) -->
+                <defs>
+                  <filter id="mini-shadow" x="-20%" y="-20%" width="160%" height="160%">
+                    <feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#2a1e08" flood-opacity="0.30" />
+                  </filter>
+                </defs>
+
+                <!-- L-Sofa + Coffee Table -->
+                <g id="furn-sofa" filter="url(#mini-shadow)">
+                  <path d="M22 46 H112 V72 H48 V124 H22 Z" fill="#ffffff" stroke="#333333" stroke-width="1.6" />
+                  <rect x="64" y="88" width="44" height="28" rx="3" fill="#fffdf8" stroke="#333333" stroke-width="1.4" />
+                </g>
+
+                <!-- Dining Table + 4 Chairs -->
+                <g id="furn-dining" filter="url(#mini-shadow)">
+                  <rect x="134" y="54" width="54" height="72" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.6" />
+                  <rect x="122" y="64" width="10" height="20" rx="2" fill="#f7f4ec" stroke="#333333" stroke-width="1.2" />
+                  <rect x="122" y="96" width="10" height="20" rx="2" fill="#f7f4ec" stroke="#333333" stroke-width="1.2" />
+                  <rect x="190" y="64" width="10" height="20" rx="2" fill="#f7f4ec" stroke="#333333" stroke-width="1.2" />
+                  <rect x="190" y="96" width="10" height="20" rx="2" fill="#f7f4ec" stroke="#333333" stroke-width="1.2" />
+                </g>
+
+                <!-- Kitchen Counter -->
+                <g id="furn-kitchen" filter="url(#mini-shadow)">
+                  <rect x="232" y="42" width="110" height="28" rx="2" fill="#ffffff" stroke="#333333" stroke-width="1.5" />
+                  <rect x="246" y="48" width="24" height="16" rx="2" fill="none" stroke="#888888" stroke-width="1.2" />
+                  <circle cx="304" cy="56" r="5" fill="none" stroke="#888888" stroke-width="1.2" />
+                  <circle cx="322" cy="56" r="5" fill="none" stroke="#888888" stroke-width="1.2" />
+                </g>
+
+                <!-- Suite Queen Bed + Nightstands -->
+                <g id="furn-bed1" filter="url(#mini-shadow)">
+                  <rect x="34" y="236" width="96" height="106" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.6" />
+                  <rect x="44" y="244" width="34" height="22" rx="3" fill="#f5efe2" stroke="#333333" stroke-width="1.2" />
+                  <rect x="86" y="244" width="34" height="22" rx="3" fill="#f5efe2" stroke="#333333" stroke-width="1.2" />
+                  <line x1="34" y1="280" x2="130" y2="280" stroke="#c8bfa8" stroke-width="1.5" />
+                  <rect x="12" y="240" width="16" height="22" rx="2" fill="#ffffff" stroke="#333333" stroke-width="1.2" />
+                  <rect x="136" y="240" width="16" height="22" rx="2" fill="#ffffff" stroke="#333333" stroke-width="1.2" />
+                </g>
+
+                <!-- Bedroom 2 Single Bed + Desk -->
+                <g id="furn-bed2" filter="url(#mini-shadow)">
+                  <rect x="210" y="242" width="58" height="100" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.6" />
+                  <rect x="220" y="250" width="38" height="20" rx="3" fill="#f5efe2" stroke="#333333" stroke-width="1.2" />
+                  <rect x="288" y="246" width="52" height="28" rx="2" fill="#ffffff" stroke="#333333" stroke-width="1.4" />
+                </g>
+
+                <!-- Circulation Radius Circle (Block 3b) -->
+                <g id="circ-ring" opacity="0">
+                  <circle cx="90" cy="118" r="56" fill="none" stroke="#1e1a14" stroke-width="2" stroke-dasharray="6 5" />
+                  <circle cx="84" cy="292" r="52" fill="none" stroke="#1e1a14" stroke-width="2" stroke-dasharray="6 5" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Paper Architect's Scale Ruler (Escalímetro) -->
+            <div id="scale-ruler" class="scale-ruler">
+              <svg width="384" height="44" viewBox="0 0 384 44">
+                <line x1="12" y1="22" x2="372" y2="22" stroke="#d46e00" stroke-width="2.2" />
+                <polygon points="12,22 24,16 24,28" fill="#d46e00" />
+                <polygon points="372,22 360,16 360,28" fill="#d46e00" />
+                <g stroke="#333333" stroke-width="1.3">
+                  <line x1="36" y1="0" x2="36" y2="11" />
+                  <line x1="72" y1="0" x2="72" y2="14" />
+                  <line x1="108" y1="0" x2="108" y2="11" />
+                  <line x1="144" y1="0" x2="144" y2="14" />
+                  <line x1="180" y1="0" x2="180" y2="11" />
+                  <line x1="216" y1="0" x2="216" y2="14" />
+                  <line x1="252" y1="0" x2="252" y2="11" />
+                  <line x1="288" y1="0" x2="288" y2="14" />
+                  <line x1="324" y1="0" x2="324" y2="11" />
+                  <line x1="360" y1="0" x2="360" y2="14" />
+                </g>
+                <rect x="114" y="12" width="156" height="20" rx="2" fill="#fffdf9" />
+                <text x="192" y="26" text-anchor="middle" fill="#222222" font-family="Montserrat, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">
+                  FACE INTERNA A FACE INTERNA
+                </text>
+              </svg>
+            </div>
+
+            <!-- Detachable Accessory Card: Vaga / Depósito (Block 4b) -->
+            <div id="accessory-card" class="accessory-card">
+              <div class="accessory-title">+ VAGA / DEPÓSITO</div>
+              <div class="accessory-sub">Acessória (quando privativa)</div>
+            </div>
+          </div>
+
+          <!-- Active Area Sticker Counter -->
+          <div id="area-badge" class="area-badge">
+            <div id="badge-kicker" class="badge-kicker">ÁREA ÚTIL</div>
+            <div id="badge-num" class="badge-num">72 m²</div>
+            <div id="badge-note" class="badge-note">*exemplo ilustrativo</div>
+          </div>
+
+          <!-- Rubber Stamp: MATRÍCULA · NBR 12721 (Block 4c) -->
+          <div id="matricula-stamp" class="matricula-stamp">
+            <div class="stamp-main">MATRÍCULA</div>
+            <div class="stamp-sub">ABNT NBR 12721</div>
+          </div>
+
+          <!-- Fração Ideal Gold Slice (Block 5b) -->
+          <div id="fracao-slice" class="fracao-slice">
+            <div class="fracao-title">FRAÇÃO IDEAL</div>
+            <div class="fracao-val">+ 28 m²</div>
+          </div>
+
+          <!-- BLOCK 1: Hook Listing Flyer (Frame 0 Already Alive!) -->
+          <div id="hook-flyer" class="hook-flyer">
+            <div class="flyer-top">
+              <span class="flyer-tag">ANÚNCIO</span>
+              <span class="flyer-ref">FICHA DO IMÓVEL</span>
+            </div>
+            <div>
+              <div class="flyer-big">110 <span>m²</span></div>
+              <div class="flyer-sub">Apartamento · 2 Quartos · Lazer</div>
+            </div>
+            <div class="flyer-bottom">
+              <span>PRONTO PARA MORAR</span>
+              <span>★ DESTAQUE</span>
+            </div>
+          </div>
+
+          <!-- BLOCK 7: 2.5D Exploded Stack Callouts & Summary Ribbon -->
+          <div id="stack-callouts" class="stack-callouts">
+            <div id="pill-util" class="stack-pill pill-util">72 m² · ÁREA ÚTIL</div>
+            <div id="pill-priv" class="stack-pill pill-priv">82 m² · ÁREA PRIVATIVA</div>
+            <div id="pill-total" class="stack-pill pill-total">110 m² · ÁREA TOTAL</div>
+            <div id="summary-ribbon" class="summary-ribbon">COMPARE SEMPRE NA MESMA BASE</div>
+          </div>
+
+          <!-- BLOCK 8: Architectural Folder + Clean CTA Tag -->
+          <div id="cta-folio" class="cta-folio">
+            <div class="folio-spine"></div>
+            <div class="folio-band">GUIA PRÁTICO DE METRAGENS</div>
+            <div class="folio-title">Útil, Privativa<br />ou Total?</div>
+            <div class="folio-metrics">
+              <div class="folio-chip" style="background:#ffbb00;color:#1a1610;">72 m²</div>
+              <div class="folio-chip" style="background:#333333;color:#ffffff;">82 m²</div>
+              <div class="folio-chip" style="background:#e4e0d8;color:#2b2722;border:1.5px solid #d46e00;">110 m²</div>
+            </div>
+          </div>
+
+          <div id="cta-action-tag" class="cta-action-tag">
+            <span class="cta-save">SALVA ESSE VÍDEO 📌</span>
+            <span class="cta-direct">DIRECT: <span data-var-text="ctaKeyword">PLANTA</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL B: BLOCK 6 — THE PRICE PER M² TRAP -->
+      <div class="trap-stage">
+        <div id="trap-note" class="trap-header-note">COMPARAÇÃO DO PREÇO POR m² · *EXEMPLO ILUSTRATIVO</div>
+        <div class="trap-cards-row">
+          <div id="card-a" class="listing-card">
+            <div class="card-top-bar bar-stone">ANÚNCIO A</div>
+            <div class="card-price">R$ 800 mil</div>
+            <div class="card-area-box">
+              <div class="card-area-num">110 m²</div>
+              <div class="card-area-type">Área Total</div>
+            </div>
+            <div id="stamp-a" class="price-m2-stamp stamp-cheap">
+              <div class="stamp-m2-val">R$ 7.272 / m²</div>
+              <div class="stamp-m2-sub">Parece mais barato</div>
+            </div>
+          </div>
+
+          <div id="card-b" class="listing-card">
+            <div class="card-top-bar bar-graphite">ANÚNCIO B</div>
+            <div class="card-price">R$ 800 mil</div>
+            <div class="card-area-box">
+              <div class="card-area-num">82 m²</div>
+              <div class="card-area-type">Área Privativa</div>
+            </div>
+            <div id="stamp-b" class="price-m2-stamp stamp-expensive">
+              <div class="stamp-m2-val">R$ 9.756 / m²</div>
+              <div class="stamp-m2-sub">Parece mais caro</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="same-apt-bridge" class="same-apt-bridge">
+          <div id="gold-connector" class="gold-connector-line"></div>
+          <div id="same-apt-seal" class="same-apt-seal">É O MESMO APARTAMENTO</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 9: FINAL 3s INSTITUTIONAL BLACK CARDSTOCK VIGNETTE -->
+    <div id="outro-sheet" class="outro-sheet">
+      <div id="outro-logo-wrap" class="outro-logo-wrap">
+        <img class="outro-logo-img" src="assets/Logotipo.svg" alt="Pinciara Imóveis Exclusivos CRECI CJ7119" />
+        <div id="outro-sheen" class="outro-sheen"></div>
+      </div>
+      <div id="outro-rule" class="outro-rule"></div>
+      <div id="outro-tagline" class="outro-tagline">CLAREZA EM CADA METRO QUADRADO</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const badgeKicker = document.getElementById("badge-kicker");
+    const badgeNum = document.getElementById("badge-num");
+
+    // Deterministic counter & label state driven purely by timeline progress
+    const counterState = { val: 72 };
+    function renderBadge(kicker, numVal) {
+      badgeKicker.textContent = kicker;
+      badgeNum.textContent = Math.round(numVal) + " m²";
+    }
+
+    // =========================================================================
+    // INITIAL STATE AT t = 0 (Frame 0 ALREADY ALIVE — Hook Flyer + Blueprint)
+    // =========================================================================
+    gsap.set("#board-world", { x: 0, y: 0 });
+    gsap.set("#camera-rig", { x: 0, y: 20, scale: 1 });
+    gsap.set("#layers-stack", { rotateX: 0, rotateZ: 0, y: 0 });
+    gsap.set("#layer-total", { opacity: 1, z: 0, y: 0, scale: 1 });
+    gsap.set("#layer-priv", { opacity: 0.25, z: 0, y: 0, scale: 1 });
+    gsap.set("#layer-util", { opacity: 0, y: -36, scale: 0.92, z: 0 });
+    gsap.set("#balcony-flap", { rotateY: -96, opacity: 0 });
+    gsap.set("#axis-cutline", { opacity: 0 });
+    gsap.set("#pillar-marks", { opacity: 0 });
+    gsap.set(["#furn-sofa", "#furn-dining", "#furn-kitchen", "#furn-bed1", "#furn-bed2"], {
+      opacity: 0,
+      y: -14,
+      scale: 0.88,
+      transformOrigin: "center center",
+    });
+    gsap.set("#circ-ring", { opacity: 0, scale: 0.85, transformOrigin: "center center" });
+    gsap.set("#scale-ruler", { opacity: 0, x: -90 });
+    gsap.set("#accessory-card", { opacity: 0, y: 28, scale: 0.94 });
+    gsap.set("#matricula-stamp", { opacity: 0, scale: 1.5, rotate: -14 });
+    gsap.set("#area-badge", { opacity: 0, y: -18, scale: 0.92 });
+    gsap.set("#tabs-bar", { opacity: 0 });
+    gsap.set(["#tab-util", "#tab-priv", "#tab-total"], { y: 42, opacity: 0 });
+    gsap.set("#common-ring", { opacity: 0 });
+    gsap.set(
+      ["#tile-hall", "#tile-escada", "#tile-elevador", "#tile-portaria", "#tile-piscina", "#tile-festas"],
+      { opacity: 0, scale: 0.86, y: 24 }
+    );
+    gsap.set("#fracao-slice", { opacity: 0, y: -35, scale: 0.86, rotate: -6 });
+    gsap.set("#hook-flyer", { opacity: 1, x: 0, y: 0, rotate: -2.2, scale: 1 });
+    gsap.set("#stack-callouts", { opacity: 0 });
+    gsap.set(["#pill-util", "#pill-priv", "#pill-total", "#summary-ribbon"], { opacity: 0, y: 18 });
+    gsap.set("#cta-folio", { opacity: 0, scale: 0.86, rotateY: -18 });
+    gsap.set("#cta-action-tag", { opacity: 0, y: 32 });
+
+    // Panel B (Price Trap)
+    gsap.set(["#card-a", "#card-b"], { opacity: 0, y: 44 });
+    gsap.set(["#stamp-a", "#stamp-b"], { opacity: 0, scale: 1.35, rotate: -4 });
+    gsap.set("#gold-connector", { scaleX: 0, transformOrigin: "center center" });
+    gsap.set("#same-apt-seal", { opacity: 0, scale: 1.4, rotate: -3 });
+
+    // Block 9 Outro Sheet (starts just below viewport)
+    gsap.set("#outro-sheet", { y: 1960 });
+    gsap.set("#outro-logo-wrap", { opacity: 0, scale: 0.94 });
+    gsap.set("#outro-sheen", { x: 0 });
+    gsap.set("#outro-rule", { scaleX: 0, opacity: 0 });
+    gsap.set("#outro-tagline", { opacity: 0, y: 12 });
+
+    // =========================================================================
+    // BLOCK 1: GANCHO (0.00s – 7.99s)
+    // Flyer slides to top-right opposite 72 m² badge, revealing empty margin
+    // =========================================================================
+    tl.fromTo(
+      "#hook-flyer",
+      { x: 0, y: 0, rotate: -2.2, scale: 1 },
+      { x: 165, y: -335, rotate: 6, scale: 0.44, duration: 1.15, ease: "power3.inOut" },
+      1.35
+    );
+    tl.fromTo(
+      "#layer-util",
+      { opacity: 0, y: -36, scale: 0.92 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" },
+      3.8
+    );
+    tl.fromTo(
+      "#area-badge",
+      { opacity: 0, y: -18, scale: 0.92 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.55,
+        ease: "power3.out",
+        onUpdate: () => renderBadge("ÁREA ÚTIL", 72),
+      },
+      4.4
+    );
+
+    // =========================================================================
+    // BLOCK 2: PONTE DE ABERTURA (8.23s – 19.22s)
+    // Flyer exits cleanly, camera glides in, 3 paper divider tabs slide up
+    // =========================================================================
+    tl.fromTo(
+      "#hook-flyer",
+      { x: 165, y: -335, opacity: 1 },
+      { x: 560, y: -460, opacity: 0, duration: 0.85, ease: "power2.in", immediateRender: false },
+      8.25
+    );
+    tl.fromTo(
+      "#camera-rig",
+      { scale: 1, y: 20 },
+      { scale: 1.04, y: 38, duration: 1.2, ease: "power2.inOut" },
+      8.4
+    );
+    tl.set("#tabs-bar", { opacity: 1 }, 14.8);
+    tl.fromTo("#tab-util", { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 15.5);
+    tl.fromTo("#tab-priv", { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 16.8);
+    tl.fromTo("#tab-total", { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 17.8);
+
+    // =========================================================================
+    // BLOCK 3: ÁREA ÚTIL — "ÁREA DE VASSOURA" (19.46s – 38.83s)
+    // Zoom into gold interior, miniature white furniture lands, scale ruler measures
+    // =========================================================================
+    tl.fromTo("#tab-util", { y: 0 }, { y: -14, duration: 0.45, ease: "power2.out", immediateRender: false }, 19.5);
+    tl.fromTo(
+      "#camera-rig",
+      { scale: 1.04, y: 38 },
+      { scale: 1.15, y: 24, duration: 1.1, ease: "power2.inOut", immediateRender: false },
+      19.6
+    );
+    tl.fromTo("#layer-total", { opacity: 1 }, { opacity: 0.22, duration: 0.7, immediateRender: false }, 19.7);
+    tl.fromTo("#layer-priv", { opacity: 0.25 }, { opacity: 0.14, duration: 0.7, immediateRender: false }, 19.7);
+
+    // Miniature white paper furniture lands gently on gold floor
+    tl.fromTo("#furn-sofa", { opacity: 0, y: -14, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 26.2);
+    tl.fromTo("#furn-dining", { opacity: 0, y: -14, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 26.8);
+    tl.fromTo("#furn-kitchen", { opacity: 0, y: -14, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 27.2);
+    tl.fromTo("#furn-bed1", { opacity: 0, y: -14, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 27.6);
+    tl.fromTo("#furn-bed2", { opacity: 0, y: -14, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 28.1);
+
+    // Paper architect's scale ruler slides across measuring wall-to-wall
+    tl.fromTo("#scale-ruler", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.75, ease: "power3.out" }, 28.6);
+    // Pillar exclusion markers highlight
+    tl.fromTo("#pillar-marks", { opacity: 0 }, { opacity: 0.9, duration: 0.45 }, 31.8);
+    // Circulation rings appear when mentioning "sofá e a cama cabem de verdade"
+    tl.fromTo("#circ-ring", { opacity: 0, scale: 0.85 }, { opacity: 0.9, scale: 1, duration: 0.6, ease: "power2.out" }, 35.4);
+
+    // =========================================================================
+    // BLOCK 4: ÁREA PRIVATIVA — PAREDES + VARANDA + ACESSÓRIA + MATRÍCULA (39.07s – 60.60s)
+    // =========================================================================
+    tl.fromTo("#scale-ruler", { opacity: 1, x: 0 }, { opacity: 0, x: 90, duration: 0.55, ease: "power2.in", immediateRender: false }, 39.1);
+    tl.fromTo("#circ-ring", { opacity: 0.9 }, { opacity: 0, duration: 0.45, immediateRender: false }, 39.1);
+    tl.fromTo("#pillar-marks", { opacity: 0.9 }, { opacity: 0, duration: 0.45, immediateRender: false }, 39.2);
+    tl.fromTo("#tab-util", { y: -14 }, { y: 0, duration: 0.4, immediateRender: false }, 39.2);
+    tl.fromTo("#tab-priv", { y: 0 }, { y: -14, duration: 0.45, ease: "power2.out", immediateRender: false }, 39.2);
+    tl.fromTo(
+      "#camera-rig",
+      { scale: 1.15, y: 24 },
+      { scale: 1.0, y: 12, duration: 1.0, ease: "power2.inOut", immediateRender: false },
+      39.2
+    );
+
+    // Graphite cardstock walls rise in 2.5D around gold floor
+    tl.fromTo(
+      "#layer-priv",
+      { opacity: 0.14, scale: 0.96 },
+      { opacity: 1, scale: 1, duration: 0.95, ease: "power3.out", immediateRender: false },
+      41.2
+    );
+    // Half-wall neighbor cutline
+    tl.fromTo("#axis-cutline", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 43.8);
+
+    // Paper-folded Balcony unfolds outward
+    tl.fromTo(
+      "#balcony-flap",
+      { rotateY: -96, opacity: 0 },
+      { rotateY: 0, opacity: 1, duration: 0.95, ease: "power3.out" },
+      46.8
+    );
+
+    // Garage / Deposit accessory card slides out
+    tl.fromTo(
+      "#accessory-card",
+      { opacity: 0, y: 28, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: "power3.out" },
+      51.2
+    );
+
+    // Counter ticks 72 -> 82 m² + MATRÍCULA NBR 12721 rubber stamp
+    tl.fromTo(
+      counterState,
+      { val: 72 },
+      {
+        val: 82,
+        duration: 0.9,
+        ease: "power2.out",
+        onUpdate: () => renderBadge("ÁREA PRIVATIVA", counterState.val),
+      },
+      55.8
+    );
+    tl.fromTo(
+      "#matricula-stamp",
+      { opacity: 0, scale: 1.5, rotate: -14 },
+      { opacity: 1, scale: 1, rotate: -6, duration: 0.42, ease: "power3.out" },
+      57.2
+    );
+
+    // =========================================================================
+    // BLOCK 5: ÁREA TOTAL — FRAÇÃO IDEAL (60.84s – 83.76s)
+    // =========================================================================
+    tl.fromTo("#axis-cutline", { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, 60.9);
+    tl.fromTo("#accessory-card", { opacity: 1, y: 0 }, { opacity: 0, y: 24, duration: 0.45, immediateRender: false }, 60.9);
+    tl.fromTo("#matricula-stamp", { opacity: 1 }, { opacity: 0, duration: 0.45, immediateRender: false }, 60.9);
+    tl.fromTo("#tab-priv", { y: -14 }, { y: 0, duration: 0.4, immediateRender: false }, 61.0);
+    tl.fromTo("#tab-total", { y: 0 }, { y: -14, duration: 0.45, ease: "power2.out", immediateRender: false }, 61.0);
+
+    // Camera pulls back to reveal full condominium drafting board
+    tl.fromTo("#tabs-bar", { opacity: 1 }, { opacity: 0, duration: 0.45, immediateRender: false }, 61.0);
+    tl.fromTo("#area-badge", { y: 0, x: 0 }, { y: -96, x: -70, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 61.0);
+    tl.fromTo(
+      "#camera-rig",
+      { scale: 1.0, y: 12 },
+      { scale: 0.78, y: 54, duration: 1.25, ease: "power2.inOut", immediateRender: false },
+      61.0
+    );
+    tl.fromTo("#layer-total", { opacity: 0.22 }, { opacity: 1, duration: 0.85, immediateRender: false }, 61.5);
+    tl.set("#common-ring", { opacity: 1 }, 66.0);
+
+    // Six stone-grey common area tiles slide in synced to narration
+    tl.fromTo("#tile-hall", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 68.2);
+    tl.fromTo("#tile-escada", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 69.3);
+    tl.fromTo("#tile-elevador", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 70.3);
+    tl.fromTo("#tile-portaria", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 71.2);
+    tl.fromTo("#tile-piscina", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 72.3);
+    tl.fromTo("#tile-festas", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 73.1);
+
+    // Gold Fração Ideal slice enters & docks, counter rises 82 -> 110 m²
+    tl.fromTo(
+      "#fracao-slice",
+      { opacity: 0, y: -40, scale: 0.84, rotate: -6 },
+      { opacity: 1, y: 0, scale: 1, rotate: 3, duration: 0.75, ease: "power3.out" },
+      74.8
+    );
+    tl.fromTo(
+      counterState,
+      { val: 82 },
+      {
+        val: 110,
+        duration: 1.1,
+        ease: "power2.out",
+        immediateRender: false,
+        onUpdate: () => renderBadge("ÁREA TOTAL", counterState.val),
+      },
+      76.2
+    );
+
+    // =========================================================================
+    // BLOCK 6: A ARMADILHA DO PREÇO POR m² (84.00s – 107.23s)
+    // Continuous pan right to Comparison Sheet on the same drafting table
+    // =========================================================================
+    tl.fromTo(
+      "#board-world",
+      { x: 0 },
+      { x: -1080, duration: 1.15, ease: "power3.inOut" },
+      84.0
+    );
+    tl.fromTo("#card-a", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 85.2);
+    tl.fromTo("#card-b", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 85.6);
+
+    // Price per m² stamps land right on narration
+    tl.fromTo("#stamp-a", { opacity: 0, scale: 1.35, rotate: -4 }, { opacity: 1, scale: 1, rotate: -1.5, duration: 0.45, ease: "power3.out" }, 97.6);
+    tl.fromTo("#stamp-b", { opacity: 0, scale: 1.35, rotate: 4 }, { opacity: 1, scale: 1, rotate: 1.5, duration: 0.45, ease: "power3.out" }, 101.6);
+
+    // Gold ribbon + É O MESMO APARTAMENTO seal
+    tl.fromTo("#gold-connector", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.out" }, 104.2);
+    tl.fromTo("#same-apt-seal", { opacity: 0, scale: 1.4, rotate: -3 }, { opacity: 1, scale: 1, rotate: -1.2, duration: 0.45, ease: "power3.out" }, 104.7);
+
+    // =========================================================================
+    // BLOCK 7: CONCLUSÃO SINCERA — 2.5D EXPLODED PAPER SANDWICH (107.47s – 118.54s)
+    // Pan back to main blueprint + tilt into crisp 2.5D exploded paper stack
+    // =========================================================================
+    tl.fromTo("#common-ring", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 107.3);
+    tl.fromTo("#fracao-slice", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 107.3);
+    tl.fromTo("#tabs-bar", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 107.3);
+    tl.fromTo("#area-badge", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 107.3);
+
+    tl.fromTo(
+      "#board-world",
+      { x: -1080 },
+      { x: 0, duration: 1.05, ease: "power3.inOut", immediateRender: false },
+      107.45
+    );
+    tl.fromTo(
+      "#camera-rig",
+      { scale: 0.78, y: 54, x: 0 },
+      { scale: 0.78, y: 18, x: -105, duration: 1.05, ease: "power3.inOut", immediateRender: false },
+      107.5
+    );
+
+    // Tilt layers into 2.5D exploded sandwich!
+    tl.fromTo(
+      "#layers-stack",
+      { rotateX: 0, rotateZ: 0, y: 0 },
+      { rotateX: 48, rotateZ: -16, y: 20, duration: 1.15, ease: "power3.inOut" },
+      108.1
+    );
+    tl.fromTo("#layer-total", { y: 0 }, { y: 120, duration: 1.15, ease: "power3.inOut", immediateRender: false }, 108.1);
+    tl.fromTo("#layer-priv", { y: 0 }, { y: 0, duration: 1.15, ease: "power3.inOut", immediateRender: false }, 108.1);
+    tl.fromTo("#layer-util", { y: 0 }, { y: -135, duration: 1.15, ease: "power3.inOut", immediateRender: false }, 108.1);
+
+    tl.set("#stack-callouts", { opacity: 1 }, 108.8);
+    tl.fromTo("#pill-util", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 109.1);
+    tl.fromTo("#pill-priv", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 109.4);
+    tl.fromTo("#pill-total", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 109.7);
+    tl.fromTo("#summary-ribbon", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 110.2);
+
+    // Subtle lift pulse on each layer when narrator asks: "útil, privativa ou total?"
+    tl.fromTo("#pill-util", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, immediateRender: false }, 115.8);
+    tl.fromTo("#pill-priv", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, immediateRender: false }, 116.5);
+    tl.fromTo("#pill-total", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, immediateRender: false }, 117.3);
+
+    // =========================================================================
+    // BLOCK 8: FECHAMENTO + CTA (118.78s – 128.50s)
+    // Layers fold neatly into Architectural Folio + Clean Action Tag
+    // =========================================================================
+    tl.fromTo("#stack-callouts", { opacity: 1 }, { opacity: 0, duration: 0.45, immediateRender: false }, 118.75);
+    tl.fromTo("#layers-stack", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.85, duration: 0.55, ease: "power2.in", immediateRender: false }, 118.8);
+    tl.fromTo("#camera-rig", { x: -105, scale: 0.78, y: 18 }, { x: 0, scale: 1, y: 20, duration: 0.75, ease: "power3.out", immediateRender: false }, 118.8);
+
+    tl.fromTo(
+      "#cta-folio",
+      { opacity: 0, scale: 0.86, rotateY: -18 },
+      { opacity: 1, scale: 1, rotateY: 0, duration: 0.85, ease: "power3.out" },
+      119.1
+    );
+    tl.fromTo(
+      "#cta-action-tag",
+      { opacity: 0, y: 32 },
+      { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+      119.7
+    );
+
+    // =========================================================================
+    // BLOCK 9: VINHETA FINAL 3s — BLACK CARDSTOCK CLOSING BOARD (128.50s – 131.50s)
+    // =========================================================================
+    tl.fromTo(
+      "#outro-sheet",
+      { y: 1960 },
+      { y: 0, duration: 0.65, ease: "power3.inOut" },
+      128.35
+    );
+    tl.fromTo(
+      "#outro-logo-wrap",
+      { opacity: 0, scale: 0.94 },
+      { opacity: 1, scale: 1, duration: 0.55, ease: "power2.out" },
+      128.9
+    );
+    tl.fromTo(
+      "#outro-sheen",
+      { x: 0 },
+      { x: 960, duration: 1.15, ease: "power2.inOut" },
+      129.35
+    );
+    tl.fromTo(
+      "#outro-rule",
+      { scaleX: 0, opacity: 0 },
+      { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.out" },
+      129.25
+    );
+    tl.fromTo(
+      "#outro-tagline",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+      129.45
+    );
+
+    // Pad timeline end cleanly to full video duration
+    tl.to({}, { duration: 0.1 }, 131.4);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["papercraft-stage"] = tl;
+  </script>
+</template>

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "avaliacao-blueprint", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--prefix", "CLAUDE/avaliacao-imovel-blueprint"], "port": 3002 }
+  ]
+}

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:03,514
+Erro 2: fazer a conta só com o aluguel.
+
+2
+00:00:03,464 --> 00:00:08,642
+No comercial, condomínio, IPTU e seguro costumam ficar com você.
+
+3
+00:00:08,642 --> 00:00:11,761
+Um aluguel de 5 mil pode virar 7.
+

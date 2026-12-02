@@ -1,0 +1,504 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    /* Deep architectural edge-framing vignettes (guarantees > 10:1 HUD contrast over bright 3D gold) */
+    .scrim-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 580px;
+      background: linear-gradient(180deg, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.86) 58%, rgba(5, 5, 5, 0) 100%);
+    }
+
+    .scrim-bottom {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 620px;
+      background: linear-gradient(0deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.48) 60%, rgba(5, 5, 5, 0) 100%);
+    }
+
+    /* Minimal Architectural Monogram "P" ONLY (opacity 0.30, top-right safe margin) */
+    .monogram-seal {
+      position: absolute;
+      left: 830px;
+      top: 292px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.3;
+    }
+
+    .monogram-frame {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid #ffbb00;
+      transform: rotate(45deg);
+    }
+
+    .monogram-letter {
+      position: relative;
+      color: #ffbb00;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* Diversified Pattern: Centered Architectural Monograph Header */
+    .mono-header-slot {
+      position: absolute;
+      left: 120px;
+      top: 288px;
+      width: 720px;
+      text-align: center;
+    }
+
+    .mono-rule-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .mono-line {
+      height: 1.5px;
+      width: 48px;
+      background: linear-gradient(90deg, transparent, rgba(255, 187, 0, 0.82), transparent);
+    }
+
+    .mono-kicker {
+      color: #ffbb00;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .mono-title {
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
+    }
+
+    .gold {
+      color: #ffbb00;
+    }
+
+    /* Split-Axis Balance Rail (Persistent narrative orientation, high-contrast obsidian backing) */
+    .balance-rail-wrap {
+      position: absolute;
+      left: 160px;
+      top: 418px;
+      width: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 5, 5, 0.78);
+      border: 1px solid rgba(255, 187, 0, 0.22);
+      border-radius: 4px;
+      padding: 10px 24px 16px 24px;
+    }
+
+    .balance-labels {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+    }
+
+    .balance-labels .buy-lbl {
+      color: #ffbb00;
+    }
+
+    .balance-track {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 187, 0, 0.45) 50%, rgba(255, 187, 0, 0.9) 100%);
+    }
+
+    .balance-center-tick {
+      position: absolute;
+      left: 50%;
+      top: -4px;
+      width: 1px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .balance-cursor {
+      position: absolute;
+      left: 289px;
+      top: -6px;
+      width: 14px;
+      height: 14px;
+      background: #ffbb00;
+      box-shadow: 0 0 14px rgba(255, 187, 0, 0.95);
+    }
+
+    /* Sharp Architectural Blueprint Telemetry Spec Card (Corner Brackets) */
+    .spec-slot {
+      position: absolute;
+      left: 120px;
+      top: 506px;
+      width: 720px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .spec-card {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(5, 5, 5, 0.86);
+      border-top: 1px solid rgba(255, 187, 0, 0.38);
+      border-bottom: 1px solid rgba(255, 187, 0, 0.38);
+      padding: 12px 24px;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .spec-card::before,
+    .spec-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      border-top: 2px solid #ffbb00;
+      border-bottom: 2px solid #ffbb00;
+    }
+
+    .spec-card::before {
+      left: 0;
+      border-left: 2px solid #ffbb00;
+    }
+
+    .spec-card::after {
+      right: 0;
+      border-right: 2px solid #ffbb00;
+    }
+
+    .spec-val {
+      color: #ffbb00;
+      font-weight: 800;
+    }
+
+    .spec-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 187, 0, 0.45);
+    }
+
+    /* Official Pinciara Final Vignette (125.0s -> 128.0s, 3.0s clean brand hold) */
+    .outro-slot {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .outro-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 46%, #18140d 0%, #050505 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 120px;
+      gap: 32px;
+    }
+
+    .outro-logo-wrap {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 24px;
+    }
+
+    .outro-logo {
+      width: 600px;
+      height: auto;
+      display: block;
+    }
+
+    .outro-sheen {
+      position: absolute;
+      top: -20%;
+      left: -40%;
+      width: 180px;
+      height: 140%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 215, 110, 0.35) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .outro-hairline {
+      width: 240px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffbb00, transparent);
+    }
+
+    .outro-tag {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hud-overlay" data-width="1080" data-height="1920">
+    <div class="scrim-top" data-layout-ignore></div>
+    <div class="scrim-bottom" data-layout-ignore></div>
+
+    <!-- Discreet Monogram "P" Watermark ONLY (hidden during outro) -->
+    <div id="wm-clip" class="clip monogram-seal" data-start="0" data-duration="124.95" data-track-index="3" data-layout-ignore>
+      <div id="wm-in" style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <div class="monogram-frame"></div>
+        <div class="monogram-letter">P</div>
+      </div>
+    </div>
+
+    <!-- Persistent Split-Axis Balance Rail (0s -> 124.95s) -->
+    <div id="rail-clip" class="clip balance-rail-wrap" data-start="0" data-duration="124.95" data-track-index="2">
+      <div id="rail-in" style="width:100%;">
+        <div class="balance-labels">
+          <span>ALUGUEL</span>
+          <span class="buy-lbl">COMPRA</span>
+        </div>
+        <div class="balance-track">
+          <div class="balance-center-tick"></div>
+          <div id="balance-cursor" class="balance-cursor"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 1: HOOK (0.0 -> 6.84s) — Minimal whisper kicker only, zero heavy title -->
+    <div id="hud-b1" class="clip mono-header-slot" data-start="0" data-duration="6.84" data-track-index="0">
+      <div id="hud-b1-in">
+        <div class="mono-rule-row">
+          <span class="mono-line"></span>
+          <span class="mono-kicker">DECISÃO IMOBILIÁRIA</span>
+          <span class="mono-line"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 2: BRIDGE (7.06 -> 18.80s) -->
+    <div id="hud-b2" class="clip mono-header-slot" data-start="7.06" data-duration="11.74" data-track-index="0">
+      <div id="hud-b2-in">
+        <div class="mono-rule-row">
+          <span class="mono-line"></span>
+          <span class="mono-kicker">01 · PONTO DE PARTIDA</span>
+          <span class="mono-line"></span>
+        </div>
+        <h1 class="mono-title">ALUGUEL <span class="gold">×</span> COMPRA</h1>
+      </div>
+    </div>
+
+    <!-- BLOCK 3: HIDDEN COSTS (19.02 -> 39.13s) -->
+    <div id="hud-b3" class="clip mono-header-slot" data-start="19.02" data-duration="20.11" data-track-index="0">
+      <div id="hud-b3-in">
+        <div class="mono-rule-row">
+          <span class="mono-line"></span>
+          <span class="mono-kicker">02 · CUSTO INICIAL</span>
+          <span class="mono-line"></span>
+        </div>
+        <h1 class="mono-title">O QUE FICA <span class="gold">FORA DA CONTA</span></h1>
+      </div>
+    </div>
+
+    <!-- BLOCK 4: OPPORTUNITY COST (39.35 -> 58.64s) -->
+    <div id="hud-b4" class="clip mono-header-slot" data-start="39.35" data-duration="19.29" data-track-index="0">
+      <div id="hud-b4-in">
+        <div class="mono-rule-row">
+          <span class="mono-line"></span>
+          <span class="mono-kicker">03 · CAPITAL NO TEMPO</span>
+          <span class="mono-line"></span>
+        </div>
+        <h1 class="mono-title">CUSTO DE <span class="gold">OPORTUNIDADE</span></h1>
+      </div>
+    </div>
+
+    <!-- BLOCK 5: WHEN RENT WINS (58.86 -> 77.87s) -->
+    <div id="hud-b5" class="clip mono-header-slot" data-start="58.86" data-duration="19.01" data-track-index="0">
+      <div id="hud-b5-in">
+        <div class="mono-rule-row">
+          <span class="mono-line"></span>
+          <span class="mono-kicker">04 · CURTO PRAZO</span>
+          <span class="mono-line"></span>
+        </div>
+        <h1 class="mono-title">QUANDO <span class="gold">ALUGAR</span> FAZ SENTIDO</h1>
+      </div>
+    </div>
+
+    <!-- BLOCK 6: WHEN BUY WINS (78.09 -> 100.32s) -->
+    <div id="hud-b6" class="clip mono-header-slot" data-start="78.09" data-duration="22.23" data-track-index="0">
+      <div id="hud-b6-in">
+        <div class="mono-rule-row">
+          <span class="mono-line"></span>
+          <span class="mono-kicker">05 · LONGO PRAZO</span>
+          <span class="mono-line"></span>
+        </div>
+        <h1 class="mono-title">QUANDO <span class="gold">COMPRAR</span> VIRA O JOGO</h1>
+      </div>
+    </div>
+
+    <!-- BLOCK 7: CONCLUSION (100.54 -> 115.73s) -->
+    <div id="hud-b7" class="clip mono-header-slot" data-start="100.54" data-duration="15.19" data-track-index="0">
+      <div id="hud-b7-in">
+        <div class="mono-rule-row">
+          <span class="mono-line"></span>
+          <span class="mono-kicker">06 · EQUILÍBRIO</span>
+          <span class="mono-line"></span>
+        </div>
+        <h1 class="mono-title">LIQUIDEZ <span class="gold">×</span> PATRIMÔNIO</h1>
+      </div>
+    </div>
+
+    <!-- BLOCK 8: CTA (115.95 -> 124.97s) — Zero duplicate logo -->
+    <div id="hud-b8" class="clip mono-header-slot" data-start="115.95" data-duration="9.02" data-track-index="0">
+      <div id="hud-b8-in">
+        <div class="mono-rule-row">
+          <span class="mono-line"></span>
+          <span class="mono-kicker">PRÓXIMO PASSO</span>
+          <span class="mono-line"></span>
+        </div>
+        <h1 class="mono-title">SALVA · DIRECT: <span class="gold">CONTA</span></h1>
+      </div>
+    </div>
+
+    <!-- Architectural Blueprint Spec Telemetry Cards (Contextual) -->
+    <div id="spec-b3" class="clip spec-slot" data-start="29.0" data-duration="9.8" data-track-index="1">
+      <div id="spec-b3-in" class="spec-card">
+        <span>ITBI · ESCRITURA · REGISTRO</span>
+        <span class="spec-sep"></span>
+        <span class="spec-val">4% A 5%</span>
+      </div>
+    </div>
+
+    <div id="spec-b4" class="clip spec-slot" data-start="42.5" data-duration="15.2" data-track-index="1">
+      <div id="spec-b4-in" class="spec-card">
+        <span>ENTRADA INVESTIDA</span>
+        <span class="spec-sep"></span>
+        <span class="spec-val">JUROS × ALUGUEL</span>
+      </div>
+    </div>
+
+    <div id="spec-b5" class="clip spec-slot" data-start="61.5" data-duration="15.5" data-track-index="1">
+      <div id="spec-b5-in" class="spec-card">
+        <span>HORIZONTE <span class="spec-val">&lt; 5 ANOS</span></span>
+        <span class="spec-sep"></span>
+        <span>CAIXA PROTEGIDO</span>
+      </div>
+    </div>
+
+    <div id="spec-b6" class="clip spec-slot" data-start="81.0" data-duration="18.2" data-track-index="1">
+      <div id="spec-b6-in" class="spec-card">
+        <span>HORIZONTE <span class="spec-val">5+ ANOS</span></span>
+        <span class="spec-sep"></span>
+        <span>PATRIMÔNIO REAL</span>
+      </div>
+    </div>
+
+    <!-- OFFICIAL PINCIARA OUTRO VIGNETTE (125.0s -> 128.0s, 3.0s) -->
+    <div id="hud-outro" class="clip outro-slot" data-start="125" data-duration="3" data-track-index="4">
+      <div id="hud-outro-in" class="outro-bg">
+        <div class="outro-logo-wrap">
+          <img class="outro-logo" src="assets/Logotipo.svg" alt="Pinciara Imóveis Exclusivos CRECI CJ7119" />
+          <div id="outro-sheen" class="outro-sheen"></div>
+        </div>
+        <div class="outro-hairline" data-layout-ignore></div>
+        <div class="outro-tag">DECISÕES IMOBILIÁRIAS COM CLAREZA</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Diamond orientation + narrative balance glide for Split-Axis Cursor
+    tl.set("#balance-cursor", { rotation: 45, x: 0 }, 0);
+    tl.to("#balance-cursor", { x: 85, duration: 2.0, ease: "power2.inOut" }, 19.2);
+    tl.to("#balance-cursor", { x: -115, duration: 2.2, ease: "power2.inOut" }, 39.5);
+    tl.to("#balance-cursor", { x: -210, duration: 2.0, ease: "power2.inOut" }, 59.0);
+    tl.to("#balance-cursor", { x: 210, duration: 2.4, ease: "power2.inOut" }, 78.2);
+    tl.to("#balance-cursor", { x: 0, duration: 2.0, ease: "power2.inOut" }, 100.8);
+
+    // Block 1 fade out smoothly
+    tl.fromTo("#hud-b1-in", { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.35, ease: "power2.in" }, 6.45);
+
+    const headers = [
+      ["#hud-b2-in", 7.06, 11.74],
+      ["#hud-b3-in", 19.02, 20.11],
+      ["#hud-b4-in", 39.35, 19.29],
+      ["#hud-b5-in", 58.86, 19.01],
+      ["#hud-b6-in", 78.09, 22.23],
+      ["#hud-b7-in", 100.54, 15.19],
+      ["#hud-b8-in", 115.95, 9.02],
+    ];
+    for (const [sel, start, dur] of headers) {
+      tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, start);
+      tl.fromTo(
+        sel,
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -10, duration: 0.32, ease: "power2.in", immediateRender: false },
+        start + dur - 0.36
+      );
+    }
+
+    const specs = [
+      ["#spec-b3-in", 29.0, 9.8],
+      ["#spec-b4-in", 42.5, 15.2],
+      ["#spec-b5-in", 61.5, 15.5],
+      ["#spec-b6-in", 81.0, 18.2],
+    ];
+    for (const [sel, start, dur] of specs) {
+      tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, start);
+      tl.fromTo(
+        sel,
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -8, duration: 0.28, ease: "power2.in", immediateRender: false },
+        start + dur - 0.32
+      );
+    }
+
+    // Fade out rail & watermark right before Outro Vignette
+    tl.to(["#rail-in", "#wm-in"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 124.55);
+
+    // Official Pinciara Outro Vignette + Clean Metallic Gold Sheen Sweep (exits fully clean)
+    tl.fromTo("#hud-outro-in", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 125.0);
+    tl.fromTo("#outro-sheen", { x: -240, opacity: 0 }, { x: 420, opacity: 0.85, duration: 0.85, ease: "power1.in" }, 125.45);
+    tl.to("#outro-sheen", { x: 1060, opacity: 0, duration: 0.85, ease: "power1.out" }, 126.3);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hud-overlay"] = tl;
+  </script>
+</template>

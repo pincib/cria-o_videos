@@ -1,0 +1,161 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      font-family: "Montserrat", "Inter", sans-serif;
+      pointer-events: none;
+    }
+
+    /* Discreet Monogram "P" Watermark (opacity 0.30 during video, hidden in outro) */
+    .watermark-p {
+      position: absolute;
+      left: 64px;
+      top: 244px;
+      width: 46px;
+      height: 46px;
+      border: 1.5px solid rgba(255, 187, 0, 0.55);
+      background: rgba(5, 5, 5, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.30;
+    }
+
+    .watermark-p span {
+      font-family: "Montserrat", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffbb00;
+      line-height: 1;
+    }
+
+    /* Upper Technical CAD Sheet Code HUD (top: 244px, inside 220px top / 140px right safe zone) */
+    .hud-slot {
+      position: absolute;
+      left: 124px;
+      top: 244px;
+      width: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hud-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(12, 12, 12, 0.86);
+      color: #f5f5f5;
+      padding: 10px 20px;
+      border-left: 4px solid #ffbb00;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .hud-tag .code {
+      color: #ffbb00;
+    }
+
+    .hud-tag .sep {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .hud-note {
+      margin-top: 6px;
+      margin-left: 4px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      color: rgba(245, 245, 245, 0.52);
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hud-overlay" data-width="1080" data-height="1920">
+    <!-- Subtle Monogram "P" Watermark -->
+    <div id="wm-clip" class="clip" data-start="0" data-duration="126.5" data-track-index="0" data-layout-allow-safe-zone>
+      <div id="wm-in" class="watermark-p"><span>P</span></div>
+    </div>
+
+    <!-- Block 2 HUD: Oferta x Valor Real -->
+    <div id="hud-b2" class="clip hud-slot" data-start="6.568" data-duration="16.776" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b2-in">
+        <div class="hud-tag"><span class="code">PRANCHA 01</span><span class="sep">·</span>OFERTA × VALOR REAL</div>
+        <div class="hud-note">*exemplo ilustrativo</div>
+      </div>
+    </div>
+
+    <!-- Block 3 HUD: Base Técnica NBR 14653 -->
+    <div id="hud-b3" class="clip hud-slot" data-start="23.624" data-duration="17.448" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b3-in" class="hud-tag"><span class="code">PRANCHA 02</span><span class="sep">·</span>BASE TÉCNICA · NBR 14653</div>
+    </div>
+
+    <!-- Block 4 HUD: Método Comparativo & Homogeneização -->
+    <div id="hud-b4" class="clip hud-slot" data-start="41.352" data-duration="25.008" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b4-in" class="hud-tag"><span class="code">PRANCHA 03</span><span class="sep">·</span>MÉTODO COMPARATIVO · HOMOGENEIZAÇÃO</div>
+    </div>
+
+    <!-- Block 5 HUD: Documentação & Liquidez -->
+    <div id="hud-b5" class="clip hud-slot" data-start="66.64" data-duration="18.744" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b5-in" class="hud-tag"><span class="code">PRANCHA 04</span><span class="sep">·</span>DOCUMENTAÇÃO &amp; LIQUIDEZ</div>
+    </div>
+
+    <!-- Block 6 HUD: Faixa Técnica de Valor -->
+    <div id="hud-b6" class="clip hud-slot" data-start="85.664" data-duration="21.024" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b6-in">
+        <div class="hud-tag"><span class="code">PRANCHA 05</span><span class="sep">·</span>FAIXA TÉCNICA DE VALOR</div>
+        <div class="hud-note">*exemplo ilustrativo</div>
+      </div>
+    </div>
+
+    <!-- Block 7 HUD: Dado Real -->
+    <div id="hud-b7" class="clip hud-slot" data-start="106.968" data-duration="10.2" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b7-in" class="hud-tag"><span class="code">PRANCHA 06</span><span class="sep">·</span>DADO REAL · MELHOR DECISÃO</div>
+    </div>
+
+    <!-- Block 8 HUD: CTA -->
+    <div id="hud-b8" class="clip hud-slot" data-start="117.448" data-duration="9.24" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b8-in" class="hud-tag"><span class="code">SALVA</span><span class="sep">·</span>DIRECT: <span class="code" data-var-text="ctaKeyword">VALOR</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const huds = [
+      ["#hud-b2-in", 6.568, 16.776],
+      ["#hud-b3-in", 23.624, 17.448],
+      ["#hud-b4-in", 41.352, 25.008],
+      ["#hud-b5-in", 66.64, 18.744],
+      ["#hud-b6-in", 85.664, 21.024],
+      ["#hud-b7-in", 106.968, 10.2],
+      ["#hud-b8-in", 117.448, 9.24],
+    ];
+
+    for (const [sel, start, dur] of huds) {
+      tl.fromTo(sel, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, start);
+      tl.fromTo(
+        sel,
+        { opacity: 1, x: 0 },
+        { opacity: 0, x: 10, duration: 0.28, ease: "power2.in", immediateRender: false },
+        start + dur - 0.30
+      );
+    }
+
+    tl.fromTo("#wm-in", { opacity: 0.30 }, { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 126.15);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hud-overlay"] = tl;
+  </script>
+</template>

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:02,942
+Nem todo ponto tem esses problemas.
+
+2
+00:00:02,892 --> 00:00:07,416
+Mas conferir antes custa pouco, e descobrir depois custa caro.
+

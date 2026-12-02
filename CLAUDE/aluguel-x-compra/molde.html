@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      @font-face { font-family: "Calibri"; src: local("Calibri"); }
+      :root {
+        --ouro: #ffbb00;
+        --laranja: #d46e00;
+        --grafite: #333333;
+        --preto: #050505;
+        --branco: #f4f2ee;
+        --titulo: "Montserrat", sans-serif;
+        --texto: "Calibri", "Montserrat", sans-serif;
+      }
+      /* Tema: data-tema="escuro" (dinheiro: financiamento, custos, impostos) ou "claro" (imóvel: planta, área, obra). */
+      #root { --fundo: var(--preto); --tinta: var(--branco); --serie2: var(--branco); }
+      #root[data-tema="claro"] { --fundo: var(--branco); --tinta: var(--grafite); --serie2: var(--grafite); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--preto); }
+      #root { width: 100%; height: 100%; position: relative; font-family: var(--titulo); color: var(--tinta); background: var(--fundo); }
+      #palco { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      /* Texto fica entre 15% e 79% da altura: topo e rodapé são cobertos pela interface do Reels/Shorts/TikTok. */
+      .bloco { position: absolute; left: 108px; right: 108px; top: 300px; text-align: center; }
+      .titulo { font-weight: 800; font-size: 84px; line-height: 1.08; letter-spacing: -0.01em; text-transform: uppercase; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
+      .titulo em { font-style: normal; color: var(--ouro); }
+      .sub { font-family: var(--texto); font-size: 44px; margin-top: 28px; color: var(--tinta); opacity: 0.9; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+      .revisao .titulo { font-size: 60px; margin-bottom: 22px; }
+      #cta { position: absolute; inset: 0; background: var(--fundo); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; }
+      #cta .titulo { font-size: 64px; }
+      #cta .contato { font-family: var(--texto); font-size: 52px; color: var(--ouro); }
+      #root[data-tema="claro"] #cta .contato { color: var(--grafite); font-weight: 700; } /* dourado sobre claro tem pouco contraste em texto pequeno */
+      /* Legendas: base em ~79% da altura, 2 a 4 palavras numa linha, no tempo de cada palavra. */
+      .etiqueta { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 880px; padding: 18px 44px; border: 3px solid var(--ouro); border-radius: 60px; background: rgba(5,5,5,.75); font-weight: 800; font-size: 72px; color: var(--ouro); white-space: nowrap; }
+      .leg { position: absolute; left: 60px; right: 60px; bottom: 400px; opacity: 0; white-space: nowrap; text-align: center; font-family: var(--titulo); font-weight: 700; font-size: 52px; line-height: 1.2; color: var(--branco); text-shadow: 0 2px 12px rgba(0,0,0,.9); }
+      .leg em { font-style: normal; color: var(--ouro); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-tema="escuro" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
+      <canvas id="palco" width="1080" height="1920"></canvas>
+
+{{TITULOS}}
+
+      <div id="legendas" class="clip" data-start="0" data-duration="{{TOTAL}}" data-track-index="3" data-track-kind="captions">
+{{LEGENDAS}}
+      </div>
+
+{{AUDIOS}}
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Títulos entram pela direita e saem pela esquerda, no mesmo lugar.
+      const entra = (sel, t) => tl.from(sel, { x: 1080, opacity: 0, duration: 0.6, ease: "power3.out" }, t);
+      const sai = (sel, t) => tl.to(sel, { x: -1080, opacity: 0, duration: 0.4, ease: "power2.in" }, t);
+{{ANIM}}
+{{LEGJS}}
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { iniciar, trilha, curva } from "./assets/pinciara3d.js";
+
+      const tema = document.getElementById("root").dataset.tema;
+      // Gerado por gerar_html.py a partir dos tempos da voz. Uma câmera só, sempre para a frente / para a direita.
+      // Exemplo ilustrativo: R$ 500 mil, 20% de entrada, SAC 35 anos ~11% a.a., ITBI + cartório ~4%. Conferir antes de publicar.
+      const plano = [
+{{PLANO}}
+      ];
+      iniciar(document.getElementById("palco"), plano.map((p) => ({ tema, ...p })));
+    </script>
+  </body>
+</html>

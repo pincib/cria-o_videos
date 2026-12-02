@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "historyId": "886bca72-f46d-46b5-a70d-76acc3f4996f",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\89\\89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "CLAUDE.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\89\\89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "assets/Logotipo.svg": {
+      "hash": "7d9f9faa2c6aa1e3e1f72c774636a2f1f2bd7da37f54fcf7055b646aca3ff941",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\7d\\7d9f9faa2c6aa1e3e1f72c774636a2f1f2bd7da37f54fcf7055b646aca3ff941"
+    },
+    "assets/narration.srt": {
+      "hash": "5b9336fa8cd0a247a97326dbc7b630ac3ecc91795d6e104f35805e6769c6724f",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\5b\\5b9336fa8cd0a247a97326dbc7b630ac3ecc91795d6e104f35805e6769c6724f"
+    },
+    "assets/narration_words.json": {
+      "hash": "fa14397cd5626657d36bde4e4367f7ecbad9b004d36a44f216f791d53fb0fce5",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\fa\\fa14397cd5626657d36bde4e4367f7ecbad9b004d36a44f216f791d53fb0fce5"
+    },
+    "build_captions.py": {
+      "hash": "82f3aabd3dba7ee210766265278b5c479b09054217aeeb20d99cccbd1a90cea6",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\82\\82f3aabd3dba7ee210766265278b5c479b09054217aeeb20d99cccbd1a90cea6"
+    },
+    "compositions/captions.html": {
+      "hash": "6cbe267515e5f81345a93a283295044b43b57d3c2ed0ae4f2240176e7a315b59",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\6c\\6cbe267515e5f81345a93a283295044b43b57d3c2ed0ae4f2240176e7a315b59"
+    },
+    "compositions/hud-overlay.html": {
+      "hash": "9a657da65b991d9d44823f43a56ba8c398d69a42bee5a67c2a12b97221b0d368",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\9a\\9a657da65b991d9d44823f43a56ba8c398d69a42bee5a67c2a12b97221b0d368"
+    },
+    "compositions/scene-3d.html": {
+      "hash": "e61a72f66fcb9356c5ac047e1133a929e6987196d7501bf24395d8883327bd32",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\e6\\e61a72f66fcb9356c5ac047e1133a929e6987196d7501bf24395d8883327bd32"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "5ba949cd3da82a322ec16432ee9e58600d5d1cb1e9b5d00d2574d87a5e3cbf6a",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\5b\\5ba949cd3da82a322ec16432ee9e58600d5d1cb1e9b5d00d2574d87a5e3cbf6a"
+    },
+    "lib/three/RoomEnvironment.js": {
+      "hash": "60ff436eba6a161f7b6040175579e14b87bd6169dd597a615b5f98d10f899b9d",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\60\\60ff436eba6a161f7b6040175579e14b87bd6169dd597a615b5f98d10f899b9d"
+    },
+    "lib/three/three.module.js": {
+      "hash": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\10\\104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+    },
+    "meta.json": {
+      "hash": "dbb5337109bf4c1aa82bcd0651b4518cc9c12fb723262166e9d3b98e55249c56",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\db\\dbb5337109bf4c1aa82bcd0651b4518cc9c12fb723262166e9d3b98e55249c56"
+    },
+    "package.json": {
+      "hash": "d5eed4281c94a303a5dc3283508397300a6c0337677a208970d1595126b83f86",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\d5\\d5eed4281c94a303a5dc3283508397300a6c0337677a208970d1595126b83f86"
+    },
+    "assets/music_bed.mp3": {
+      "hash": "49b7c8cd3cbee9eb77b802ed90a131662863132a315e4f0eb7352806e8c8ba8d",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\49\\49b7c8cd3cbee9eb77b802ed90a131662863132a315e4f0eb7352806e8c8ba8d"
+    },
+    "assets/narration.mp3": {
+      "hash": "1f4676590439a10d0db6eaa031571c219550168f936af25746f043123878c3af",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\1f\\1f4676590439a10d0db6eaa031571c219550168f936af25746f043123878c3af"
+    },
+    "lib/three/three.core.js": {
+      "hash": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\886bca72-f46d-46b5-a70d-76acc3f4996f\\blobs\\61\\613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "7c40c652-2e98-46e2-acca-964db5f5d347"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "7c40c652-2e98-46e2-acca-964db5f5d347",
+        "scope": "project",
+        "report": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-v2-sculptural\\.hyperframes\\artifacts\\checks\\7c40c652-2e98-46e2-acca-964db5f5d347.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796232200689,
+        "contentHash": "14970befa1054da92bdbafea052898ef3665b9606be1d8a67615380a0013a33a",
+        "revision": null,
+        "inputFingerprint": "770849c595b196d013fc6ffd80ceab3ce6d5384c837c659cb43f0b891904f61b",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "eefadc97-9524-4cc0-a90d-c4a450e59ee6-5"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "eefadc97-9524-4cc0-a90d-c4a450e59ee6-0",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-v2-sculptural\\.hyperframes\\audit\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796232213683,
+        "contentHash": "90d6bbb035fa28a871ac522e8c04f0b0d2bca8ba6e894ffc4ae62c282a994064",
+        "revision": null,
+        "inputFingerprint": "770849c595b196d013fc6ffd80ceab3ce6d5384c837c659cb43f0b891904f61b",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "eefadc97-9524-4cc0-a90d-c4a450e59ee6-1",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-v2-sculptural\\.hyperframes\\audit\\frame-01-at-34s.png",
+        "time": 34,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796232213683,
+        "contentHash": "815ac880a231e091746cdfe6dfa8e10970c69fc96c2ff0b64bbe3269144d9037",
+        "revision": null,
+        "inputFingerprint": "770849c595b196d013fc6ffd80ceab3ce6d5384c837c659cb43f0b891904f61b",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "eefadc97-9524-4cc0-a90d-c4a450e59ee6-2",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-v2-sculptural\\.hyperframes\\audit\\frame-02-at-48s.png",
+        "time": 48,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796232213683,
+        "contentHash": "67c0edae88f6a30161bd75d8e98f7e33daa372864714f9fd560a4ae31f9c1c98",
+        "revision": null,
+        "inputFingerprint": "770849c595b196d013fc6ffd80ceab3ce6d5384c837c659cb43f0b891904f61b",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "eefadc97-9524-4cc0-a90d-c4a450e59ee6-3",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-v2-sculptural\\.hyperframes\\audit\\frame-03-at-88s.png",
+        "time": 88,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796232213683,
+        "contentHash": "351eef8b9868086b947ca092020f1722db2c814db4cea0d721a421f600e7c28b",
+        "revision": null,
+        "inputFingerprint": "770849c595b196d013fc6ffd80ceab3ce6d5384c837c659cb43f0b891904f61b",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "eefadc97-9524-4cc0-a90d-c4a450e59ee6-4",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-v2-sculptural\\.hyperframes\\audit\\frame-04-at-126.5s.png",
+        "time": 126.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796232213684,
+        "contentHash": "b5d8e827afe81abe69e1611c43504b234f1ad9c5fc3edeaedaab0228372b638d",
+        "revision": null,
+        "inputFingerprint": "770849c595b196d013fc6ffd80ceab3ce6d5384c837c659cb43f0b891904f61b",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "eefadc97-9524-4cc0-a90d-c4a450e59ee6-5",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-v2-sculptural\\.hyperframes\\audit\\frame-05-at-127.75s.png",
+        "time": 127.75,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796232213684,
+        "contentHash": "402e74532b8bc5b2d9ad07262059a75d6b5ba5d6e6a0d4894c228521c69b0e3a",
+        "revision": null,
+        "inputFingerprint": "770849c595b196d013fc6ffd80ceab3ce6d5384c837c659cb43f0b891904f61b",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}

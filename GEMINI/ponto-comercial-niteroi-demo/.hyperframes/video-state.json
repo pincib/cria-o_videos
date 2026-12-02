@@ -1,0 +1,685 @@
+{
+  "version": 1,
+  "historyId": "1dd39b32-c328-45c9-b744-bf9637e98c8c",
+  "currentRevision": "427e316f-1bc6-4663-a352-67893d0794bd",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\89\\89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "CLAUDE.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\89\\89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "assets/Logotipo.svg": {
+      "hash": "7d9f9faa2c6aa1e3e1f72c774636a2f1f2bd7da37f54fcf7055b646aca3ff941",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\7d\\7d9f9faa2c6aa1e3e1f72c774636a2f1f2bd7da37f54fcf7055b646aca3ff941"
+    },
+    "assets/narration.srt": {
+      "hash": "094faf2da45c7333d9232793674bae96114aae803c46a8bc5a6a12ed21fd648b",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\09\\094faf2da45c7333d9232793674bae96114aae803c46a8bc5a6a12ed21fd648b"
+    },
+    "assets/narration_words.json": {
+      "hash": "8c0392dd924afefaf129461d0acddd9f225d2af50169459354e81ba6cf2f8b33",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\8c\\8c0392dd924afefaf129461d0acddd9f225d2af50169459354e81ba6cf2f8b33"
+    },
+    "compositions/captions.html": {
+      "hash": "1c8b42fa39faba4f48b3811fb942586a56f9b688c410d21f3ef531bb2ea58d04",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\1c\\1c8b42fa39faba4f48b3811fb942586a56f9b688c410d21f3ef531bb2ea58d04"
+    },
+    "compositions/hud-overlay.html": {
+      "hash": "cd7ad556ae57320899a98d8a3cef494a803d494612009254625ce75137235768",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\cd\\cd7ad556ae57320899a98d8a3cef494a803d494612009254625ce75137235768"
+    },
+    "compositions/scene-3d.html": {
+      "hash": "f3b6d51f4063da056e4339798837b5a6336ac481d41420a94534c1b0704119a0",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\f3\\f3b6d51f4063da056e4339798837b5a6336ac481d41420a94534c1b0704119a0"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "906c7e1c1454a925a37dcbca64b64443a3173f2812610145407ae8f4318d36a2",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\90\\906c7e1c1454a925a37dcbca64b64443a3173f2812610145407ae8f4318d36a2"
+    },
+    "lib/three/RoomEnvironment.js": {
+      "hash": "60ff436eba6a161f7b6040175579e14b87bd6169dd597a615b5f98d10f899b9d",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\60\\60ff436eba6a161f7b6040175579e14b87bd6169dd597a615b5f98d10f899b9d"
+    },
+    "lib/three/three.module.js": {
+      "hash": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\10\\104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+    },
+    "meta.json": {
+      "hash": "449235710a070d2dfd8fa27437e62b953f136fdcbee3d79b9a94055182434a33",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\44\\449235710a070d2dfd8fa27437e62b953f136fdcbee3d79b9a94055182434a33"
+    },
+    "package-lock.json": {
+      "hash": "19b0a5256f486550e038d5bbf6eb93b645119dfd263ae4abcd2e65f3b8d453d0",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\19\\19b0a5256f486550e038d5bbf6eb93b645119dfd263ae4abcd2e65f3b8d453d0"
+    },
+    "package.json": {
+      "hash": "ded7b7952d6d457c4d7f80169263ca668fc06e5c45f8ea4504d771f3d0891de6",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\de\\ded7b7952d6d457c4d7f80169263ca668fc06e5c45f8ea4504d771f3d0891de6"
+    },
+    "lib/three/three.core.js": {
+      "hash": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\61\\613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+    },
+    "assets/narration.mp3": {
+      "hash": "c9939e3e9a684d9bd6157fd7088d2b720fa597d957ac2c4f0d632d2b5f314208",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\c9\\c9939e3e9a684d9bd6157fd7088d2b720fa597d957ac2c4f0d632d2b5f314208"
+    }
+  },
+  "revisions": {
+    "7c5246b4-752a-4392-b819-c90bb761a43f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796223079614,
+      "endedAt": 1796223079630,
+      "files": {
+        "assets/narration.wav": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\5b\\5b3472f2c12212c318fb849fcbd29c1e79fea38e873f249f0768322eac90330b",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\94\\9439e57732ca64cd22ba4a9a9820d4b6887f2d5ec426e3595aa4686163ad689e"
+        },
+        "compositions/captions.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\0b\\0b251237e5e83c0269d4aa880a53576202a802c4a8ec6918fc91108e818e5908",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\74\\741373fce9c1f18a6d0dc78161355cfdf266eea45f4d83dc617175117837bc6f"
+        },
+        "compositions/hud-overlay.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\91\\913faa211c74acba615249b0c20097e7765bcaedcda6bb8fe4ede70d52cd6cdf",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\fc\\fcc3a3366229dc7bde98ca2f954a8aed98c04c3ccac3f4b3b3daaa16a368fc01"
+        }
+      }
+    },
+    "ebb9d23e-9397-49ca-bb4b-a8e73b872e8b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796223175633,
+      "endedAt": 1796223175694,
+      "files": {
+        "compositions/scene-3d.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\1f\\1f15412f9c4b8fa3ae1344dfcd4b041aec36ada1b73f3d2c76e9ed5a3a19e5b2",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\2c\\2c4e57263a82ed4bf3967dade03fc3eac7e3428c4436e08b0b383c0094bfb431"
+        }
+      }
+    },
+    "c39a2257-0cd2-45ea-9f1f-e67f70fee64c": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796223503417,
+      "endedAt": 1796223505427,
+      "files": {
+        "assets/narration.mp3": {
+          "before": null,
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\e3\\e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "71ab86e7-fef0-4899-953c-0b9675464684": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796223516283,
+      "endedAt": 1796223518309,
+      "files": {
+        "assets/narration_words.json": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\da\\da07be0847e335cfe471b2e99a0d72b001ca7d39a9d49b605e6ddae0265df871",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\8c\\8c0392dd924afefaf129461d0acddd9f225d2af50169459354e81ba6cf2f8b33"
+        },
+        "assets/narration.mp3": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\e3\\e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\c9\\c9939e3e9a684d9bd6157fd7088d2b720fa597d957ac2c4f0d632d2b5f314208"
+        },
+        "assets/narration.srt": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\6e\\6e27d98ae26299f401f1c621e094acf5807c13a0b165cd6af8b288ea94733b2d",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\09\\094faf2da45c7333d9232793674bae96114aae803c46a8bc5a6a12ed21fd648b"
+        }
+      }
+    },
+    "29833534-dab2-47e9-b572-f9215dd55393": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796223712173,
+      "endedAt": 1796223714180,
+      "files": {
+        "compositions/scene-3d.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\2c\\2c4e57263a82ed4bf3967dade03fc3eac7e3428c4436e08b0b383c0094bfb431",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\f3\\f3b6d51f4063da056e4339798837b5a6336ac481d41420a94534c1b0704119a0"
+        }
+      }
+    },
+    "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796223785850,
+      "endedAt": 1796223790082,
+      "files": {
+        "compositions/captions.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\74\\741373fce9c1f18a6d0dc78161355cfdf266eea45f4d83dc617175117837bc6f",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\1c\\1c8b42fa39faba4f48b3811fb942586a56f9b688c410d21f3ef531bb2ea58d04"
+        },
+        "compositions/hud-overlay.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\fc\\fcc3a3366229dc7bde98ca2f954a8aed98c04c3ccac3f4b3b3daaa16a368fc01",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\cd\\cd7ad556ae57320899a98d8a3cef494a803d494612009254625ce75137235768"
+        },
+        "index.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\1f\\1f298d55d00247bfb9a312aa57f9ea69eb42f6416bb54fae86cab6082b67ebec",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\90\\906c7e1c1454a925a37dcbca64b64443a3173f2812610145407ae8f4318d36a2"
+        }
+      }
+    },
+    "427e316f-1bc6-4663-a352-67893d0794bd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796223843304,
+      "endedAt": 1796223845306,
+      "files": {
+        "assets/narration_timing.json": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\bd\\bd85668ff6a8ea0401df58d95b85df37a1fdadbe6c6b67cec9358022e8ac8e45",
+          "after": null
+        },
+        "assets/narration.wav": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\1dd39b32-c328-45c9-b744-bf9637e98c8c\\blobs\\94\\9439e57732ca64cd22ba4a9a9820d4b6887f2d5ec426e3595aa4686163ad689e",
+          "after": null
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+      "id": "bd7b69fe-22f7-43ac-9db8-5ec00d5d8c9f"
+    },
+    "revisions": {
+      "7c5246b4-752a-4392-b819-c90bb761a43f": [
+        {
+          "id": "fa6ebd57-5eab-4c67-92cb-acb44da75f8a",
+          "scope": "project",
+          "report": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\checks\\fa6ebd57-5eab-4c67-92cb-acb44da75f8a.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796223090285,
+          "contentHash": "e3f26a6e7d288c0c12a46628f38c01f0ee877c76580b9c19237d82601cb8048f",
+          "revision": "7c5246b4-752a-4392-b819-c90bb761a43f",
+          "inputFingerprint": "fc10a758a6c1880e43efa99ed94ca8eeecaad83bbe180782c0bad2455d3e4fc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7": [
+        {
+          "id": "bd7b69fe-22f7-43ac-9db8-5ec00d5d8c9f",
+          "scope": "project",
+          "report": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\checks\\bd7b69fe-22f7-43ac-9db8-5ec00d5d8c9f.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796223830738,
+          "contentHash": "9b6bda2e6972725eb7dd0878dfb88815aefe88e877057fd7ed6ec4734e171928",
+          "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+          "inputFingerprint": "0eddfb15238fbceef52e4c20749637f0a1f083dd8bdf399e10c813e5c86a4814",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "635b8fcc-8384-40a6-91db-d45d76c36528",
+        "scope": "project",
+        "report": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\checks\\635b8fcc-8384-40a6-91db-d45d76c36528.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796223008220,
+        "contentHash": "3dd81e4cdfbbb9a6704889adb36a8e8584536f7408872b7c2d168b01ce956b59",
+        "revision": null,
+        "inputFingerprint": "643e632b6d0981a72aa1a93e8fc2f1a1900495cc61dc13d8077b27412cb2c18b",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+      "id": "743a3dd3-f53d-434d-8ed5-7114f3c49d09-6"
+    },
+    "revisions": {
+      "7c5246b4-752a-4392-b819-c90bb761a43f": [
+        {
+          "scope": "full",
+          "id": "460b74eb-9e14-4486-b6de-d72b5e564485-0",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\5ea17474-ec8c-43c9-b5a7-dbe3617da86c\\frame-00-at-0s.png",
+          "time": 0,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223112176,
+          "contentHash": "a0a0acaab9c3b218de7b30af598531d97a45a625acc52a820f67ef45c6de0c37",
+          "revision": "7c5246b4-752a-4392-b819-c90bb761a43f",
+          "inputFingerprint": "fc10a758a6c1880e43efa99ed94ca8eeecaad83bbe180782c0bad2455d3e4fc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "460b74eb-9e14-4486-b6de-d72b5e564485-1",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\5ea17474-ec8c-43c9-b5a7-dbe3617da86c\\frame-01-at-5.5s.png",
+          "time": 5.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223112176,
+          "contentHash": "e35c47099367d475c90327cb5120063de2e0f4c6bb7aba26e632923fe691ac13",
+          "revision": "7c5246b4-752a-4392-b819-c90bb761a43f",
+          "inputFingerprint": "fc10a758a6c1880e43efa99ed94ca8eeecaad83bbe180782c0bad2455d3e4fc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "460b74eb-9e14-4486-b6de-d72b5e564485-2",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\5ea17474-ec8c-43c9-b5a7-dbe3617da86c\\frame-02-at-11s.png",
+          "time": 11,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223112176,
+          "contentHash": "81ff0f450e66514bf7d5c9374f88b4807245feb7ff0dac03311e97fdf4667a27",
+          "revision": "7c5246b4-752a-4392-b819-c90bb761a43f",
+          "inputFingerprint": "fc10a758a6c1880e43efa99ed94ca8eeecaad83bbe180782c0bad2455d3e4fc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "460b74eb-9e14-4486-b6de-d72b5e564485-3",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\5ea17474-ec8c-43c9-b5a7-dbe3617da86c\\frame-03-at-15.5s.png",
+          "time": 15.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223112177,
+          "contentHash": "d898d522026c70c03244cd6a6b0bec9b440ded7b430e74a2297f739944296cd2",
+          "revision": "7c5246b4-752a-4392-b819-c90bb761a43f",
+          "inputFingerprint": "fc10a758a6c1880e43efa99ed94ca8eeecaad83bbe180782c0bad2455d3e4fc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "460b74eb-9e14-4486-b6de-d72b5e564485-4",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\5ea17474-ec8c-43c9-b5a7-dbe3617da86c\\frame-04-at-20s.png",
+          "time": 20,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223112177,
+          "contentHash": "bae38a23b0929c5e374522dc970fb88921725729552f708b5d331391cfb7cc5b",
+          "revision": "7c5246b4-752a-4392-b819-c90bb761a43f",
+          "inputFingerprint": "fc10a758a6c1880e43efa99ed94ca8eeecaad83bbe180782c0bad2455d3e4fc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "460b74eb-9e14-4486-b6de-d72b5e564485-5",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\5ea17474-ec8c-43c9-b5a7-dbe3617da86c\\frame-05-at-21.75s.png",
+          "time": 21.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223112178,
+          "contentHash": "1f6d9c9a9c4d07f58fedfe052fa812297ba5a64474ce49f8c6fc2ca2ff7b9eea",
+          "revision": "7c5246b4-752a-4392-b819-c90bb761a43f",
+          "inputFingerprint": "fc10a758a6c1880e43efa99ed94ca8eeecaad83bbe180782c0bad2455d3e4fc6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "ebb9d23e-9397-49ca-bb4b-a8e73b872e8b": [
+        {
+          "scope": "full",
+          "id": "4579c34f-9b0f-4a58-881d-34ebb1091cfe-0",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\8c6ff3d7-a657-417c-a2a9-6ea90b3a87af\\frame-00-at-0s.png",
+          "time": 0,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223191268,
+          "contentHash": "ed52029c8bb35690d68e842e59a839714f2ed99a955bd69630cdc8552ba16b5e",
+          "revision": "ebb9d23e-9397-49ca-bb4b-a8e73b872e8b",
+          "inputFingerprint": "f0364fb5ef5efb47376ab86733828454c47d4ce9efdb5469f850a8030a196725",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "4579c34f-9b0f-4a58-881d-34ebb1091cfe-1",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\8c6ff3d7-a657-417c-a2a9-6ea90b3a87af\\frame-01-at-11s.png",
+          "time": 11,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223191268,
+          "contentHash": "28e7ae8585d7c1170d074470ca41b8b0f4d6ce62902d28c219a12349e2011d70",
+          "revision": "ebb9d23e-9397-49ca-bb4b-a8e73b872e8b",
+          "inputFingerprint": "f0364fb5ef5efb47376ab86733828454c47d4ce9efdb5469f850a8030a196725",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "4579c34f-9b0f-4a58-881d-34ebb1091cfe-2",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\8c6ff3d7-a657-417c-a2a9-6ea90b3a87af\\frame-02-at-15.5s.png",
+          "time": 15.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223191269,
+          "contentHash": "5dc825132036453311dd4f9b2e9ad938b734fde89521f8468f3757416fb8bc85",
+          "revision": "ebb9d23e-9397-49ca-bb4b-a8e73b872e8b",
+          "inputFingerprint": "f0364fb5ef5efb47376ab86733828454c47d4ce9efdb5469f850a8030a196725",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "4579c34f-9b0f-4a58-881d-34ebb1091cfe-3",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\8c6ff3d7-a657-417c-a2a9-6ea90b3a87af\\frame-03-at-21.75s.png",
+          "time": 21.75,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223191270,
+          "contentHash": "f9a5c9d2c14b82c6fdcabd4fe3a9100ce2e8d6a498987f5aeb2cc2a2a11ccbf1",
+          "revision": "ebb9d23e-9397-49ca-bb4b-a8e73b872e8b",
+          "inputFingerprint": "f0364fb5ef5efb47376ab86733828454c47d4ce9efdb5469f850a8030a196725",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7": [
+        {
+          "scope": "full",
+          "id": "743a3dd3-f53d-434d-8ed5-7114f3c49d09-0",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\b274eb5b-2be2-45e9-a35a-0a98f2210239\\frame-00-at-0s.png",
+          "time": 0,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223835261,
+          "contentHash": "071e4cbc8b5c4034b67818afe007f19d2aed927674dcdfc0f11d2aacabd72557",
+          "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+          "inputFingerprint": "0eddfb15238fbceef52e4c20749637f0a1f083dd8bdf399e10c813e5c86a4814",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "743a3dd3-f53d-434d-8ed5-7114f3c49d09-1",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\b274eb5b-2be2-45e9-a35a-0a98f2210239\\frame-01-at-15.5s.png",
+          "time": 15.5,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223835273,
+          "contentHash": "d9e90f9c153dab6e8f1ec20eb049e4bc284fe68224783d1e0e8b0c264e381898",
+          "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+          "inputFingerprint": "0eddfb15238fbceef52e4c20749637f0a1f083dd8bdf399e10c813e5c86a4814",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "743a3dd3-f53d-434d-8ed5-7114f3c49d09-2",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\b274eb5b-2be2-45e9-a35a-0a98f2210239\\frame-02-at-34s.png",
+          "time": 34,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223835274,
+          "contentHash": "6b9471c758309a52cb38dddd194b47cff2cc0f54eb4725193e0f9c1405d80eb1",
+          "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+          "inputFingerprint": "0eddfb15238fbceef52e4c20749637f0a1f083dd8bdf399e10c813e5c86a4814",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "743a3dd3-f53d-434d-8ed5-7114f3c49d09-3",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\b274eb5b-2be2-45e9-a35a-0a98f2210239\\frame-03-at-47s.png",
+          "time": 47,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223835275,
+          "contentHash": "756d0901f116de3b78d06f7015f79cc016386b664ff1a89cfa880fb6fee3350f",
+          "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+          "inputFingerprint": "0eddfb15238fbceef52e4c20749637f0a1f083dd8bdf399e10c813e5c86a4814",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "743a3dd3-f53d-434d-8ed5-7114f3c49d09-4",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\b274eb5b-2be2-45e9-a35a-0a98f2210239\\frame-04-at-53s.png",
+          "time": 53,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223835276,
+          "contentHash": "95bcda2be3dc9a3452a2571a6fb25153aac9a55dcacb87ce2ce99f5b7d4cf861",
+          "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+          "inputFingerprint": "0eddfb15238fbceef52e4c20749637f0a1f083dd8bdf399e10c813e5c86a4814",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "743a3dd3-f53d-434d-8ed5-7114f3c49d09-5",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\b274eb5b-2be2-45e9-a35a-0a98f2210239\\frame-05-at-64s.png",
+          "time": 64,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223835278,
+          "contentHash": "512fd06e818db8262d6c653912fdf8df8c91d47c651a27a307d8d47c7261b2e5",
+          "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+          "inputFingerprint": "0eddfb15238fbceef52e4c20749637f0a1f083dd8bdf399e10c813e5c86a4814",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "743a3dd3-f53d-434d-8ed5-7114f3c49d09-6",
+          "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\ponto-comercial-niteroi-demo\\.hyperframes\\artifacts\\snapshots\\b274eb5b-2be2-45e9-a35a-0a98f2210239\\frame-06-at-65.25s.png",
+          "time": 65.25,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796223835279,
+          "contentHash": "512fd06e818db8262d6c653912fdf8df8c91d47c651a27a307d8d47c7261b2e5",
+          "revision": "c2e2e59c-5b43-4190-91a0-8dc5e1b232b7",
+          "inputFingerprint": "0eddfb15238fbceef52e4c20749637f0a1f083dd8bdf399e10c813e5c86a4814",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  }
+}

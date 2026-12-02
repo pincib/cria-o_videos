@@ -1,0 +1,534 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 399 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-demo\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 93 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-demo\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 15 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-demo\\compositions\\hud-overlay.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 805 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\aluguel-x-compra-demo\\compositions\\scene-3d.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "128",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:58273/lib/three/three.core.js",
+        "line": 2014
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-start": "0",
+          "data-track-index": "2",
+          "data-track-kind": "captions",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "125"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 289.22,
+          "y": 1461.31,
+          "width": 384.56,
+          "height": 42
+        },
+        "time": 21.333,
+        "rect": {
+          "left": 289.22,
+          "top": 1461.31,
+          "right": 673.78,
+          "bottom": 1503.31,
+          "width": 384.56,
+          "height": 42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "comparar só o aluguel",
+        "message": "<div> \"comparar só o aluguel\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.333,
+        "lastSeen": 120.889,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          21.333,
+          35.556,
+          49.778,
+          64,
+          78.222,
+          92.444,
+          106.667,
+          120.889
+        ]
+      }
+    ],
+    "duration": 128,
+    "samples": [
+      7.111,
+      21.333,
+      35.556,
+      49.778,
+      64,
+      78.222,
+      92.444,
+      106.667,
+      120.889
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.93:1; WCAG AA requires 4.5:1.",
+        "text": "ALUGUEL",
+        "fg": "rgb(236,230,212)",
+        "bg": "rgb(188,165,101)",
+        "ratio": 1.93,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(62,60,56)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(4) > div > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 180,
+          "y": 422,
+          "width": 108.515625,
+          "height": 20
+        },
+        "time": 64,
+        "times": [
+          35.556,
+          64
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.82:1; WCAG AA requires 4.5:1.",
+        "text": "COMPRA",
+        "fg": "rgb(255,187,0)",
+        "bg": "rgb(152,146,132)",
+        "ratio": 1.82,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(57,42,0)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(4) > div > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 679.4375,
+          "y": 422,
+          "width": 100.5625,
+          "height": 20
+        },
+        "time": 64,
+        "times": [
+          64
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.93:1; WCAG AA requires 3:1.",
+        "text": "04 · CURTO PRAZO",
+        "fg": "rgb(255,187,0)",
+        "bg": "rgb(142,142,140)",
+        "ratio": 1.93,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(86,63,0)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(9) > div > div > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 345.4375,
+          "y": 290,
+          "width": 269.109375,
+          "height": 24
+        },
+        "time": 64,
+        "times": [
+          64
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.2:1; WCAG AA requires 3:1.",
+        "text": "ALUGAR",
+        "fg": "rgb(255,187,0)",
+        "bg": "rgb(133,132,132)",
+        "ratio": 2.2,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(76,56,0)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(9) > div > h1 > span",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 354.859375,
+          "y": 322,
+          "width": 165.28125,
+          "height": 44
+        },
+        "time": 64,
+        "times": [
+          64
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      7.111,
+      35.556,
+      64,
+      92.444,
+      120.889
+    ],
+    "checked": 40,
+    "passed": 35
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 21 text elements stay under it for 0.5 s or more, the smallest \"ALUGUEL\" at 17 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ALUGUEL",
+        "selector": "div.balance-labels > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 180,
+          "y": 422,
+          "width": 108.52,
+          "height": 20
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          7.265,
+          19.232,
+          29.275,
+          29.275,
+          39.533,
+          42.738,
+          42.738,
+          58.978,
+          61.756,
+          61.756,
+          61.756,
+          78.21,
+          81.202,
+          81.202,
+          81.202,
+          100.648,
+          116.247,
+          125.222
+        ],
+        "fontPx": 17,
+        "floorPx": 28,
+        "seconds": 125.009,
+        "elements": [
+          {
+            "selector": "div.balance-labels > span:nth-of-type(1)",
+            "text": "ALUGUEL",
+            "fontPx": 17,
+            "time": 0,
+            "seconds": 125.009
+          },
+          {
+            "selector": "span.buy-lbl",
+            "text": "COMPRA",
+            "fontPx": 17,
+            "time": 0,
+            "seconds": 125.009
+          },
+          {
+            "selector": "#hud-b1-in > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "DECISÃO IMOBILIÁRIA",
+            "fontPx": 20,
+            "time": 0,
+            "seconds": 6.838
+          },
+          {
+            "selector": "#hud-b2-in > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "01 · PONTO DE PARTIDA",
+            "fontPx": 20,
+            "time": 7.265,
+            "seconds": 11.54
+          },
+          {
+            "selector": "#hud-b3-in > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "02 · CUSTO INICIAL",
+            "fontPx": 20,
+            "time": 19.232,
+            "seconds": 19.873
+          },
+          {
+            "selector": "#hud-b4-in > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "03 · CAPITAL NO TEMPO",
+            "fontPx": 20,
+            "time": 39.533,
+            "seconds": 19.232
+          },
+          {
+            "selector": "#hud-b5-in > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "04 · CURTO PRAZO",
+            "fontPx": 20,
+            "time": 58.978,
+            "seconds": 18.805
+          },
+          {
+            "selector": "#hud-b6-in > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "05 · LONGO PRAZO",
+            "fontPx": 20,
+            "time": 78.21,
+            "seconds": 22.224
+          },
+          {
+            "selector": "#hud-b7-in > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "06 · EQUILÍBRIO",
+            "fontPx": 20,
+            "time": 100.648,
+            "seconds": 15.172
+          },
+          {
+            "selector": "#hud-b8-in > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "PRÓXIMO PASSO",
+            "fontPx": 20,
+            "time": 116.247,
+            "seconds": 8.762
+          },
+          {
+            "selector": "#spec-b3-in > span:nth-of-type(1)",
+            "text": "ITBI · ESCRITURA · REGISTRO",
+            "fontPx": 22,
+            "time": 29.275,
+            "seconds": 9.617
+          },
+          {
+            "selector": "#spec-b3-in > span:nth-of-type(3)",
+            "text": "4% A 5%",
+            "fontPx": 22,
+            "time": 29.275,
+            "seconds": 9.617
+          },
+          {
+            "selector": "#spec-b4-in > span:nth-of-type(1)",
+            "text": "ENTRADA INVESTIDA",
+            "fontPx": 22,
+            "time": 42.738,
+            "seconds": 14.958
+          },
+          {
+            "selector": "#spec-b4-in > span:nth-of-type(3)",
+            "text": "JUROS × ALUGUEL",
+            "fontPx": 22,
+            "time": 42.738,
+            "seconds": 14.958
+          },
+          {
+            "selector": "#spec-b5-in > span:nth-of-type(1)",
+            "text": "HORIZONTE",
+            "fontPx": 22,
+            "time": 61.756,
+            "seconds": 15.386
+          },
+          {
+            "selector": "#spec-b5-in > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "< 5 ANOS",
+            "fontPx": 22,
+            "time": 61.756,
+            "seconds": 15.386
+          },
+          {
+            "selector": "#spec-b5-in > span:nth-of-type(3)",
+            "text": "CAIXA PROTEGIDO",
+            "fontPx": 22,
+            "time": 61.756,
+            "seconds": 15.386
+          },
+          {
+            "selector": "#spec-b6-in > span:nth-of-type(1)",
+            "text": "HORIZONTE",
+            "fontPx": 22,
+            "time": 81.202,
+            "seconds": 17.95
+          },
+          {
+            "selector": "#spec-b6-in > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "5+ ANOS",
+            "fontPx": 22,
+            "time": 81.202,
+            "seconds": 17.95
+          },
+          {
+            "selector": "#spec-b6-in > span:nth-of-type(3)",
+            "text": "PATRIMÔNIO REAL",
+            "fontPx": 22,
+            "time": 81.202,
+            "seconds": 17.95
+          },
+          {
+            "selector": "div.outro-tag",
+            "text": "DECISÕES IMOBILIÁRIAS COM CLAREZA",
+            "fontPx": 22,
+            "time": 125.222,
+            "seconds": 2.778
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.21399999999999864,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,820 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #three-stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3d" data-width="1080" data-height="1920">
+    <canvas id="three-stage" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+
+  <script type="module">
+    import * as THREE from "./lib/three/three.module.js";
+    import { RoomEnvironment } from "./lib/three/RoomEnvironment.js";
+
+    const WIDTH = 1080;
+    const HEIGHT = 1920;
+    const DURATION = 128.0;
+
+    // Seeded PRNG (strictly deterministic, zero Math.random())
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const easeInOutCubic = (t) => {
+      const x = clamp(t, 0, 1);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+    // 1. Procedural Dark Carrara Marble Texture
+    function createDarkMarbleTexture() {
+      const size = 512;
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      const rand = mulberry32(711902);
+
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "#101010");
+      grad.addColorStop(0.5, "#171717");
+      grad.addColorStop(1, "#0d0d0d");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      for (let v = 0; v < 28; v++) {
+        ctx.beginPath();
+        let x = rand() * size;
+        let y = 0;
+        ctx.moveTo(x, y);
+        const drift = (rand() - 0.35) * 30;
+        const alpha = 0.045 + rand() * 0.11;
+        ctx.strokeStyle =
+          v % 8 === 0
+            ? `rgba(255, 187, 0, ${alpha * 0.72})`
+            : `rgba(195, 195, 195, ${alpha})`;
+        ctx.lineWidth = 0.6 + rand() * 2.0;
+        for (let step = 1; step <= 18; step++) {
+          x += drift + (rand() - 0.5) * 32;
+          y = (step / 18) * size;
+          ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      return tex;
+    }
+
+    // 2. Brushed Gold Micro-Grain Bump Texture
+    function createBrushedMetalTexture() {
+      const size = 256;
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      const rand = mulberry32(42071);
+      ctx.fillStyle = "#808080";
+      ctx.fillRect(0, 0, size, size);
+      for (let y = 0; y < size; y++) {
+        const lum = Math.floor(110 + rand() * 38);
+        ctx.fillStyle = `rgb(${lum},${lum},${lum})`;
+        ctx.fillRect(0, y, size, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 2);
+      return tex;
+    }
+
+    // 3. Crisp Canvas Label Texture for 3D Architectural Plinth Engravings
+    function createPlinthLabelTexture(text, color = "#FFBB00", bgAlpha = 0.0) {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 128;
+      const ctx = c.getContext("2d");
+      if (bgAlpha > 0) {
+        ctx.fillStyle = `rgba(5,5,5,${bgAlpha})`;
+        ctx.fillRect(0, 0, 512, 128);
+      }
+      ctx.font = "700 44px Montserrat, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = color;
+      ctx.fillText(text, 256, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Renderer Setup (Pinciara Standard)
+    const canvas = document.getElementById("three-stage");
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance",
+      preserveDrawingBuffer: true,
+    });
+    renderer.setSize(WIDTH, HEIGHT, false);
+    renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050505);
+    scene.fog = new THREE.FogExp2(0x050505, 0.017);
+
+    // Studio RoomEnvironment for genuine gold PBR reflections
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    scene.environmentIntensity = 0.68;
+
+    // Camera (Contained Architectural FOV 35°)
+    const camera = new THREE.PerspectiveCamera(35, WIDTH / HEIGHT, 0.1, 140);
+
+    // 3-Point Architectural Studio Lighting
+    const keyLight = new THREE.DirectionalLight(0xfff6e5, 2.35);
+    keyLight.position.set(11, 18, 12);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 2;
+    keyLight.shadow.camera.far = 48;
+    const d = 14;
+    keyLight.shadow.camera.left = -d;
+    keyLight.shadow.camera.right = d;
+    keyLight.shadow.camera.top = d;
+    keyLight.shadow.camera.bottom = -d;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.HemisphereLight(0xdce8f5, 0x2a241b, 0.65);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffbb00, 1.25);
+    rimLight.position.set(-12, 9, -11);
+    scene.add(rimLight);
+
+    // Warm interior residence point light (controlled dynamically)
+    const houseWarmLight = new THREE.PointLight(0xffbb00, 2.6, 11, 1.6);
+    houseWarmLight.position.set(0, 1.35, 0);
+    scene.add(houseWarmLight);
+
+    // Shared PBR Materials
+    const marbleTex = createDarkMarbleTexture();
+    const brushedTex = createBrushedMetalTexture();
+
+    const matDarkMarble = new THREE.MeshPhysicalMaterial({
+      map: marbleTex,
+      color: 0xffffff,
+      metalness: 0.06,
+      roughness: 0.22,
+      clearcoat: 0.42,
+      clearcoatRoughness: 0.18,
+    });
+
+    const matGraphite = new THREE.MeshStandardMaterial({
+      color: 0x333333,
+      metalness: 0.18,
+      roughness: 0.52,
+    });
+
+    const matDarkSlate = new THREE.MeshStandardMaterial({
+      color: 0x202020,
+      metalness: 0.25,
+      roughness: 0.48,
+    });
+
+    const matOffWhite = new THREE.MeshStandardMaterial({
+      color: 0xf2f0eb,
+      metalness: 0.04,
+      roughness: 0.42,
+    });
+
+    const matGold = new THREE.MeshStandardMaterial({
+      color: 0xffbb00,
+      metalness: 0.88,
+      roughness: 0.28,
+      bumpMap: brushedTex,
+      bumpScale: 0.015,
+    });
+
+    const matAmber = new THREE.MeshStandardMaterial({
+      color: 0xd46e00,
+      metalness: 0.82,
+      roughness: 0.32,
+      bumpMap: brushedTex,
+      bumpScale: 0.015,
+    });
+
+    const matGoldEmissive = new THREE.MeshStandardMaterial({
+      color: 0xffbb00,
+      emissive: 0xffbb00,
+      emissiveIntensity: 0.85,
+      metalness: 0.5,
+      roughness: 0.3,
+    });
+
+    const matGlass = new THREE.MeshPhysicalMaterial({
+      color: 0xffe4a0,
+      emissive: 0xffaa00,
+      emissiveIntensity: 0.25,
+      metalness: 0.05,
+      roughness: 0.12,
+      transparent: true,
+      opacity: 0.52,
+    });
+
+    const matLiquidityPlane = new THREE.MeshStandardMaterial({
+      color: 0x3d434a,
+      metalness: 0.25,
+      roughness: 0.35,
+      transparent: true,
+      opacity: 0.24,
+    });
+
+    const matEquityPlane = new THREE.MeshStandardMaterial({
+      color: 0xffbb00,
+      metalness: 0.8,
+      roughness: 0.3,
+      transparent: true,
+      opacity: 0.2,
+    });
+
+    function addGoldEdges(mesh, opacity = 0.55, color = 0xffbb00) {
+      const edges = new THREE.EdgesGeometry(mesh.geometry);
+      const line = new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color, transparent: true, opacity })
+      );
+      mesh.add(line);
+      return line;
+    }
+
+    // =========================================================================
+    // SINGLE CONTINUOUS ARCHITECTURAL PLINTH (DARK CARRARA MARBLE)
+    // =========================================================================
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    // Main Plinth Base (wide enough to hold House + Right Financial Wing + Front-Left Timeline)
+    const plinthGeo = new THREE.BoxGeometry(24, 0.7, 16);
+    const plinth = new THREE.Mesh(plinthGeo, matDarkMarble);
+    plinth.position.set(1.6, -0.35, 0.5);
+    plinth.receiveShadow = true;
+    worldGroup.add(plinth);
+    addGoldEdges(plinth, 0.38);
+
+    // Subtle Gold Blueprint Coordinate Grid on Plinth Surface
+    const gridHelper = new THREE.GridHelper(22, 22, 0xffbb00, 0x333333);
+    gridHelper.position.set(1.6, 0.008, 0.5);
+    gridHelper.material.opacity = 0.18;
+    gridHelper.material.transparent = true;
+    worldGroup.add(gridHelper);
+
+    // Split-Axis Gold Divider Line (Divides Plinth into Liquidity [Left] vs Equity [Right])
+    const splitLineMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.055, 0.025, 11.5),
+      matGoldEmissive
+    );
+    splitLineMesh.position.set(0, 0.015, 0.8);
+    worldGroup.add(splitLineMesh);
+
+    const leftZonePlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.2, 7.6),
+      matLiquidityPlane
+    );
+    leftZonePlane.rotation.x = -Math.PI / 2;
+    leftZonePlane.position.set(-2.75, 0.012, 0.2);
+    worldGroup.add(leftZonePlane);
+
+    const rightZonePlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.2, 7.6),
+      matEquityPlane
+    );
+    rightZonePlane.rotation.x = -Math.PI / 2;
+    rightZonePlane.position.set(2.75, 0.012, 0.2);
+    worldGroup.add(rightZonePlane);
+
+    // Engraved floor labels for Left / Right Equilibrium
+    const lblLiquidity = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 0.8),
+      new THREE.MeshBasicMaterial({
+        map: createPlinthLabelTexture("LIQUIDEZ", "#D8D8D8"),
+        transparent: true,
+        opacity: 0.75,
+        depthWrite: false,
+      })
+    );
+    lblLiquidity.rotation.x = -Math.PI / 2;
+    lblLiquidity.position.set(-2.8, 0.02, 3.35);
+    worldGroup.add(lblLiquidity);
+
+    const lblEquity = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.4, 0.85),
+      new THREE.MeshBasicMaterial({
+        map: createPlinthLabelTexture("PATRIMÔNIO", "#FFBB00"),
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false,
+      })
+    );
+    lblEquity.rotation.x = -Math.PI / 2;
+    lblEquity.position.set(2.8, 0.02, 3.35);
+    worldGroup.add(lblEquity);
+
+    // =========================================================================
+    // HERO SUBJECT: CONTEMPORARY LUXURY RESIDENCE MAQUETTE (CENTER [0,0,0])
+    // =========================================================================
+    const houseGroup = new THREE.Group();
+    worldGroup.add(houseGroup);
+
+    // Raised Architectural Deck Pad
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.16, 4.2), matDarkSlate);
+    deck.position.set(0, 0.08, 0);
+    deck.receiveShadow = true;
+    deck.castShadow = true;
+    houseGroup.add(deck);
+    addGoldEdges(deck, 0.48);
+
+    // Ground Floor Base (Off-White Architectural Volume)
+    const gfFloor = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.1, 3.4), matOffWhite);
+    gfFloor.position.set(0, 0.21, 0);
+    gfFloor.receiveShadow = true;
+    houseGroup.add(gfFloor);
+
+    // Interior Cutaway Walls (Visible when roof & upper volume lift during Block 6)
+    const interiorGroup = new THREE.Group();
+    houseGroup.add(interiorGroup);
+
+    const wallBack = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.35, 0.14), matOffWhite);
+    wallBack.position.set(0, 0.92, -1.55);
+    wallBack.castShadow = true;
+    interiorGroup.add(wallBack);
+
+    const wallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.35, 3.1), matOffWhite);
+    wallLeft.position.set(-2.05, 0.92, 0);
+    wallLeft.castShadow = true;
+    interiorGroup.add(wallLeft);
+
+    const wallDivider = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.28, 1.9), matOffWhite);
+    wallDivider.position.set(-0.35, 0.88, -0.5);
+    interiorGroup.add(wallDivider);
+    addGoldEdges(wallDivider, 0.45);
+
+    const wallRight = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.35, 2.2), matGraphite);
+    wallRight.position.set(2.05, 0.92, -0.45);
+    wallRight.castShadow = true;
+    interiorGroup.add(wallRight);
+
+    // Minimalist Interior Architectural Furniture Silhouettes (Sofa, Island, Table)
+    const island = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.42, 0.55), matGold);
+    island.position.set(-1.15, 0.47, -0.6);
+    interiorGroup.add(island);
+
+    const lounge = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.34, 0.65), matGraphite);
+    lounge.position.set(0.85, 0.43, -0.4);
+    interiorGroup.add(lounge);
+    addGoldEdges(lounge, 0.35);
+
+    // Front Panoramic Glass Facade + Gold Mullions
+    const glassFront = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.3, 0.08), matGlass);
+    glassFront.position.set(0, 0.9, 1.52);
+    houseGroup.add(glassFront);
+
+    for (let i = -1; i <= 1; i++) {
+      const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.35, 0.12), matGold);
+      mullion.position.set(i * 1.15, 0.92, 1.54);
+      houseGroup.add(mullion);
+    }
+
+    // Upper Cantilevered Volume + Roof Group (Lifts smoothly in Block 6 Cutaway!)
+    const upperGroup = new THREE.Group();
+    houseGroup.add(upperGroup);
+
+    const slabMid = new THREE.Mesh(new THREE.BoxGeometry(4.9, 0.18, 3.85), matOffWhite);
+    slabMid.position.set(0.15, 1.66, 0.1);
+    slabMid.castShadow = true;
+    slabMid.receiveShadow = true;
+    upperGroup.add(slabMid);
+    addGoldEdges(slabMid, 0.55);
+
+    const upperVolume = new THREE.Mesh(new THREE.BoxGeometry(3.5, 1.28, 2.85), matGraphite);
+    upperVolume.position.set(0.55, 2.38, -0.15);
+    upperVolume.castShadow = true;
+    upperVolume.receiveShadow = true;
+    upperGroup.add(upperVolume);
+    const upperEdges = addGoldEdges(upperVolume, 0.68);
+
+    const upperGlass = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.95, 0.08), matGlass);
+    upperGlass.position.set(0.55, 2.36, 1.29);
+    upperGroup.add(upperGlass);
+
+    // Gold Brise-Soleil Architectural Fins on Upper Facade
+    for (let k = 0; k < 5; k++) {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.05, 0.18), matGold);
+      fin.position.set(-0.95 + k * 0.22, 2.38, 1.34);
+      upperGroup.add(fin);
+    }
+
+    // Cantilevered Roof Crown with Gold Perimeter Trim
+    const roofCap = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.14, 3.35), matDarkSlate);
+    roofCap.position.set(0.55, 3.08, -0.1);
+    roofCap.castShadow = true;
+    upperGroup.add(roofCap);
+    const roofEdges = addGoldEdges(roofCap, 0.85);
+
+    // Subtle Architectural Context Blocks (Neighboring Minimalist Massing for Scale)
+    const contextMat = new THREE.MeshStandardMaterial({
+      color: 0x161616,
+      metalness: 0.1,
+      roughness: 0.72,
+    });
+    const ctxBlocks = [
+      [-6.8, 0.55, -4.6, 2.6, 1.1, 2.4],
+      [-3.5, 0.45, -5.6, 2.4, 0.9, 2.0],
+      [3.8, 0.6, -5.4, 2.8, 1.2, 2.2],
+      [-7.2, 0.4, -0.8, 2.0, 0.8, 2.8],
+    ];
+    for (const [bx, by, bz, bw, bh, bd] of ctxBlocks) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), contextMat);
+      m.position.set(bx, by, bz);
+      m.receiveShadow = true;
+      worldGroup.add(m);
+      addGoldEdges(m, 0.14);
+    }
+
+    // Gold Architectural Dimension Cotas around the Hero Residence
+    const cotaGroup = new THREE.Group();
+    const cotaMat = new THREE.LineBasicMaterial({ color: 0xffbb00, transparent: true, opacity: 0.55 });
+    const cotaPts = [
+      new THREE.Vector3(-2.6, 0.04, 2.55),
+      new THREE.Vector3(2.6, 0.04, 2.55),
+      new THREE.Vector3(-2.6, 0.04, 2.42),
+      new THREE.Vector3(-2.6, 0.04, 2.68),
+      new THREE.Vector3(2.6, 0.04, 2.42),
+      new THREE.Vector3(2.6, 0.04, 2.68),
+    ];
+    cotaGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cotaPts), cotaMat));
+    worldGroup.add(cotaGroup);
+
+    // =========================================================================
+    // RIGHT WING: FINANCIAL BENCH (COUPLED TO THE SAME MARBLE PLINTH, X ≈ +6.8)
+    // =========================================================================
+    const finGroup = new THREE.Group();
+    finGroup.position.set(6.8, 0, -0.4);
+    worldGroup.add(finGroup);
+
+    // Bench Pedestal Frame
+    const finPad = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.1, 4.8), matDarkSlate);
+    finPad.position.set(0, 0.05, 0);
+    finPad.receiveShadow = true;
+    finGroup.add(finPad);
+    addGoldEdges(finPad, 0.42);
+
+    // Column 1: ALUGUEL (Matte Graphite)
+    const rentColHeight = 1.9;
+    const rentCol = new THREE.Mesh(new THREE.BoxGeometry(0.95, rentColHeight, 0.95), matGraphite);
+    rentCol.position.set(-1.55, 0.1 + rentColHeight / 2, 0.35);
+    rentCol.castShadow = true;
+    finGroup.add(rentCol);
+    addGoldEdges(rentCol, 0.35, 0xdddddd);
+
+    const lblRent = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.9, 0.48),
+      new THREE.MeshBasicMaterial({
+        map: createPlinthLabelTexture("ALUGUEL", "#E5E5E5"),
+        transparent: true,
+        depthWrite: false,
+      })
+    );
+    lblRent.rotation.x = -Math.PI / 2;
+    lblRent.position.set(-1.55, 0.12, 1.35);
+    finGroup.add(lblRent);
+
+    // Column 2: PARCELA (Brushed Gold)
+    const parcColHeight = 3.25;
+    const parcCol = new THREE.Mesh(new THREE.BoxGeometry(0.95, parcColHeight, 0.95), matGold);
+    parcCol.position.set(-0.15, 0.1 + parcColHeight / 2, 0.35);
+    parcCol.castShadow = true;
+    finGroup.add(parcCol);
+    addGoldEdges(parcCol, 0.65);
+
+    const lblParc = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.9, 0.48),
+      new THREE.MeshBasicMaterial({
+        map: createPlinthLabelTexture("PARCELA", "#FFBB00"),
+        transparent: true,
+        depthWrite: false,
+      })
+    );
+    lblParc.rotation.x = -Math.PI / 2;
+    lblParc.position.set(-0.15, 0.12, 1.35);
+    finGroup.add(lblParc);
+
+    // Monolith 3: ENTRADA (Heavy Dark-Amber Gold Block)
+    const entradaHeight = 2.1;
+    const entradaBlock = new THREE.Mesh(new THREE.BoxGeometry(1.35, entradaHeight, 1.35), matAmber);
+    entradaBlock.position.set(1.55, 0.1 + entradaHeight / 2, 0.15);
+    entradaBlock.castShadow = true;
+    finGroup.add(entradaBlock);
+    addGoldEdges(entradaBlock, 0.8);
+
+    const lblEntrada = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.1, 0.5),
+      new THREE.MeshBasicMaterial({
+        map: createPlinthLabelTexture("ENTRADA + 5%", "#FFBB00"),
+        transparent: true,
+        depthWrite: false,
+      })
+    );
+    lblEntrada.rotation.x = -Math.PI / 2;
+    lblEntrada.position.set(1.55, 0.12, 1.35);
+    finGroup.add(lblEntrada);
+
+    // Stacked Wireframe/Translucent Slabs on top of Entrada: ITBI, ESCRITURA, REGISTRO
+    const taxSlabs = [];
+    const taxSlabMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffbb00,
+      emissive: 0xd46e00,
+      emissiveIntensity: 0.25,
+      metalness: 0.7,
+      roughness: 0.25,
+      transparent: true,
+      opacity: 0.45,
+    });
+    for (let s = 0; s < 3; s++) {
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.26, 1.38), taxSlabMat);
+      slab.position.set(1.55, 2.38 + s * 0.36, 0.15);
+      addGoldEdges(slab, 0.95);
+      finGroup.add(slab);
+      taxSlabs.push(slab);
+    }
+
+    // Opportunity Cost 3D Yield Curve (Unfolds from Entrada -> rises gracefully beside Aluguel)
+    const curvePts = [
+      new THREE.Vector3(1.55, 1.15, -0.55),
+      new THREE.Vector3(0.75, 1.45, -1.05),
+      new THREE.Vector3(-0.15, 2.05, -1.2),
+      new THREE.Vector3(-0.95, 2.85, -1.1),
+      new THREE.Vector3(-1.55, 3.85, -0.85),
+    ];
+    const yieldCurve = new THREE.CatmullRomCurve3(curvePts);
+    const yieldTubeGeo = new THREE.TubeGeometry(yieldCurve, 64, 0.065, 12, false);
+    const yieldTube = new THREE.Mesh(yieldTubeGeo, matGoldEmissive);
+    yieldTube.geometry.setDrawRange(0, 0);
+    finGroup.add(yieldTube);
+
+    const yieldNodes = curvePts.map((pt) => {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), matGoldEmissive);
+      sp.position.copy(pt);
+      sp.scale.setScalar(0.001);
+      finGroup.add(sp);
+      return sp;
+    });
+
+    // =========================================================================
+    // FRONT-LEFT ENGRAVED TIMELINE RAIL (1 · 2 · 3 · 5+ ANOS)
+    // =========================================================================
+    const timelineGroup = new THREE.Group();
+    worldGroup.add(timelineGroup);
+
+    // Rail Path running from right-front (x=5.2, z=4.3) -> across front (z=4.3) -> curving back to House (x=0, z=2.3)
+    const railBase = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.04, 0.12), matGraphite);
+    railBase.position.set(0.6, 0.02, 4.4);
+    timelineGroup.add(railBase);
+
+    const railGlow = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.055, 0.07), matGoldEmissive);
+    railGlow.position.set(0.6, 0.03, 4.4);
+    timelineGroup.add(railGlow);
+
+    const milestones = [
+      { label: "1 ANO", x: 4.3 },
+      { label: "2 ANOS", x: 2.3 },
+      { label: "3 ANOS", x: 0.3 },
+      { label: "5+ ANOS", x: -2.2 },
+    ];
+    const milestonePins = [];
+    for (const ms of milestones) {
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.42, 18), matGold);
+      pin.position.set(ms.x, 0.21, 4.4);
+      timelineGroup.add(pin);
+      milestonePins.push(pin);
+
+      const lbl = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.7, 0.44),
+        new THREE.MeshBasicMaterial({
+          map: createPlinthLabelTexture(ms.label, ms.label === "5+ ANOS" ? "#FFBB00" : "#D5D5D5"),
+          transparent: true,
+          depthWrite: false,
+        })
+      );
+      lbl.rotation.x = -Math.PI / 2;
+      lbl.position.set(ms.x, 0.03, 5.05);
+      timelineGroup.add(lbl);
+    }
+
+    // Subtle Mobility Arrows on Left (Rent Zone)
+    const mobilityGroup = new THREE.Group();
+    for (let a = 0; a < 3; a++) {
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.36, 4), matGoldEmissive);
+      cone.rotation.z = Math.PI / 2;
+      cone.position.set(-2.4 - a * 0.65, 0.45, 2.2);
+      mobilityGroup.add(cone);
+    }
+    worldGroup.add(mobilityGroup);
+
+    // =========================================================================
+    // CONTINUOUS CAMERA CHOREOGRAPHY (ZERO HARD CUTS, SLOW-IN / SLOW-OUT)
+    // =========================================================================
+    // Exact keyframes aligned to assets/narration_words.json blocks
+    const camKeyframes = [
+      // 0.0s: Frame 0 ALREADY IN MOTION — full hero residence + split-axis plinth with generous 9:16 breathing room
+      { t: 0.0,   pos: [0.0, 6.8, 18.8],   tgt: [0.0, 1.25, 0.2] },
+      // 6.84s: End of Hook — smooth dolly-in toward lit facade
+      { t: 6.84,  pos: [0.6, 5.8, 15.6],   tgt: [0.1, 1.35, 0.1] },
+      // 18.8s: Bridge — gentle orbital arc rising to reveal context & gold cotas
+      { t: 18.8,  pos: [4.8, 7.8, 16.4],   tgt: [0.6, 1.2, 0.0] },
+      // 24.0s: Glide smoothly right to Financial Bench (all 3 columns framed cleanly in 9:16)
+      { t: 24.0,  pos: [7.0, 6.8, 15.2],   tgt: [6.8, 1.45, 0.2] },
+      // 38.8s: Hold & subtle push-in on Entrada + stacked ITBI/Escritura/Registro
+      { t: 38.8,  pos: [8.4, 6.4, 13.6],   tgt: [7.1, 1.65, 0.1] },
+      // 48.0s: Orbit gently around Financial Bench so full Opportunity Cost Yield Curve shines
+      { t: 48.0,  pos: [5.8, 7.2, 14.8],   tgt: [6.7, 1.85, -0.3] },
+      { t: 58.6,  pos: [4.6, 6.8, 15.4],   tgt: [6.2, 1.65, -0.2] },
+      // 65.0s: Glide smoothly down along Engraved Timeline Rail (1, 2, 3, 5 anos)
+      { t: 65.0,  pos: [2.4, 6.4, 15.8],   tgt: [0.8, 0.55, 3.6] },
+      // 77.8s: Focus on Left Mobility / Liquidity Zone (< 5 anos)
+      { t: 77.8,  pos: [-3.2, 6.5, 15.2],  tgt: [-1.2, 0.85, 2.4] },
+      // 85.0s: Advance past 5+ ANOS straight into the glowing Residence Cutaway!
+      { t: 85.0,  pos: [-3.0, 7.6, 13.4],  tgt: [0.1, 1.25, 0.0] },
+      // 100.3s: Gentle interior orbit showing customization & warm equity glow
+      { t: 100.3, pos: [2.8, 7.2, 13.2],   tgt: [0.1, 1.3, 0.0] },
+      // 115.7s: Symmetrical Pull-Back revealing Liquidez × Patrimônio equilibrium
+      { t: 115.7, pos: [0.0, 8.2, 20.8],   tgt: [0.0, 1.2, 0.4] },
+      // 124.9s: Noble Hero Centering for CTA (closing the loop with Frame 0)
+      { t: 124.9, pos: [0.0, 6.4, 16.8],   tgt: [0.0, 1.35, 0.1] },
+      // 128.0s: Gentle drift during Outro Vignette
+      { t: 128.0, pos: [0.0, 6.8, 17.8],   tgt: [0.0, 1.35, 0.1] },
+    ];
+
+    function sampleCamera(t) {
+      if (t <= camKeyframes[0].t) {
+        return { pos: camKeyframes[0].pos, tgt: camKeyframes[0].tgt };
+      }
+      for (let i = 0; i < camKeyframes.length - 1; i++) {
+        const a = camKeyframes[i];
+        const b = camKeyframes[i + 1];
+        if (t >= a.t && t <= b.t) {
+          const u = easeInOutCubic((t - a.t) / (b.t - a.t));
+          return {
+            pos: [lerp(a.pos[0], b.pos[0], u), lerp(a.pos[1], b.pos[1], u), lerp(a.pos[2], b.pos[2], u)],
+            tgt: [lerp(a.tgt[0], b.tgt[0], u), lerp(a.tgt[1], b.tgt[1], u), lerp(a.tgt[2], b.tgt[2], u)],
+          };
+        }
+      }
+      const last = camKeyframes[camKeyframes.length - 1];
+      return { pos: last.pos, tgt: last.tgt };
+    }
+
+    // Pure Deterministic Frame Render Function
+    function renderAt(t) {
+      const time = clamp(t, 0, DURATION);
+
+      // 1. Camera continuous glide + subtle architectural breathing
+      const cam = sampleCamera(time);
+      const breatheY = Math.sin(time * 0.45) * 0.08;
+      camera.position.set(cam.pos[0], cam.pos[1] + breatheY, cam.pos[2]);
+      camera.lookAt(cam.tgt[0], cam.tgt[1], cam.tgt[2]);
+
+      // 2. Split-Axis plane highlights (Left Liquidity vs Right Equity)
+      const rentHighlight = smoothstep(58.5, 62.0, time) * (1 - smoothstep(77.5, 81.0, time));
+      const buyHighlight = smoothstep(78.0, 82.0, time) * (1 - smoothstep(100.5, 104.0, time));
+      const balanceHighlight = smoothstep(100.5, 105.0, time);
+      matLiquidityPlane.opacity = 0.18 + rentHighlight * 0.35 + balanceHighlight * 0.12;
+      matEquityPlane.opacity = 0.18 + buyHighlight * 0.35 + balanceHighlight * 0.15;
+
+      // 3. Financial Columns Rising (Block 3: 19.0s -> 39.1s)
+      const rentGrow = easeOutCubic(smoothstep(20.0, 23.2, time));
+      const parcGrow = easeOutCubic(smoothstep(21.6, 25.0, time));
+      const entradaGrow = easeOutCubic(smoothstep(28.0, 31.8, time));
+
+      rentCol.scale.y = Math.max(0.01, rentGrow);
+      rentCol.position.y = 0.1 + (rentColHeight * rentCol.scale.y) / 2;
+
+      parcCol.scale.y = Math.max(0.01, parcGrow);
+      parcCol.position.y = 0.1 + (parcColHeight * parcCol.scale.y) / 2;
+
+      entradaBlock.scale.y = Math.max(0.01, entradaGrow);
+      entradaBlock.position.y = 0.1 + (entradaHeight * entradaBlock.scale.y) / 2;
+
+      // Stacked ITBI, Escritura, Registro slabs descend & lock onto Entrada (31.5s -> 36.5s)
+      taxSlabs.forEach((slab, idx) => {
+        const sStart = 31.8 + idx * 1.1;
+        const p = easeOutCubic(smoothstep(sStart, sStart + 1.4, time));
+        slab.visible = p > 0.01;
+        slab.scale.setScalar(0.2 + 0.8 * p);
+        slab.position.y = 2.38 + idx * 0.36 + (1 - p) * 1.4;
+      });
+
+      // 4. Opportunity Cost 3D Yield Curve (Block 4: 40.5s -> 54.0s)
+      const curveProg = easeInOutCubic(smoothstep(41.0, 52.5, time));
+      const maxIndex = yieldTubeGeo.index ? yieldTubeGeo.index.count : 0;
+      yieldTubeGeo.setDrawRange(0, Math.floor(maxIndex * curveProg));
+
+      yieldNodes.forEach((node, idx) => {
+        const nodeT = idx / (yieldNodes.length - 1);
+        const np = easeOutCubic(clamp((curveProg - nodeT * 0.85) / 0.15, 0, 1));
+        node.scale.setScalar(Math.max(0.001, np));
+      });
+
+      // 5. Timeline Rail Progress & Mobility Arrows (Block 5 & 6: 58.8s -> 85.0s)
+      const railProg = easeInOutCubic(smoothstep(59.0, 84.0, time));
+      railGlow.scale.x = Math.max(0.01, railProg);
+      railGlow.position.x = 5.2 - (9.2 * railGlow.scale.x) / 2;
+
+      milestonePins.forEach((pin, idx) => {
+        const threshold = idx * 0.24;
+        const lit = smoothstep(threshold, threshold + 0.18, railProg);
+        pin.scale.y = 0.55 + 0.65 * lit;
+        pin.position.y = 0.1 + (0.42 * pin.scale.y) / 2;
+      });
+
+      // Mobility arrows subtle pulse in Block 5
+      mobilityGroup.visible = rentHighlight > 0.02;
+      mobilityGroup.position.x = -Math.sin(time * 2.2) * 0.15;
+
+      // 6. Residence Cutaway Lift (Block 6: 79.5s -> 100.3s, smoothly closes for Block 7)
+      const cutawayLift =
+        easeInOutCubic(smoothstep(79.5, 84.0, time)) *
+        (1 - easeInOutCubic(smoothstep(99.5, 103.8, time)));
+      upperGroup.position.y = cutawayLift * 2.45;
+      houseWarmLight.intensity = 2.4 + cutawayLift * 2.8 + smoothstep(115.0, 122.0, time) * 1.4;
+
+      // 7. Subtle Metallic Gold Rim Sweep on CTA (Block 8: 116.0s -> 124.9s)
+      const ctaSweep = smoothstep(116.0, 124.9, time);
+      rimLight.position.x = lerp(-12, 12, ctaSweep);
+      rimLight.intensity = 1.25 + Math.sin(ctaSweep * Math.PI) * 0.85;
+      upperEdges.material.opacity = 0.65 + Math.sin(ctaSweep * Math.PI) * 0.32;
+      roofEdges.material.opacity = 0.82 + Math.sin(ctaSweep * Math.PI) * 0.18;
+
+      renderer.render(scene, camera);
+    }
+
+    // Bind deterministically to GSAP timeline + HyperFrames hf-seek
+    const state = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.to(state, {
+      t: DURATION,
+      duration: DURATION,
+      ease: "none",
+      onUpdate: () => renderAt(state.t),
+    });
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-3d"] = tl;
+
+    window.addEventListener("hf-seek", (e) => {
+      if (e && e.detail && typeof e.detail.time === "number") {
+        renderAt(e.detail.time);
+      }
+    });
+
+    // Initial Frame 0 render
+    renderAt(0);
+  </script>
+</template>

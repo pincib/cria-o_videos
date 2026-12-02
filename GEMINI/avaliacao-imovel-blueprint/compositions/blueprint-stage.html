@@ -1,0 +1,1076 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #050505;
+      overflow: hidden;
+      font-family: "Montserrat", "Inter", sans-serif;
+    }
+
+    /* Matte Noir Technical Paper Surface */
+    .bp-surface {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(28, 25, 19, 0.78) 0%, rgba(10, 10, 10, 0.94) 55%, #050505 100%);
+    }
+
+    .bp-svg-full {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    /* Technical Title Block (Carimbo Técnico) inside noble area above captions */
+    .title-block {
+      position: absolute;
+      left: 64px;
+      top: 1296px;
+      width: 876px;
+      height: 54px;
+      display: grid;
+      grid-template-columns: 168px 206px 1fr 144px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 8, 8, 0.84);
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+    }
+
+    .tb-cell {
+      padding: 6px 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .tb-cell:last-child {
+      border-right: none;
+    }
+
+    .tb-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(245, 245, 245, 0.44);
+      text-transform: uppercase;
+    }
+
+    .tb-val {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f5f5f5;
+      text-transform: uppercase;
+    }
+
+    .tb-val.gold {
+      color: #ffbb00;
+    }
+
+    /* CTA Technical Frame (Block 8) */
+    .cta-wrap {
+      position: absolute;
+      left: 64px;
+      top: 470px;
+      width: 876px;
+      height: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      border: 1.5px solid rgba(255, 187, 0, 0.45);
+      background: rgba(8, 8, 8, 0.90);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 187, 0, 0.08);
+      padding: 48px 44px;
+      text-align: center;
+    }
+
+    .cta-kicker {
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.20em;
+      color: rgba(245, 245, 245, 0.65);
+      text-transform: uppercase;
+    }
+
+    .cta-headline {
+      font-family: "Montserrat", sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #f5f5f5;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-headline .gold {
+      color: #ffbb00;
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 44px;
+      border: 2px solid #ffbb00;
+      background: linear-gradient(135deg, rgba(255, 187, 0, 0.16), rgba(212, 110, 0, 0.10));
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #ffbb00;
+      text-transform: uppercase;
+      box-shadow: 0 0 28px rgba(255, 187, 0, 0.22);
+    }
+
+    .cta-sub {
+      font-family: "Inter", "Montserrat", sans-serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: rgba(245, 245, 245, 0.72);
+      letter-spacing: 0.02em;
+    }
+
+    /* Outro Brand Vignette (Block 9) */
+    .outro-wrap {
+      position: absolute;
+      inset: 0;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .outro-line {
+      width: 520px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #ffbb00 35%, #d46e00 65%, transparent 100%);
+    }
+
+    .outro-logo-box {
+      position: relative;
+      width: 480px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .outro-logo-box img {
+      width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .outro-sheen {
+      position: absolute;
+      top: -40px;
+      left: -180px;
+      width: 140px;
+      height: 260px;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 187, 0, 0.45) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .outro-creci {
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: rgba(255, 187, 0, 0.85);
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="blueprint-stage" data-width="1080" data-height="1920">
+    <!-- Layer 0: Matte Architectural Noir Surface -->
+    <div class="bp-surface" data-layout-ignore></div>
+
+    <!-- Layer 1: Main Continuous CAD Blueprint SVG Stage -->
+    <svg
+      id="bp-svg"
+      class="bp-svg-full"
+      viewBox="0 0 1080 1920"
+      xmlns="http://www.w3.org/2000/svg"
+      data-layout-ignore
+    >
+      <defs>
+        <!-- Millimeter Grid Pattern (10px minor / 50px major) -->
+        <pattern id="grid-10" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#333333" stroke-width="0.55" opacity="0.22" />
+        </pattern>
+        <pattern id="grid-50" width="50" height="50" patternUnits="userSpaceOnUse">
+          <rect width="50" height="50" fill="url(#grid-10)" />
+          <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#444444" stroke-width="0.95" opacity="0.34" />
+        </pattern>
+
+        <!-- Technical Diagonal Architectural Hatch -->
+        <pattern id="hatch-graphite" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#777777" stroke-width="2" opacity="0.55" />
+        </pattern>
+        <pattern id="hatch-gold" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="12" stroke="#ffbb00" stroke-width="1.4" opacity="0.42" />
+        </pattern>
+
+        <!-- Gold Metallic Gradients -->
+        <linearGradient id="grad-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffbb00" />
+          <stop offset="100%" stop-color="#d46e00" />
+        </linearGradient>
+        <linearGradient id="grad-scan" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffbb00" stop-opacity="0" />
+          <stop offset="78%" stop-color="#ffbb00" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#ffbb00" stop-opacity="0.65" />
+        </linearGradient>
+        <radialGradient id="grad-radar" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffbb00" stop-opacity="0.22" />
+          <stop offset="70%" stop-color="#ffbb00" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#ffbb00" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Soft Gold Glow Filter -->
+        <filter id="glow-gold" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Full-bleed Millimeter CAD Grid -->
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#grid-50)" />
+
+      <!-- Subtle Architectural Sheet Margin Frame -->
+      <g id="sheet-frame" opacity="0.55">
+        <rect x="44" y="216" width="916" height="1152" fill="none" stroke="#333333" stroke-width="1.2" />
+        <!-- Corner registration marks -->
+        <path d="M 44 236 L 44 216 L 64 216 M 940 216 L 960 216 L 960 236 M 44 1348 L 44 1368 L 64 1368 M 940 1368 L 960 1368 L 960 1348" fill="none" stroke="#ffbb00" stroke-width="1.8" opacity="0.65" />
+        <!-- Left vertical scale ticks -->
+        <g stroke="#555555" stroke-width="1">
+          <line x1="44" y1="350" x2="54" y2="350" />
+          <line x1="44" y1="500" x2="58" y2="500" />
+          <line x1="44" y1="650" x2="54" y2="650" />
+          <line x1="44" y1="800" x2="58" y2="800" />
+          <line x1="44" y1="950" x2="54" y2="950" />
+          <line x1="44" y1="1100" x2="58" y2="1100" />
+          <line x1="44" y1="1250" x2="54" y2="1250" />
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#666666" letter-spacing="1">
+          <text x="20" y="504">Y01</text>
+          <text x="20" y="804">Y02</text>
+          <text x="20" y="1104">Y03</text>
+        </g>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- CONTINUOUS CAMERA GROUP (Center anchor: 502, 790)                   -->
+      <!-- =================================================================== -->
+      <g id="bp-camera">
+        <!-- =============================================================== -->
+        <!-- LAYER A: NEIGHBORHOOD / MICRORREGIÃO BLUEPRINT (Revealed in 4a) -->
+        <!-- =============================================================== -->
+        <g id="layer-neighborhood" opacity="0">
+          <!-- Orthogonal City Streets -->
+          <g stroke="#3d3d3d" stroke-width="1.6" fill="none">
+            <!-- Horizontal avenues -->
+            <line x1="-260" y1="410" x2="1280" y2="410" />
+            <line x1="-260" y1="452" x2="1280" y2="452" />
+            <line x1="-260" y1="1120" x2="1280" y2="1120" />
+            <line x1="-260" y1="1162" x2="1280" y2="1162" />
+            <!-- Vertical streets -->
+            <line x1="120" y1="120" x2="120" y2="1480" />
+            <line x1="162" y1="120" x2="162" y2="1480" />
+            <line x1="842" y1="120" x2="842" y2="1480" />
+            <line x1="884" y1="120" x2="884" y2="1480" />
+          </g>
+          <!-- Centerline dashed road markings -->
+          <g stroke="#555555" stroke-width="0.9" stroke-dasharray="10 10" opacity="0.5">
+            <line x1="-220" y1="431" x2="1240" y2="431" />
+            <line x1="-220" y1="1141" x2="1240" y2="1141" />
+            <line x1="141" y1="140" x2="141" y2="1460" />
+            <line x1="863" y1="140" x2="863" y2="1460" />
+          </g>
+          <!-- Street labels -->
+          <g font-family="JetBrains Mono, monospace" font-size="14" fill="#777777" letter-spacing="3">
+            <text x="340" y="436">RUA DAS ACÁCIAS · MICRORREGIÃO</text>
+            <text x="370" y="1146">ALAMEDA DOS JARDINS</text>
+          </g>
+
+          <!-- Surrounding Neighboring Building Footprints -->
+          <g fill="rgba(255,255,255,0.02)" stroke="#3f3f3f" stroke-width="1.3">
+            <rect x="-40" y="510" width="130" height="190" />
+            <rect x="-40" y="750" width="130" height="290" />
+            <rect x="915" y="510" width="145" height="220" />
+            <rect x="915" y="775" width="145" height="270" />
+            <rect x="210" y="210" width="240" height="150" />
+            <rect x="520" y="210" width="270" height="150" />
+            <rect x="210" y="1215" width="250" height="165" />
+            <rect x="530" y="1215" width="260" height="165" />
+          </g>
+
+          <!-- Expanding Golden Sonar Radar Rings -->
+          <circle id="radar-fill" cx="502" cy="785" r="420" fill="url(#grad-radar)" opacity="0" />
+          <circle id="radar-ring-1" cx="502" cy="785" r="190" fill="none" stroke="#ffbb00" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55" />
+          <circle id="radar-ring-2" cx="502" cy="785" r="340" fill="none" stroke="#ffbb00" stroke-width="1.2" opacity="0.45" />
+          <circle id="radar-ring-3" cx="502" cy="785" r="490" fill="none" stroke="#ffbb00" stroke-width="1.0" stroke-dasharray="12 8" opacity="0.32" />
+
+          <!-- Triangulation Vector Lines to 3 Comparables -->
+          <line id="tri-line-a" x1="502" y1="785" x2="290" y2="300" stroke="#ffbb00" stroke-width="2.4" stroke-dasharray="540" stroke-dashoffset="540" filter="url(#glow-gold)" />
+          <line id="tri-line-b" x1="502" y1="785" x2="975" y2="620" stroke="#ffbb00" stroke-width="2.4" stroke-dasharray="540" stroke-dashoffset="540" filter="url(#glow-gold)" />
+          <line id="tri-line-c" x1="502" y1="785" x2="670" y2="1285" stroke="#ffbb00" stroke-width="2.4" stroke-dasharray="540" stroke-dashoffset="540" filter="url(#glow-gold)" />
+
+          <!-- Comparable A -->
+          <g id="comp-a" opacity="0">
+            <rect x="210" y="210" width="240" height="150" fill="rgba(255,187,0,0.10)" stroke="#ffbb00" stroke-width="2.6" />
+            <circle cx="290" cy="300" r="8" fill="#ffbb00" filter="url(#glow-gold)" />
+            <rect x="195" y="136" width="270" height="58" fill="#090909" stroke="#ffbb00" stroke-width="1.6" />
+            <text x="212" y="160" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#ffbb00">COMP A · 180m</text>
+            <text x="212" y="182" font-family="Montserrat, sans-serif" font-size="16" font-weight="700" fill="#f5f5f5">92 m² · R$ 9.800/m²</text>
+          </g>
+
+          <!-- Comparable B -->
+          <g id="comp-b" opacity="0">
+            <rect x="915" y="510" width="145" height="220" fill="rgba(255,187,0,0.10)" stroke="#ffbb00" stroke-width="2.6" />
+            <circle cx="975" cy="620" r="8" fill="#ffbb00" filter="url(#glow-gold)" />
+            <rect x="820" y="434" width="265" height="58" fill="#090909" stroke="#ffbb00" stroke-width="1.6" />
+            <text x="836" y="458" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#ffbb00">COMP B · 240m</text>
+            <text x="836" y="480" font-family="Montserrat, sans-serif" font-size="16" font-weight="700" fill="#f5f5f5">88 m² · R$ 9.650/m²</text>
+          </g>
+
+          <!-- Comparable C -->
+          <g id="comp-c" opacity="0">
+            <rect x="530" y="1215" width="260" height="165" fill="rgba(255,187,0,0.10)" stroke="#ffbb00" stroke-width="2.6" />
+            <circle cx="670" cy="1285" r="8" fill="#ffbb00" filter="url(#glow-gold)" />
+            <rect x="530" y="1396" width="275" height="58" fill="#090909" stroke="#ffbb00" stroke-width="1.6" />
+            <text x="546" y="1420" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#ffbb00">COMP C · 310m</text>
+            <text x="546" y="1442" font-family="Montserrat, sans-serif" font-size="16" font-weight="700" fill="#f5f5f5">94 m² · R$ 10.100/m²</text>
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- LAYER B: CENTRAL 90 m² ARCHITECTURAL FLOOR PLAN (Hero Star)     -->
+        <!-- Centered around x = 232..772 (540px wide), y = 590..980 (390px) -->
+        <!-- =============================================================== -->
+        <g id="layer-floorplan">
+          <!-- Subtle 2.5D Golden Wireframe Extrusion Ghost (rises in Block 7) -->
+          <g id="layer-extrusion" opacity="0">
+            <!-- Vertical riser lines connecting base corners to elevated roof plane -->
+            <g stroke="#ffbb00" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.72">
+              <line x1="232" y1="590" x2="250" y2="554" />
+              <line x1="772" y1="590" x2="790" y2="554" />
+              <line x1="772" y1="980" x2="790" y2="944" />
+              <line x1="232" y1="980" x2="250" y2="944" />
+              <line x1="502" y1="590" x2="520" y2="554" />
+              <line x1="502" y1="980" x2="520" y2="944" />
+            </g>
+            <!-- Elevated wireframe ceiling outline -->
+            <g transform="translate(18, -36)" fill="rgba(255,187,0,0.04)" stroke="#ffbb00" stroke-width="1.8">
+              <rect x="232" y="590" width="540" height="390" />
+              <line x1="502" y1="590" x2="502" y2="980" stroke-width="1" opacity="0.7" />
+              <line x1="232" y1="862" x2="502" y2="862" stroke-width="1" opacity="0.7" />
+              <line x1="502" y1="775" x2="772" y2="775" stroke-width="1" opacity="0.7" />
+            </g>
+          </g>
+
+          <!-- Floor Plan Base Fill (Deep obsidian blueprint plate) -->
+          <rect x="232" y="590" width="540" height="390" fill="rgba(14, 14, 14, 0.92)" />
+
+          <!-- Reform Cost Hatch Overlay (Block 3 — briefly appears then fades out) -->
+          <g id="reform-hatch" opacity="0">
+            <rect x="242" y="600" width="520" height="370" fill="url(#hatch-graphite)" />
+            <rect x="336" y="754" width="332" height="58" fill="#0a0a0a" stroke="#777777" stroke-width="1.5" stroke-dasharray="6 4" />
+            <text x="502" y="789" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#aaaaaa" letter-spacing="1.5">CUSTO DE REFORMA ≠ VALOR</text>
+            <line x1="354" y1="783" x2="650" y2="783" stroke="#ffbb00" stroke-width="2.2" />
+          </g>
+
+          <!-- Architectural Double-Line Outer Structural Walls (#F5F5F5) -->
+          <g id="fp-walls-outer" fill="none" stroke="#f5f5f5" stroke-linecap="square">
+            <rect x="232" y="590" width="540" height="390" stroke-width="2.8" />
+            <rect x="241" y="599" width="522" height="372" stroke-width="1.1" opacity="0.75" />
+          </g>
+
+          <!-- Interior Partition Walls -->
+          <g id="fp-walls-inner" fill="none" stroke="#f5f5f5" stroke-width="1.8">
+            <!-- Main central spine separating social & private wings -->
+            <line x1="502" y1="599" x2="502" y2="735" />
+            <line x1="502" y1="795" x2="502" y2="971" />
+            <!-- Kitchen & Dining separator -->
+            <line x1="241" y1="726" x2="380" y2="726" />
+            <line x1="445" y1="726" x2="502" y2="726" />
+            <!-- Balcony glass divider -->
+            <line x1="241" y1="882" x2="502" y2="882" stroke-dasharray="14 6" stroke-width="1.4" />
+            <!-- Master Suite & Suite 02 separator -->
+            <line x1="502" y1="784" x2="652" y2="784" />
+            <line x1="705" y1="784" x2="763" y2="784" />
+            <!-- Ensuite Bath partitions -->
+            <line x1="658" y1="599" x2="658" y2="695" stroke-width="1.4" />
+            <line x1="658" y1="695" x2="763" y2="695" stroke-width="1.4" />
+            <line x1="658" y1="874" x2="658" y2="971" stroke-width="1.4" />
+            <line x1="658" y1="874" x2="763" y2="874" stroke-width="1.4" />
+          </g>
+
+          <!-- Authentic 90-degree Door Swing Arcs & Wireframe Furniture -->
+          <g id="fp-details" fill="none" stroke="#f5f5f5" stroke-width="0.95" opacity="0.65">
+            <!-- Entry door arc -->
+            <path d="M 382 599 L 382 642 A 43 43 0 0 0 425 599" />
+            <!-- Hallway to private wing arc -->
+            <path d="M 502 735 L 548 735 A 46 46 0 0 1 502 781" />
+            <!-- Master suite bath door arc -->
+            <path d="M 658 662 L 626 662 A 32 32 0 0 0 658 694" />
+            <!-- Suite 2 door arc -->
+            <path d="M 652 784 L 652 824 A 40 40 0 0 0 692 784" />
+
+            <!-- Living room L-sofa & coffee table -->
+            <path d="M 264 762 L 380 762 L 380 842 L 348 842 L 348 794 L 264 794 Z" />
+            <rect x="282" y="810" width="46" height="24" rx="2" />
+            <!-- Dining table & chairs -->
+            <rect x="414" y="756" width="58" height="94" rx="2" />
+            <rect x="404" y="770" width="8" height="18" />
+            <rect x="404" y="816" width="8" height="18" />
+            <rect x="474" y="770" width="8" height="18" />
+            <rect x="474" y="816" width="8" height="18" />
+
+            <!-- Kitchen island & stove burners -->
+            <rect x="260" y="618" width="108" height="28" />
+            <rect x="274" y="668" width="92" height="32" />
+            <circle cx="294" cy="632" r="5" />
+            <circle cx="312" cy="632" r="5" />
+            <rect x="336" y="623" width="22" height="18" />
+
+            <!-- Balcony chairs & gourmet counter -->
+            <rect x="262" y="902" width="48" height="22" />
+            <circle cx="380" cy="928" r="14" />
+            <circle cx="432" cy="928" r="14" />
+
+            <!-- Master Suite King Bed & Nightstands -->
+            <rect x="524" y="622" width="98" height="114" rx="3" />
+            <rect x="532" y="628" width="38" height="22" rx="2" />
+            <rect x="576" y="628" width="38" height="22" rx="2" />
+            <line x1="524" y1="664" x2="622" y2="664" />
+            <!-- Master Bath fixtures -->
+            <rect x="676" y="610" width="72" height="30" rx="4" />
+            <ellipse cx="732" cy="672" rx="14" ry="10" />
+
+            <!-- Suite 02 Bed & Desk -->
+            <rect x="524" y="846" width="84" height="98" rx="3" />
+            <rect x="532" y="914" width="32" height="20" rx="2" />
+            <rect x="568" y="914" width="32" height="20" rx="2" />
+            <rect x="524" y="798" width="68" height="20" />
+          </g>
+
+          <!-- Room Labels inside Floor Plan -->
+          <g id="fp-room-labels" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="rgba(245,245,245,0.52)" letter-spacing="1.2">
+            <text x="264" y="714">COZINHA</text>
+            <text x="264" y="866">LIVING · 32m²</text>
+            <text x="264" y="958">VARANDA GOURMET</text>
+            <text x="524" y="762">SUÍTE MASTER</text>
+            <text x="524" y="962">SUÍTE 02</text>
+          </g>
+
+          <!-- Architectural Dimension Lines (Cotas) in Pinciara Gold -->
+          <g id="fp-cotas" stroke="#ffbb00" fill="#ffbb00">
+            <!-- Top horizontal dimension: 11.25 m -->
+            <line x1="232" y1="562" x2="772" y2="562" stroke-width="1.3" />
+            <line x1="232" y1="550" x2="232" y2="582" stroke-width="1.1" opacity="0.7" />
+            <line x1="772" y1="550" x2="772" y2="582" stroke-width="1.1" opacity="0.7" />
+            <line x1="226" y1="568" x2="238" y2="556" stroke-width="2" />
+            <line x1="766" y1="568" x2="778" y2="556" stroke-width="2" />
+            <rect x="448" y="548" width="108" height="26" fill="#050505" stroke="none" />
+            <text x="502" y="566" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" stroke="none">11.25 m</text>
+
+            <!-- Left vertical dimension: 8.00 m -->
+            <line x1="202" y1="590" x2="202" y2="980" stroke-width="1.3" />
+            <line x1="190" y1="590" x2="222" y2="590" stroke-width="1.1" opacity="0.7" />
+            <line x1="190" y1="980" x2="222" y2="980" stroke-width="1.1" opacity="0.7" />
+            <line x1="196" y1="596" x2="208" y2="584" stroke-width="2" />
+            <line x1="196" y1="986" x2="208" y2="974" stroke-width="2" />
+            <rect x="152" y="771" width="76" height="26" fill="#050505" stroke="none" />
+            <text x="190" y="789" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" stroke="none">8.00 m</text>
+
+            <!-- Center Area Pill Tag -->
+            <rect x="414" y="998" width="176" height="32" fill="#090909" stroke="#ffbb00" stroke-width="1.4" />
+            <text x="502" y="1019" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" letter-spacing="1.2" stroke="none">90 m² PRIVATIVOS</text>
+          </g>
+
+          <!-- Golden CAD Laser Scanline (sweeps top-to-bottom in Block 4b) -->
+          <g id="cad-scanline" opacity="0">
+            <rect x="232" y="530" width="540" height="72" fill="url(#grad-scan)" />
+            <line x1="220" y1="602" x2="784" y2="602" stroke="#ffbb00" stroke-width="2.6" filter="url(#glow-gold)" />
+            <circle cx="220" cy="602" r="4" fill="#ffbb00" />
+            <circle cx="784" cy="602" r="4" fill="#ffbb00" />
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- ACT 1 OVERLAY: Neighbor Portal Listing Card + Pulsing "?"       -->
+        <!-- =============================================================== -->
+        <g id="act1-hook">
+          <!-- Dashed tether line from floor plan corner to listing card -->
+          <path id="hook-tether" d="M 650 590 L 650 486 L 690 486" fill="none" stroke="#ffbb00" stroke-width="1.8" stroke-dasharray="6 5" />
+          <circle cx="650" cy="590" r="5" fill="#ffbb00" />
+
+          <!-- Floating Portal Listing Card -->
+          <g id="hook-card">
+            <rect x="556" y="346" width="352" height="148" fill="#0b0b0b" stroke="#ffbb00" stroke-width="1.8" />
+            <rect x="556" y="346" width="352" height="34" fill="rgba(255,187,0,0.14)" />
+            <text x="574" y="368" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#ffbb00" letter-spacing="1.6">ANÚNCIO DO VIZINHO · PORTAL</text>
+            <text x="574" y="424" font-family="Montserrat, sans-serif" font-size="40" font-weight="900" fill="#f5f5f5">R$ 1.150.000</text>
+            <text x="574" y="454" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="rgba(245,245,245,0.58)">90 m² · *exemplo ilustrativo</text>
+            <!-- Top corner ticks -->
+            <path d="M 556 364 L 556 346 L 574 346 M 890 346 L 908 346 L 908 364" fill="none" stroke="#ffbb00" stroke-width="3" />
+          </g>
+
+          <!-- Pulsing Golden Question Badge over Floor Plan -->
+          <g id="hook-qmark">
+            <circle cx="502" cy="785" r="58" fill="rgba(5,5,5,0.88)" stroke="#ffbb00" stroke-width="2.4" filter="url(#glow-gold)" />
+            <circle cx="502" cy="785" r="48" fill="none" stroke="rgba(255,187,0,0.35)" stroke-width="1.2" stroke-dasharray="5 5" />
+            <text x="502" y="807" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="64" font-weight="900" fill="#ffbb00">?</text>
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- ACT 2 OVERLAY: Dual Parallel Architectural Dimension Bars       -->
+        <!-- =============================================================== -->
+        <g id="act2-bars" opacity="0">
+          <!-- Drafting baseline -->
+          <line x1="112" y1="956" x2="112" y2="1220" stroke="#f5f5f5" stroke-width="1.8" opacity="0.6" />
+
+          <!-- Upper Bar: PREÇO DE OFERTA (Dashed Graphite) -->
+          <g id="bar-oferta">
+            <text x="128" y="982" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="rgba(245,245,245,0.68)" letter-spacing="1.6">PREÇO DE OFERTA · PORTAL</text>
+            <rect id="bar-oferta-rect" x="128" y="996" width="760" height="54" fill="url(#hatch-graphite)" stroke="#777777" stroke-width="2" stroke-dasharray="8 5" />
+            <text x="872" y="1030" text-anchor="end" font-family="Montserrat, sans-serif" font-size="26" font-weight="800" fill="#d0d0d0">R$ 1.150 mil</text>
+          </g>
+
+          <!-- Lower Bar: VALOR FECHADO REAL (Solid Gold Gradient) -->
+          <g id="bar-fechado">
+            <text x="128" y="1102" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#ffbb00" letter-spacing="1.6">VALOR FECHADO REAL · MERCADO</text>
+            <rect id="bar-fechado-rect" x="128" y="1116" width="588" height="54" fill="url(#grad-gold)" />
+            <text x="698" y="1150" text-anchor="end" font-family="Montserrat, sans-serif" font-size="26" font-weight="900" fill="#050505">R$ 890 mil</text>
+          </g>
+
+          <!-- GAP DE OFERTA Hatched Bracket between 716 and 888 -->
+          <g id="bar-gap" opacity="0">
+            <rect x="716" y="1052" width="172" height="118" fill="url(#hatch-gold)" stroke="#ffbb00" stroke-width="1.4" stroke-dasharray="4 4" />
+            <line x1="716" y1="1192" x2="888" y2="1192" stroke="#ffbb00" stroke-width="2" />
+            <line x1="716" y1="1182" x2="716" y2="1202" stroke="#ffbb00" stroke-width="2" />
+            <line x1="888" y1="1182" x2="888" y2="1202" stroke="#ffbb00" stroke-width="2" />
+            <rect x="722" y="1198" width="160" height="32" fill="#090909" stroke="#ffbb00" stroke-width="1.3" />
+            <text x="802" y="1219" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#ffbb00">GAP DE OFERTA</text>
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- ACT 3 OVERLAY: ABNT NBR 14653 Stamp + Calibration Level         -->
+        <!-- =============================================================== -->
+        <g id="act3-nbr" opacity="0">
+          <!-- Golden Technical Stamp Frame -->
+          <g id="nbr-stamp">
+            <rect x="202" y="1062" width="600" height="116" fill="rgba(9,9,9,0.92)" stroke="#ffbb00" stroke-width="2.2" />
+            <rect x="210" y="1070" width="584" height="100" fill="none" stroke="rgba(255,187,0,0.35)" stroke-width="1" stroke-dasharray="6 4" />
+            <text x="502" y="1104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="rgba(245,245,245,0.62)" letter-spacing="3">NORMA BRASILEIRA DE AVALIAÇÃO</text>
+            <text x="502" y="1148" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="38" font-weight="900" fill="#ffbb00" letter-spacing="2">ABNT NBR 14653</text>
+          </g>
+
+          <!-- Precision Calibration Ruler / Level ("MESMA RÉGUA") -->
+          <g id="nbr-level">
+            <line x1="232" y1="1220" x2="772" y2="1220" stroke="#f5f5f5" stroke-width="1.6" />
+            <line x1="502" y1="1206" x2="502" y2="1234" stroke="#ffbb00" stroke-width="2.4" />
+            <circle cx="502" cy="1220" r="7" fill="#ffbb00" />
+            <text x="502" y="1256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#ffbb00" letter-spacing="2.4">MESMA RÉGUA TÉCNICA · 0.0°</text>
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- ACT 4b OVERLAY: Homogeneização Callouts & Minimalist Sliders    -->
+        <!-- =============================================================== -->
+        <g id="act4b-homo" opacity="0">
+          <!-- Sun Arc Icon on Balcony -->
+          <g id="homo-sun-arc" opacity="0">
+            <path d="M 180 940 A 56 56 0 0 1 258 880" fill="none" stroke="#ffbb00" stroke-width="2" stroke-dasharray="5 4" />
+            <circle cx="204" cy="896" r="10" fill="#ffbb00" filter="url(#glow-gold)" />
+          </g>
+
+          <!-- Technical Sliders Panel below floor plan (5 factors) -->
+          <g id="homo-panel">
+            <rect x="108" y="1054" width="790" height="214" fill="rgba(8,8,8,0.92)" stroke="rgba(255,187,0,0.45)" stroke-width="1.5" />
+            <text x="134" y="1084" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#ffbb00" letter-spacing="2">FATORES DE HOMOGENEIZAÇÃO · AJUSTE TÉCNICO</text>
+
+            <!-- Row 1: Metragem Privativa -->
+            <g id="slider-1">
+              <text x="134" y="1120" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#f5f5f5">90 m² PRIV.</text>
+              <line x1="310" y1="1115" x2="466" y2="1115" stroke="#333333" stroke-width="5" />
+              <line x1="310" y1="1115" x2="424" y2="1115" stroke="#ffbb00" stroke-width="5" />
+              <circle id="knob-1" cx="424" cy="1115" r="7" fill="#ffbb00" />
+            </g>
+
+            <!-- Row 2: Sol Manhã -->
+            <g id="slider-2">
+              <text x="518" y="1120" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#f5f5f5">SOL MANHÃ</text>
+              <line x1="686" y1="1115" x2="862" y2="1115" stroke="#333333" stroke-width="5" />
+              <line x1="686" y1="1115" x2="828" y2="1115" stroke="#ffbb00" stroke-width="5" />
+              <circle id="knob-2" cx="828" cy="1115" r="7" fill="#ffbb00" />
+            </g>
+
+            <!-- Row 3: Andar / Vista -->
+            <g id="slider-3">
+              <text x="134" y="1172" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#f5f5f5">ANDAR / VISTA</text>
+              <line x1="310" y1="1167" x2="466" y2="1167" stroke="#333333" stroke-width="5" />
+              <line x1="310" y1="1167" x2="412" y2="1167" stroke="#ffbb00" stroke-width="5" />
+              <circle id="knob-3" cx="412" cy="1167" r="7" fill="#ffbb00" />
+            </g>
+
+            <!-- Row 4: 2 Vagas -->
+            <g id="slider-4">
+              <text x="518" y="1172" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#f5f5f5">2 VAGAS</text>
+              <line x1="686" y1="1167" x2="862" y2="1167" stroke="#333333" stroke-width="5" />
+              <line x1="686" y1="1167" x2="796" y2="1167" stroke="#ffbb00" stroke-width="5" />
+              <circle id="knob-4" cx="796" cy="1167" r="7" fill="#ffbb00" />
+            </g>
+
+            <!-- Row 5: Padrão Reforma -->
+            <g id="slider-5">
+              <text x="134" y="1226" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#f5f5f5">CONSERVAÇÃO</text>
+              <line x1="310" y1="1221" x2="862" y2="1221" stroke="#333333" stroke-width="5" />
+              <line x1="310" y1="1221" x2="735" y2="1221" stroke="url(#grad-gold)" stroke-width="5" />
+              <circle id="knob-5" cx="735" cy="1221" r="7" fill="#ffbb00" />
+            </g>
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- ACT 5 OVERLAY: Documentação (Matrícula) & Liquidity Gauge       -->
+        <!-- =============================================================== -->
+        <g id="act5-doc" opacity="0">
+          <!-- X-Ray Frame over Floor Plan -->
+          <rect x="148" y="476" width="708" height="752" fill="rgba(5,5,5,0.78)" stroke="rgba(255,187,0,0.42)" stroke-width="1.6" />
+
+          <!-- Matrícula Status Card -->
+          <g id="doc-matricula">
+            <rect x="196" y="520" width="612" height="126" fill="#0b0b0b" stroke="#ffbb00" stroke-width="2" />
+            <!-- Checkmark Circle -->
+            <g id="doc-check-ok">
+              <circle cx="262" cy="583" r="30" fill="rgba(255,187,0,0.14)" stroke="#ffbb00" stroke-width="2.4" />
+              <path d="M 248 583 L 258 594 L 278 571" fill="none" stroke="#ffbb00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <!-- Warning Triangle (flashes when irregularity is mentioned) -->
+            <g id="doc-alert-warn" opacity="0">
+              <polygon points="262,552 292,606 232,606" fill="rgba(212,110,0,0.22)" stroke="#d46e00" stroke-width="2.4" />
+              <text x="262" y="598" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="26" font-weight="900" fill="#ffbb00">!</text>
+            </g>
+            <text id="doc-status-title" x="314" y="575" font-family="Montserrat, sans-serif" font-size="26" font-weight="800" fill="#f5f5f5">MATRÍCULA OK · FINANCIÁVEL</text>
+            <text id="doc-status-sub" x="314" y="608" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#ffbb00" letter-spacing="1.2">REGISTRO REGULAR · BASE AMPLA DE COMPRADORES</text>
+          </g>
+
+          <!-- Semicircular CAD Liquidity Gauge -->
+          <g id="doc-gauge" transform="translate(502, 1020)">
+            <!-- Gauge background arc -->
+            <path d="M -210 0 A 210 210 0 0 1 210 0" fill="none" stroke="#2c2c2c" stroke-width="22" />
+            <!-- Ideal zone arc (right half) -->
+            <path d="M 20 -209 A 210 210 0 0 1 205 -44" fill="none" stroke="url(#grad-gold)" stroke-width="22" opacity="0.88" />
+            <!-- Low zone hatched arc (left) -->
+            <path d="M -205 -44 A 210 210 0 0 1 -65 -199" fill="none" stroke="#555555" stroke-width="22" stroke-dasharray="6 4" />
+
+            <!-- Radial tick marks -->
+            <g stroke="#777777" stroke-width="2">
+              <line x1="-225" y1="0" x2="-195" y2="0" />
+              <line x1="0" y1="-225" x2="0" y2="-195" />
+              <line x1="225" y1="0" x2="195" y2="0" />
+            </g>
+
+            <!-- Labels -->
+            <text x="-175" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#888888">TRAVADA</text>
+            <text x="0" y="-244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#aaaaaa">MODERADA</text>
+            <text x="175" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#ffbb00">IDEAL</text>
+
+            <text x="0" y="96" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="24" font-weight="800" fill="#f5f5f5" letter-spacing="3">LIQUIDEZ DE MERCADO</text>
+          </g>
+          <g id="gauge-needle">
+            <polygon points="496,1020 502,836 508,1020" fill="#ffbb00" />
+            <circle cx="502" cy="1020" r="15" fill="#090909" stroke="#ffbb00" stroke-width="4" />
+            <circle cx="502" cy="1020" r="5" fill="#ffbb00" />
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- ACT 6 OVERLAY: Market Value Range Ruler × Stalled Listing       -->
+        <!-- =============================================================== -->
+        <g id="act6-range" opacity="0">
+          <!-- Horizontal Valuation Axis (y = 1090, x = 110 .. 894) -->
+          <line x1="110" y1="1090" x2="894" y2="1090" stroke="#555555" stroke-width="2.5" />
+          <!-- Axis Ticks: 750k (130), 820k (270), 860k (350), 910k (450), 1000k (630), 1150k (850) -->
+          <g stroke="#666666" stroke-width="1.5" font-family="JetBrains Mono, monospace" font-size="13" fill="#888888">
+            <line x1="130" y1="1080" x2="130" y2="1102" />
+            <text x="130" y="1126" text-anchor="middle" stroke="none">750k</text>
+            <line x1="350" y1="1080" x2="350" y2="1102" />
+            <line x1="450" y1="1080" x2="450" y2="1102" />
+            <line x1="630" y1="1080" x2="630" y2="1102" />
+            <text x="630" y="1126" text-anchor="middle" stroke="none">1.000k</text>
+            <line x1="850" y1="1080" x2="850" y2="1102" />
+            <text x="850" y="1126" text-anchor="middle" stroke="none">1.150k</text>
+          </g>
+
+          <!-- Golden Fair Market Range Bracket: R$ 860k — R$ 910k (x = 340 .. 476) -->
+          <g id="range-fair">
+            <rect x="340" y="1072" width="136" height="36" fill="rgba(255,187,0,0.22)" stroke="#ffbb00" stroke-width="2.4" filter="url(#glow-gold)" />
+            <path d="M 340 1054 L 340 1040 L 476 1040 L 476 1054" fill="none" stroke="#ffbb00" stroke-width="2" />
+            <rect x="276" y="966" width="264" height="62" fill="#090909" stroke="#ffbb00" stroke-width="1.8" />
+            <text x="408" y="990" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#ffbb00" letter-spacing="1.4">FAIXA REAL DE MERCADO</text>
+            <text x="408" y="1016" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="22" font-weight="900" fill="#f5f5f5">R$ 860k — R$ 910k</text>
+          </g>
+
+          <!-- Overpriced "PREÇO TESTE" Pin at x = 850 + Days Counter -->
+          <g id="range-test-pin" opacity="0">
+            <line x1="850" y1="992" x2="850" y2="1084" stroke="#888888" stroke-width="2" stroke-dasharray="5 4" />
+            <circle cx="850" cy="1090" r="9" fill="#333333" stroke="#999999" stroke-width="2.5" />
+            <rect x="708" y="914" width="194" height="72" fill="#0b0b0b" stroke="#777777" stroke-width="1.8" />
+            <text x="805" y="938" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#aaaaaa">PREÇO TESTE · 1.150k</text>
+            <text id="stalled-days-txt" x="805" y="972" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="26" font-weight="900" fill="#ffbb00">0 DIAS</text>
+          </g>
+
+          <!-- Dashed Curved Drop Arrow to R$ 820k (below fair band!) -->
+          <g id="range-drop" opacity="0">
+            <path id="range-drop-arc" d="M 850 1104 Q 560 1245 268 1106" fill="none" stroke="#d46e00" stroke-width="3" stroke-dasharray="10 6" />
+            <polygon points="262,1098 282,1104 270,1119" fill="#d46e00" />
+            <circle cx="264" cy="1090" r="8" fill="#d46e00" />
+            <rect x="148" y="1148" width="232" height="58" fill="#0b0b0b" stroke="#d46e00" stroke-width="1.8" />
+            <text x="264" y="1171" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#d46e00" letter-spacing="1.2">VENDE ABAIXO DA FAIXA</text>
+            <text x="264" y="1196" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="22" font-weight="900" fill="#f5f5f5">R$ 820k</text>
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- ACT 7 OVERLAY: Equilibrium Balance (PREÇO × PRAZO)              -->
+        <!-- =============================================================== -->
+        <g id="act7-balance" opacity="0">
+          <line x1="202" y1="1126" x2="802" y2="1126" stroke="#ffbb00" stroke-width="2.4" filter="url(#glow-gold)" />
+          <polygon points="502,1132 484,1162 520,1162" fill="#ffbb00" />
+
+          <!-- Left Node: MELHOR VALOR -->
+          <rect x="172" y="1068" width="212" height="44" fill="#090909" stroke="#ffbb00" stroke-width="1.8" />
+          <text x="278" y="1096" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="20" font-weight="800" fill="#f5f5f5" letter-spacing="1.5">PREÇO JUSTO</text>
+
+          <!-- Right Node: TEMPO CERTO -->
+          <rect x="620" y="1068" width="212" height="44" fill="#090909" stroke="#ffbb00" stroke-width="1.8" />
+          <text x="726" y="1096" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="20" font-weight="800" fill="#f5f5f5" letter-spacing="1.5">PRAZO CERTO</text>
+
+          <!-- Center Fulcrum Label -->
+          <text x="502" y="1194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#ffbb00" letter-spacing="2.4">EQUILÍBRIO BASEADO EM DADO REAL</text>
+        </g>
+      </g>
+
+      <!-- Precision CAD Crosshair Cursor (glides subtly across the drafting board) -->
+      <g id="cad-crosshair" opacity="0.65">
+        <line x1="-22" y1="0" x2="22" y2="0" stroke="#ffbb00" stroke-width="1.2" />
+        <line x1="0" y1="-22" x2="0" y2="22" stroke="#ffbb00" stroke-width="1.2" />
+        <circle cx="0" cy="0" r="6" fill="none" stroke="#ffbb00" stroke-width="1.2" />
+        <text id="crosshair-coords" x="14" y="-10" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#ffbb00">X:502 Y:785</text>
+      </g>
+    </svg>
+
+    <!-- Layer 2: Dynamic CAD Title Block (Carimbo Técnico) -->
+    <div id="title-block" class="title-block" data-layout-ignore>
+      <div class="tb-cell">
+        <span class="tb-lbl">ESCALA</span>
+        <span id="tb-scale" class="tb-val">1:100</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-lbl">REFERÊNCIA</span>
+        <span class="tb-val">ABNT NBR 14653</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-lbl">ETAPA DA AVALIAÇÃO</span>
+        <span id="tb-status" class="tb-val gold">DIAGNÓSTICO INICIAL</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-lbl">ÁREA BASE</span>
+        <span class="tb-val">90,00 m²</span>
+      </div>
+    </div>
+
+    <!-- Layer 3: Act 8 Minimalist Technical CTA Frame (No brand logo) -->
+    <div id="act8-cta" class="cta-wrap" data-layout-ignore>
+      <div class="cta-kicker">CHECKLIST DE AVALIAÇÃO · PRANCHA FINAL</div>
+      <div class="cta-headline">Avalie com <span class="gold">critério técnico</span><br />antes de anunciar ou propor</div>
+      <div class="cta-pill">DIRECT: <span data-var-text="ctaKeyword">VALOR</span></div>
+      <div class="cta-sub">Salve este vídeo para consultar quando precisar</div>
+    </div>
+
+    <!-- Layer 4: Act 9 Brand Outro Vignette (126.688 -> 130.0s) -->
+    <div id="act9-outro" class="outro-wrap" data-layout-ignore>
+      <div id="outro-line-top" class="outro-line"></div>
+      <div class="outro-logo-box">
+        <img id="outro-logo" src="assets/Logotipo.svg" alt="Pinciara Imóveis Exclusivos" />
+        <div id="outro-sheen" class="outro-sheen"></div>
+      </div>
+      <div id="outro-line-bot" class="outro-line"></div>
+      <div id="outro-creci" class="outro-creci">CRECI CJ7119</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Helper refs for deterministic text updates
+    const tbScaleEl = document.getElementById("tb-scale");
+    const tbStatusEl = document.getElementById("tb-status");
+    const daysEl = document.getElementById("stalled-days-txt");
+    const coordsEl = document.getElementById("crosshair-coords");
+    const docTitleEl = document.getElementById("doc-status-title");
+    const docSubEl = document.getElementById("doc-status-sub");
+
+    // Deterministic phase & telemetry driver (100% pure function of timeline time)
+    const phases = [
+      { t: 0.0, scale: "1:100", status: "DIAGNÓSTICO INICIAL" },
+      { t: 6.568, scale: "1:100", status: "OFERTA × VALOR FECHADO" },
+      { t: 23.624, scale: "1:100", status: "CALIBRAÇÃO NBR 14653" },
+      { t: 41.352, scale: "1:1250", status: "TRIANGULAÇÃO MICRORREGIÃO" },
+      { t: 52.6, scale: "1:85", status: "HOMOGENEIZAÇÃO DE FATORES" },
+      { t: 66.64, scale: "1:100", status: "MATRÍCULA & LIQUIDEZ" },
+      { t: 85.664, scale: "1:125", status: "FAIXA REAL DE MERCADO" },
+      { t: 106.968, scale: "1:100", status: "EQUILÍBRIO PREÇO × PRAZO" },
+      { t: 117.448, scale: "1:100", status: "AVALIAÇÃO CONSULTIVA" },
+    ];
+
+    const clockProxy = { t: 0 };
+    tl.fromTo(
+      clockProxy,
+      { t: 0 },
+      {
+        t: 130.0,
+        duration: 130.0,
+        ease: "none",
+        onUpdate: () => {
+          const cur = clockProxy.t;
+          let p = phases[0];
+          for (let i = 0; i < phases.length; i++) {
+            if (cur >= phases[i].t) p = phases[i];
+          }
+          tbScaleEl.textContent = p.scale;
+          tbStatusEl.textContent = p.status;
+
+          // Deterministic stalled days counter during Block 6 (93.8s -> 99.8s)
+          if (cur < 93.8) {
+            daysEl.textContent = "0 DIAS";
+          } else if (cur >= 99.8) {
+            daysEl.textContent = "240 DIAS";
+          } else {
+            const prog = (cur - 93.8) / 6.0;
+            const d = Math.round(30 + prog * 210);
+            daysEl.textContent = `${d} DIAS`;
+          }
+
+          // Deterministic doc alert copy during Block 5 (76.8s -> 81.4s)
+          if (cur >= 76.8 && cur < 81.4) {
+            docTitleEl.textContent = "PENDÊNCIA NO REGISTRO";
+            docSubEl.textContent = "FINANCIAMENTO TRAVADO · PERDA DE LIQUIDEZ";
+          } else {
+            docTitleEl.textContent = "MATRÍCULA OK · FINANCIÁVEL";
+            docSubEl.textContent = "REGISTRO REGULAR · BASE AMPLA DE COMPRADORES";
+          }
+        },
+      },
+      0
+    );
+
+    // Crosshair deterministic path
+    const chProxy = { x: 502, y: 785 };
+    const updateCrosshair = () => {
+      coordsEl.textContent = `X:${Math.round(chProxy.x)} Y:${Math.round(chProxy.y)}`;
+    };
+
+    // Initial baseline states (all transforms managed via GSAP, zero CSS transforms)
+    gsap.set("#bp-camera", { svgOrigin: "502 785", x: 0, y: 0, scale: 1, rotation: 0 });
+    gsap.set("#layer-floorplan", { svgOrigin: "502 785", x: 0, y: 0, scale: 1, opacity: 1 });
+    gsap.set("#act8-cta", { opacity: 0, scale: 0.94 });
+    gsap.set("#act9-outro", { opacity: 0 });
+    gsap.set("#outro-line-top", { scaleX: 0 });
+    gsap.set("#outro-line-bot", { scaleX: 0 });
+    gsap.set("#outro-logo", { opacity: 0, y: 14 });
+    gsap.set("#outro-creci", { opacity: 0, y: 10 });
+    gsap.set("#outro-sheen", { x: 0, opacity: 0 });
+    gsap.set("#cad-crosshair", { x: 650, y: 590, opacity: 0.65 });
+    gsap.set("#gauge-needle", { svgOrigin: "502 1020", rotation: -70 });
+
+    // =========================================================================
+    // ACT 1: GANCHO DE PERGUNTA (0.000 -> 6.288s) — Frame 0 ALREADY ALIVE!
+    // =========================================================================
+    tl.fromTo("#hook-card", { opacity: 0.92, y: -6 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0);
+    tl.fromTo("#hook-qmark", { svgOrigin: "502 785", scale: 0.96 }, { scale: 1.07, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.1);
+    tl.fromTo("#bp-camera", { scale: 1.0 }, { scale: 1.03, duration: 6.1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#cad-crosshair", { x: 650, y: 590 }, { x: 502, y: 785, duration: 2.2, ease: "power2.inOut" }, 0.3);
+    tl.fromTo(chProxy, { x: 650, y: 590 }, { x: 502, y: 785, duration: 2.2, ease: "power2.inOut", onUpdate: updateCrosshair }, 0.3);
+
+    // =========================================================================
+    // ACT 2: A ARMADILHA DO PREÇO PEDIDO (6.568 -> 23.344s)
+    // =========================================================================
+    tl.fromTo("#act1-hook", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 6.568);
+    // Floor plan glides upward & scales gently to open drafting space for dual bars
+    tl.fromTo("#layer-floorplan", { y: 0, scale: 1 }, { y: -156, scale: 0.78, duration: 0.85, ease: "power3.inOut", immediateRender: false }, 6.65);
+    tl.fromTo("#bp-camera", { scale: 1.03 }, { scale: 1.0, duration: 0.85, ease: "power3.inOut", immediateRender: false }, 6.65);
+
+    // Reveal Dual Parallel Dimension Bars
+    tl.fromTo("#act2-bars", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 7.1);
+    tl.fromTo("#bar-oferta-rect", { svgOrigin: "128 1023", scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 10.6);
+    tl.fromTo("#bar-fechado-rect", { svgOrigin: "128 1143", scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 15.2);
+    tl.fromTo("#bar-gap", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" }, 17.6);
+
+    tl.fromTo("#cad-crosshair", { x: 502, y: 785 }, { x: 802, y: 1110, duration: 1.4, ease: "power2.inOut", immediateRender: false }, 17.2);
+    tl.fromTo(chProxy, { x: 502, y: 785 }, { x: 802, y: 1110, duration: 1.4, ease: "power2.inOut", immediateRender: false, onUpdate: updateCrosshair }, 17.2);
+
+    // =========================================================================
+    // ACT 3: AVALIAÇÃO TÉCNICA — ABNT NBR 14653 (23.624 -> 41.072s)
+    // =========================================================================
+    tl.fromTo("#act2-bars", { opacity: 1 }, { opacity: 0, y: 16, duration: 0.48, ease: "power2.in", immediateRender: false }, 23.624);
+    tl.fromTo("#layer-floorplan", { y: -156, scale: 0.78 }, { y: -62, scale: 0.94, duration: 0.85, ease: "power3.inOut", immediateRender: false }, 23.8);
+
+    // Reform cost hatch appears briefly then dissolves away
+    tl.fromTo("#reform-hatch", { opacity: 0 }, { opacity: 0.95, duration: 0.45, ease: "power2.out" }, 25.8);
+    tl.fromTo("#reform-hatch", { opacity: 0.95 }, { opacity: 0, duration: 0.6, ease: "power2.in", immediateRender: false }, 29.0);
+
+    // ABNT NBR 14653 technical stamp & calibration level
+    tl.fromTo("#act3-nbr", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 29.4);
+    tl.fromTo("#nbr-stamp", { svgOrigin: "502 1120", scale: 0.92 }, { scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 29.4);
+    tl.fromTo("#nbr-level", { svgOrigin: "502 1220", rotation: -3.2, opacity: 0 }, { rotation: 0, opacity: 1, duration: 1.1, ease: "power3.out" }, 33.4);
+
+    tl.fromTo("#cad-crosshair", { x: 802, y: 1110 }, { x: 502, y: 1120, duration: 1.2, ease: "power2.inOut", immediateRender: false }, 29.4);
+    tl.fromTo(chProxy, { x: 802, y: 1110 }, { x: 502, y: 1120, duration: 1.2, ease: "power2.inOut", immediateRender: false, onUpdate: updateCrosshair }, 29.4);
+
+    // =========================================================================
+    // ACT 4a: MÉTODO COMPARATIVO — ZOOM OUT QUARTEIRÃO & RADAR (41.352 -> 52.6s)
+    // =========================================================================
+    tl.fromTo("#act3-nbr", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, 41.352);
+    tl.fromTo("#layer-floorplan", { y: -62, scale: 0.94 }, { y: 0, scale: 1, duration: 0.85, ease: "power3.inOut", immediateRender: false }, 41.45);
+    // Smooth architectural zoom-out to city block
+    tl.fromTo("#bp-camera", { scale: 1.0 }, { scale: 0.62, duration: 1.2, ease: "power3.inOut", immediateRender: false }, 41.45);
+    tl.fromTo("#layer-neighborhood", { opacity: 0 }, { opacity: 1, duration: 0.95, ease: "power2.out" }, 41.7);
+
+    // Expanding golden sonar radar
+    tl.fromTo("#radar-fill", { svgOrigin: "502 785", scale: 0.15, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 1.8, ease: "power2.out" }, 42.6);
+    tl.fromTo("#radar-ring-1", { svgOrigin: "502 785", scale: 0.2, opacity: 0 }, { scale: 1, opacity: 0.65, duration: 1.2, ease: "power2.out" }, 42.6);
+    tl.fromTo("#radar-ring-2", { svgOrigin: "502 785", scale: 0.2, opacity: 0 }, { scale: 1, opacity: 0.5, duration: 1.5, ease: "power2.out" }, 42.9);
+    tl.fromTo("#radar-ring-3", { svgOrigin: "502 785", scale: 0.2, opacity: 0 }, { scale: 1, opacity: 0.35, duration: 1.8, ease: "power2.out" }, 43.2);
+
+    // Triangulation lines & 3 Comparables lighting up sequentially
+    tl.fromTo("#tri-line-a", { strokeDashoffset: 540 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 43.6);
+    tl.fromTo("#comp-a", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 44.0);
+
+    tl.fromTo("#tri-line-b", { strokeDashoffset: 540 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 44.8);
+    tl.fromTo("#comp-b", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 45.2);
+
+    tl.fromTo("#tri-line-c", { strokeDashoffset: 540 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 46.0);
+    tl.fromTo("#comp-c", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 46.4);
+
+    // =========================================================================
+    // ACT 4b: ZOOM IN + GOLDEN SCANLINE + HOMOGENEIZAÇÃO (52.6 -> 66.360s)
+    // =========================================================================
+    tl.fromTo("#layer-neighborhood", { opacity: 1 }, { opacity: 0, duration: 0.75, ease: "power2.in", immediateRender: false }, 52.3);
+    tl.fromTo("#bp-camera", { scale: 0.62 }, { scale: 1.0, duration: 1.15, ease: "power3.inOut", immediateRender: false }, 52.4);
+    tl.fromTo("#layer-floorplan", { y: 0, scale: 1 }, { y: -96, scale: 0.88, duration: 1.15, ease: "power3.inOut", immediateRender: false }, 52.4);
+
+    // Golden laser scanline sweeping across the floor plan twice cleanly
+    tl.fromTo("#cad-scanline", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.25 }, 53.3);
+    tl.fromTo("#cad-scanline", { y: 0 }, { y: 378, duration: 2.6, ease: "sine.inOut", immediateRender: false }, 53.4);
+    tl.fromTo("#cad-scanline", { y: 378 }, { y: 0, duration: 2.2, ease: "sine.inOut", immediateRender: false }, 56.2);
+    tl.fromTo("#cad-scanline", { opacity: 1 }, { opacity: 0, duration: 0.35, immediateRender: false }, 58.6);
+
+    // Homogeneização technical sliders panel & sequential knob calibration
+    tl.fromTo("#act4b-homo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 53.5);
+    tl.fromTo("#homo-sun-arc", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 57.2);
+    tl.fromTo("#knob-1", { x: -55 }, { x: 0, duration: 0.65, ease: "power3.out" }, 55.6);
+    tl.fromTo("#knob-2", { x: -65 }, { x: 0, duration: 0.65, ease: "power3.out" }, 57.2);
+    tl.fromTo("#knob-3", { x: -45 }, { x: 0, duration: 0.65, ease: "power3.out" }, 59.0);
+    tl.fromTo("#knob-4", { x: -50 }, { x: 0, duration: 0.65, ease: "power3.out" }, 60.8);
+    tl.fromTo("#knob-5", { x: -110 }, { x: 0, duration: 0.75, ease: "power3.out" }, 62.6);
+
+    // =========================================================================
+    // ACT 5: DOCUMENTAÇÃO & LIQUIDEZ (66.640 -> 85.384s)
+    // =========================================================================
+    tl.fromTo("#act4b-homo", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, 66.64);
+    tl.fromTo("#layer-floorplan", { y: -96, scale: 0.88, opacity: 1 }, { y: 0, scale: 1.02, opacity: 0.32, duration: 0.8, ease: "power3.inOut", immediateRender: false }, 66.75);
+
+    tl.fromTo("#act5-doc", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 67.1);
+    // Needle sweeps up to IDEAL (+48 deg)
+    tl.fromTo("#gauge-needle", { rotation: -70 }, { rotation: 48, duration: 1.15, ease: "power3.out" }, 68.4);
+
+    // Moment of documentation irregularity (76.8s): warning icon flashes & liquidity needle drops sharply!
+    tl.fromTo("#doc-check-ok", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 76.7);
+    tl.fromTo("#doc-alert-warn", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 76.75);
+    tl.fromTo("#gauge-needle", { rotation: 48 }, { rotation: -56, duration: 0.85, ease: "power3.inOut", immediateRender: false }, 77.0);
+
+    // Recovery back to regular matricula & ideal liquidity (81.4s)
+    tl.fromTo("#doc-alert-warn", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 81.35);
+    tl.fromTo("#doc-check-ok", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 81.4);
+    tl.fromTo("#gauge-needle", { rotation: -56 }, { rotation: 46, duration: 0.9, ease: "power3.out", immediateRender: false }, 81.5);
+
+    // =========================================================================
+    // ACT 6: FAIXA DE VALOR × IMÓVEL ENCALHADO (85.664 -> 106.688s)
+    // =========================================================================
+    tl.fromTo("#act5-doc", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, 85.664);
+    tl.fromTo("#layer-floorplan", { y: 0, scale: 1.02, opacity: 0.32 }, { y: -178, scale: 0.74, opacity: 1, duration: 0.85, ease: "power3.inOut", immediateRender: false }, 85.8);
+
+    tl.fromTo("#act6-range", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 86.2);
+    tl.fromTo("#range-fair", { svgOrigin: "408 1040", scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: "back.out(1.3)" }, 89.4);
+
+    // Overpriced "Preço Teste" pin appears & ticks days stalled (30 -> 240 DIAS)
+    tl.fromTo("#range-test-pin", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 93.4);
+
+    // Curved drop arrow sweeps left to R$ 820k (below the fair market band!)
+    tl.fromTo("#range-drop", { opacity: 0 }, { opacity: 1, duration: 0.65, ease: "power2.out" }, 100.2);
+
+    tl.fromTo("#cad-crosshair", { x: 502, y: 1120 }, { x: 408, y: 1090, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 89.4);
+    tl.fromTo(chProxy, { x: 502, y: 1120 }, { x: 408, y: 1090, duration: 1.1, ease: "power2.inOut", immediateRender: false, onUpdate: updateCrosshair }, 89.4);
+    tl.fromTo("#cad-crosshair", { x: 408, y: 1090 }, { x: 850, y: 1090, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 93.5);
+    tl.fromTo(chProxy, { x: 408, y: 1090 }, { x: 850, y: 1090, duration: 1.1, ease: "power2.inOut", immediateRender: false, onUpdate: updateCrosshair }, 93.5);
+
+    // =========================================================================
+    // ACT 7: CONCLUSÃO SINCERA — 2.5D EXTRUSION & EQUILIBRIUM (106.968 -> 117.168s)
+    // =========================================================================
+    tl.fromTo("#act6-range", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, 106.968);
+    tl.fromTo("#layer-floorplan", { y: -178, scale: 0.74 }, { y: -66, scale: 0.92, duration: 0.9, ease: "power3.inOut", immediateRender: false }, 107.1);
+    // Subtle 2.5D golden wireframe extrusion lifts cleanly off the blueprint
+    tl.fromTo("#layer-extrusion", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, 107.8);
+    // Equilibrium balance axis
+    tl.fromTo("#act7-balance", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 111.2);
+
+    tl.fromTo("#cad-crosshair", { x: 850, y: 1090 }, { x: 502, y: 785, duration: 1.0, ease: "power2.inOut", immediateRender: false }, 107.2);
+    tl.fromTo(chProxy, { x: 850, y: 1090 }, { x: 502, y: 785, duration: 1.0, ease: "power2.inOut", immediateRender: false, onUpdate: updateCrosshair }, 107.2);
+
+    // =========================================================================
+    // ACT 8: FECHAMENTO + CTA (117.448 -> 126.688s)
+    // =========================================================================
+    tl.fromTo("#act7-balance", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 117.448);
+    tl.fromTo("#layer-floorplan", { opacity: 1, scale: 0.92 }, { opacity: 0.14, scale: 0.82, duration: 0.65, ease: "power2.inOut", immediateRender: false }, 117.5);
+    tl.fromTo("#act8-cta", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 117.85);
+
+    // =========================================================================
+    // ACT 9: VINHETA FINAL PINCIARA (126.688 -> 130.000s)
+    // =========================================================================
+    tl.fromTo("#act8-cta", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.92, duration: 0.35, ease: "power2.in", immediateRender: false }, 126.45);
+    tl.fromTo("#title-block", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 126.45);
+    tl.fromTo("#cad-crosshair", { opacity: 0.65 }, { opacity: 0, duration: 0.3, immediateRender: false }, 126.45);
+
+    tl.fromTo("#act9-outro", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 126.688);
+    tl.fromTo("#outro-line-top", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 126.85);
+    tl.fromTo("#outro-line-bot", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 126.85);
+    tl.fromTo("#outro-logo", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 127.05);
+    tl.fromTo("#outro-creci", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 127.35);
+    // Metallic gold light sweep across logo (fades out cleanly past right edge)
+    tl.fromTo("#outro-sheen", { x: -40, opacity: 0 }, { x: 340, opacity: 0.75, duration: 0.55, ease: "power2.in" }, 127.65);
+    tl.fromTo("#outro-sheen", { x: 340, opacity: 0.75 }, { x: 760, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, 128.20);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["blueprint-stage"] = tl;
+  </script>
+</template>

@@ -1,0 +1,454 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      font-family: "Montserrat", "Inter", sans-serif;
+    }
+
+    /* Noir & Gold Blueprint Caption Bar (bottom: 400px, strictly inside 380px bottom safe zone) */
+    .cap-slot {
+      position: absolute;
+      left: 72px;
+      bottom: 400px;
+      width: 856px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cap-bar {
+      position: relative;
+      background: rgba(5, 5, 5, 0.86);
+      border-top: 1.5px solid rgba(255, 187, 0, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 1px solid rgba(255, 187, 0, 0.22);
+      border-right: 1px solid rgba(255, 187, 0, 0.22);
+      border-radius: 4px;
+      padding: 15px 28px;
+      color: #f5f5f5;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: 0.012em;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 187, 0, 0.08);
+    }
+
+    .cap-bar::before,
+    .cap-bar::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid #ffbb00;
+    }
+    .cap-bar::before {
+      left: -1px;
+      border-left: 2px solid #ffbb00;
+    }
+    .cap-bar::after {
+      right: -1px;
+      border-right: 2px solid #ffbb00;
+    }
+
+    .hi {
+      color: #ffbb00;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="c001" class="clip cap-slot" data-start="0.099" data-duration="1.438" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c001-in" class="cap-bar">Você já tentou descobrir</div>
+    </div>
+    <div id="c002" class="clip cap-slot" data-start="1.557" data-duration="0.777" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c002-in" class="cap-bar">quanto vale o seu</div>
+    </div>
+    <div id="c003" class="clip cap-slot" data-start="2.354" data-duration="1.5" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c003-in" class="cap-bar">imóvel olhando o preço</div>
+    </div>
+    <div id="c004" class="clip cap-slot" data-start="3.874" data-duration="0.948" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c004-in" class="cap-bar">que o <span class="hi">vizinho</span> colocou</div>
+    </div>
+    <div id="c005" class="clip cap-slot" data-start="4.842" data-duration="0.728" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c005-in" class="cap-bar">no <span class="hi">anúncio</span></div>
+    </div>
+    <div id="c006" class="clip cap-slot" data-start="6.667" data-duration="1.034" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c006-in" class="cap-bar">Parece o caminho mais</div>
+    </div>
+    <div id="c007" class="clip cap-slot" data-start="7.721" data-duration="1.794" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c007-in" class="cap-bar">lógico mas quase sempre</div>
+    </div>
+    <div id="c008" class="clip cap-slot" data-start="9.535" data-duration="0.727" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c008-in" class="cap-bar">leva a um <span class="hi">erro</span></div>
+    </div>
+    <div id="c009" class="clip cap-slot" data-start="10.282" data-duration="1.45" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c009-in" class="cap-bar"><span class="hi">caro</span> É que o</div>
+    </div>
+    <div id="c010" class="clip cap-slot" data-start="11.752" data-duration="1.45" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c010-in" class="cap-bar"><span class="hi">valor</span> publicado num portal</div>
+    </div>
+    <div id="c011" class="clip cap-slot" data-start="13.222" data-duration="0.556" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c011-in" class="cap-bar">é o preço de</div>
+    </div>
+    <div id="c012" class="clip cap-slot" data-start="13.798" data-duration="1.255" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c012-in" class="cap-bar"><span class="hi">oferta</span> aquilo que o</div>
+    </div>
+    <div id="c013" class="clip cap-slot" data-start="15.073" data-duration="1.5" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c013-in" class="cap-bar">dono gostaria de receber</div>
+    </div>
+    <div id="c014" class="clip cap-slot" data-start="17.279" data-duration="0.63" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c014-in" class="cap-bar">Não é</div>
+    </div>
+    <div id="c015" class="clip cap-slot" data-start="18.075" data-duration="1.488" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c015-in" class="cap-bar">necessariamente o <span class="hi">valor</span></div>
+    </div>
+    <div id="c016" class="clip cap-slot" data-start="19.583" data-duration="0.972" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c016-in" class="cap-bar">pelo qual os imóveis</div>
+    </div>
+    <div id="c017" class="clip cap-slot" data-start="20.575" data-duration="1.316" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c017-in" class="cap-bar">estão sendo <span class="hi">fechados</span> de</div>
+    </div>
+    <div id="c018" class="clip cap-slot" data-start="21.911" data-duration="0.716" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c018-in" class="cap-bar"><span class="hi">verdade</span></div>
+    </div>
+    <div id="c019" class="clip cap-slot" data-start="23.723" data-duration="1.267" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c019-in" class="cap-bar">Uma avaliação <span class="hi">profissional</span></div>
+    </div>
+    <div id="c020" class="clip cap-slot" data-start="25.01" data-duration="1.218" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c020-in" class="cap-bar">não nasce de <span class="hi">achismo</span></div>
+    </div>
+    <div id="c021" class="clip cap-slot" data-start="26.309" data-duration="0.813" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c021-in" class="cap-bar">nem de quanto você</div>
+    </div>
+    <div id="c022" class="clip cap-slot" data-start="27.142" data-duration="1.157" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c022-in" class="cap-bar">gastou na <span class="hi">reforma</span></div>
+    </div>
+    <div id="c023" class="clip cap-slot" data-start="29.004" data-duration="1.34" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c023-in" class="cap-bar">No Brasil ela segue</div>
+    </div>
+    <div id="c024" class="clip cap-slot" data-start="30.364" data-duration="1.133" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c024-in" class="cap-bar"><span class="hi">normas</span> <span class="hi">técnicas</span></div>
+    </div>
+    <div id="c025" class="clip cap-slot" data-start="31.614" data-duration="1.475" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c025-in" class="cap-bar">como a <span class="hi">NBR</span> catorze</div>
+    </div>
+    <div id="c026" class="clip cap-slot" data-start="33.109" data-duration="0.997" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c026-in" class="cap-bar">seiscentos e cinquenta</div>
+    </div>
+    <div id="c027" class="clip cap-slot" data-start="34.126" data-duration="0.557" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c027-in" class="cap-bar">e três</div>
+    </div>
+    <div id="c028" class="clip cap-slot" data-start="34.85" data-duration="0.653" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c028-in" class="cap-bar">e parte de um</div>
+    </div>
+    <div id="c029" class="clip cap-slot" data-start="35.523" data-duration="1.207" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c029-in" class="cap-bar">princípio simples</div>
+    </div>
+    <div id="c030" class="clip cap-slot" data-start="36.872" data-duration="1.475" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c030-in" class="cap-bar">comparar imóveis realmente</div>
+    </div>
+    <div id="c031" class="clip cap-slot" data-start="38.367" data-duration="1.978" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c031-in" class="cap-bar">parecidos na mesma <span class="hi">régua</span></div>
+    </div>
+    <div id="c032" class="clip cap-slot" data-start="41.451" data-duration="1.182" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c032-in" class="cap-bar">Funciona assim</div>
+    </div>
+    <div id="c033" class="clip cap-slot" data-start="43.337" data-duration="1.77" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c033-in" class="cap-bar">Primeiro o avaliador levanta</div>
+    </div>
+    <div id="c034" class="clip cap-slot" data-start="45.127" data-duration="1.107" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c034-in" class="cap-bar">imóveis semelhantes na</div>
+    </div>
+    <div id="c035" class="clip cap-slot" data-start="46.254" data-duration="1.231" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c035-in" class="cap-bar">mesma <span class="hi">microrregião</span></div>
+    </div>
+    <div id="c036" class="clip cap-slot" data-start="47.688" data-duration="0.605" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c036-in" class="cap-bar">e aqui</div>
+    </div>
+    <div id="c037" class="clip cap-slot" data-start="48.448" data-duration="1.279" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c037-in" class="cap-bar">duas ruas de distância</div>
+    </div>
+    <div id="c038" class="clip cap-slot" data-start="49.747" data-duration="1.071" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c038-in" class="cap-bar">já mudam tudo</div>
+    </div>
+    <div id="c039" class="clip cap-slot" data-start="51.524" data-duration="1.426" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c039-in" class="cap-bar">Depois aplica o que</div>
+    </div>
+    <div id="c040" class="clip cap-slot" data-start="52.97" data-duration="0.739" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c040-in" class="cap-bar">a gente chama de</div>
+    </div>
+    <div id="c041" class="clip cap-slot" data-start="53.729" data-duration="1.806" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c041-in" class="cap-bar"><span class="hi">homogeneização</span> ajusta cada</div>
+    </div>
+    <div id="c042" class="clip cap-slot" data-start="55.555" data-duration="1.23" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c042-in" class="cap-bar">diferença técnica entre</div>
+    </div>
+    <div id="c043" class="clip cap-slot" data-start="56.805" data-duration="2.444" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c043-in" class="cap-bar">eles <span class="hi">Metragem</span> <span class="hi">privativa</span></div>
+    </div>
+    <div id="c044" class="clip cap-slot" data-start="59.269" data-duration="1.77" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c044-in" class="cap-bar"><span class="hi">real</span> posição do <span class="hi">sol</span></div>
+    </div>
+    <div id="c045" class="clip cap-slot" data-start="61.193" data-duration="1.206" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c045-in" class="cap-bar"><span class="hi">andar</span> <span class="hi">vista</span></div>
+    </div>
+    <div id="c046" class="clip cap-slot" data-start="62.59" data-duration="1.046" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c046-in" class="cap-bar"><span class="hi">vagas</span> de garagem e</div>
+    </div>
+    <div id="c047" class="clip cap-slot" data-start="63.656" data-duration="1.291" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c047-in" class="cap-bar">o estado de <span class="hi">conservação</span></div>
+    </div>
+    <div id="c048" class="clip cap-slot" data-start="64.967" data-duration="0.692" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c048-in" class="cap-bar">da planta</div>
+    </div>
+    <div id="c049" class="clip cap-slot" data-start="66.739" data-duration="0.63" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c049-in" class="cap-bar">E não para na</div>
+    </div>
+    <div id="c050" class="clip cap-slot" data-start="67.389" data-duration="1.157" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c050-in" class="cap-bar">estrutura física</div>
+    </div>
+    <div id="c051" class="clip cap-slot" data-start="69.25" data-duration="1.23" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c051-in" class="cap-bar">O mercado também olha</div>
+    </div>
+    <div id="c052" class="clip cap-slot" data-start="70.5" data-duration="1.047" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c052-in" class="cap-bar">pra <span class="hi">documentação</span></div>
+    </div>
+    <div id="c053" class="clip cap-slot" data-start="71.714" data-duration="0.813" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c053-in" class="cap-bar">se a <span class="hi">matrícula</span> está</div>
+    </div>
+    <div id="c054" class="clip cap-slot" data-start="72.547" data-duration="1.856" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c054-in" class="cap-bar">redonda e aceita <span class="hi">financiamento</span></div>
+    </div>
+    <div id="c055" class="clip cap-slot" data-start="74.606" data-duration="0.752" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c055-in" class="cap-bar">e pro momento de</div>
+    </div>
+    <div id="c056" class="clip cap-slot" data-start="75.378" data-duration="1.156" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c056-in" class="cap-bar"><span class="hi">liquidez</span> daquela <span class="hi">faixa</span></div>
+    </div>
+    <div id="c057" class="clip cap-slot" data-start="76.554" data-duration="0.643" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c057-in" class="cap-bar">de preço</div>
+    </div>
+    <div id="c058" class="clip cap-slot" data-start="77.902" data-duration="1.23" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c058-in" class="cap-bar">Um imóvel muito bem</div>
+    </div>
+    <div id="c059" class="clip cap-slot" data-start="79.152" data-duration="1.757" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c059-in" class="cap-bar">reformado mas com problema</div>
+    </div>
+    <div id="c060" class="clip cap-slot" data-start="80.929" data-duration="0.802" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c060-in" class="cap-bar">de <span class="hi">registro</span></div>
+    </div>
+    <div id="c061" class="clip cap-slot" data-start="81.873" data-duration="1.23" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c061-in" class="cap-bar">perde compradores na hora</div>
+    </div>
+    <div id="c062" class="clip cap-slot" data-start="83.123" data-duration="0.801" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c062-in" class="cap-bar">e o <span class="hi">valor</span> sente</div>
+    </div>
+    <div id="c063" class="clip cap-slot" data-start="83.944" data-duration="0.716" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c063-in" class="cap-bar">esse peso</div>
+    </div>
+    <div id="c064" class="clip cap-slot" data-start="85.763" data-duration="0.618" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c064-in" class="cap-bar">No fim</div>
+    </div>
+    <div id="c065" class="clip cap-slot" data-start="86.56" data-duration="1.181" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c065-in" class="cap-bar">uma boa avaliação não</div>
+    </div>
+    <div id="c066" class="clip cap-slot" data-start="87.761" data-duration="1.156" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c066-in" class="cap-bar">entrega um número mágico</div>
+    </div>
+    <div id="c067" class="clip cap-slot" data-start="88.937" data-duration="1.157" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c067-in" class="cap-bar">cravado na pedra</div>
+    </div>
+    <div id="c068" class="clip cap-slot" data-start="90.799" data-duration="1.107" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c068-in" class="cap-bar">Ela aponta uma <span class="hi">faixa</span></div>
+    </div>
+    <div id="c069" class="clip cap-slot" data-start="91.926" data-duration="1.353" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c069-in" class="cap-bar"><span class="hi">realista</span> de mercado</div>
+    </div>
+    <div id="c070" class="clip cap-slot" data-start="93.985" data-duration="1.193" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c070-in" class="cap-bar">Porque colocar um preço</div>
+    </div>
+    <div id="c071" class="clip cap-slot" data-start="95.198" data-duration="1.341" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c071-in" class="cap-bar">muito acima só pra</div>
+    </div>
+    <div id="c072" class="clip cap-slot" data-start="96.559" data-duration="1.364" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c072-in" class="cap-bar">testar costuma ter o</div>
+    </div>
+    <div id="c073" class="clip cap-slot" data-start="97.943" data-duration="1.01" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c073-in" class="cap-bar">efeito contrário</div>
+    </div>
+    <div id="c074" class="clip cap-slot" data-start="99.108" data-duration="1.156" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c074-in" class="cap-bar">o imóvel fica meses</div>
+    </div>
+    <div id="c075" class="clip cap-slot" data-start="100.284" data-duration="1.88" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c075-in" class="cap-bar"><span class="hi">parado</span> perde <span class="hi">atratividade</span></div>
+    </div>
+    <div id="c076" class="clip cap-slot" data-start="102.355" data-duration="1.255" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c076-in" class="cap-bar">e muitas vezes acaba</div>
+    </div>
+    <div id="c077" class="clip cap-slot" data-start="103.63" data-duration="1.107" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c077-in" class="cap-bar">vendendo por <span class="hi">menos</span> do</div>
+    </div>
+    <div id="c078" class="clip cap-slot" data-start="104.757" data-duration="1.219" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c078-in" class="cap-bar">que valia no começo</div>
+    </div>
+    <div id="c079" class="clip cap-slot" data-start="107.067" data-duration="1.009" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c079-in" class="cap-bar">Avaliar bem não é</div>
+    </div>
+    <div id="c080" class="clip cap-slot" data-start="108.096" data-duration="0.863" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c080-in" class="cap-bar">jogar o preço pra</div>
+    </div>
+    <div id="c081" class="clip cap-slot" data-start="108.979" data-duration="1.402" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c081-in" class="cap-bar">baixo pra vender rápido</div>
+    </div>
+    <div id="c082" class="clip cap-slot" data-start="110.425" data-duration="1.292" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c082-in" class="cap-bar">nem inflar pra agradar</div>
+    </div>
+    <div id="c083" class="clip cap-slot" data-start="112.421" data-duration="1.047" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c083-in" class="cap-bar">É usar <span class="hi">dado</span> <span class="hi">real</span></div>
+    </div>
+    <div id="c084" class="clip cap-slot" data-start="113.488" data-duration="0.874" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c084-in" class="cap-bar">pra você vender no</div>
+    </div>
+    <div id="c085" class="clip cap-slot" data-start="114.382" data-duration="1.439" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c085-in" class="cap-bar">melhor <span class="hi">valor</span> no <span class="hi">tempo</span></div>
+    </div>
+    <div id="c086" class="clip cap-slot" data-start="115.841" data-duration="0.617" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c086-in" class="cap-bar"><span class="hi">certo</span></div>
+    </div>
+    <div id="c087" class="clip cap-slot" data-start="117.547" data-duration="1.022" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c087-in" class="cap-bar"><span class="hi">Salva</span> esse vídeo pra</div>
+    </div>
+    <div id="c088" class="clip cap-slot" data-start="118.589" data-duration="1.414" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c088-in" class="cap-bar">consultar antes de anunciar</div>
+    </div>
+    <div id="c089" class="clip cap-slot" data-start="120.023" data-duration="1.267" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c089-in" class="cap-bar">ou fazer uma proposta</div>
+    </div>
+    <div id="c090" class="clip cap-slot" data-start="121.995" data-duration="1.009" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c090-in" class="cap-bar">E se quiser avaliar</div>
+    </div>
+    <div id="c091" class="clip cap-slot" data-start="123.024" data-duration="1.365" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c091-in" class="cap-bar">um imóvel com <span class="hi">critério</span></div>
+    </div>
+    <div id="c092" class="clip cap-slot" data-start="124.507" data-duration="1.476" data-track-index="0" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="c092-in" class="cap-bar">manda <span class="hi">VALOR</span> no <span class="hi">direct</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      ["#c001-in", 0.099, 1.438],
+      ["#c002-in", 1.557, 0.777],
+      ["#c003-in", 2.354, 1.5],
+      ["#c004-in", 3.874, 0.948],
+      ["#c005-in", 4.842, 0.728],
+      ["#c006-in", 6.667, 1.034],
+      ["#c007-in", 7.721, 1.794],
+      ["#c008-in", 9.535, 0.727],
+      ["#c009-in", 10.282, 1.45],
+      ["#c010-in", 11.752, 1.45],
+      ["#c011-in", 13.222, 0.556],
+      ["#c012-in", 13.798, 1.255],
+      ["#c013-in", 15.073, 1.5],
+      ["#c014-in", 17.279, 0.63],
+      ["#c015-in", 18.075, 1.488],
+      ["#c016-in", 19.583, 0.972],
+      ["#c017-in", 20.575, 1.316],
+      ["#c018-in", 21.911, 0.716],
+      ["#c019-in", 23.723, 1.267],
+      ["#c020-in", 25.01, 1.218],
+      ["#c021-in", 26.309, 0.813],
+      ["#c022-in", 27.142, 1.157],
+      ["#c023-in", 29.004, 1.34],
+      ["#c024-in", 30.364, 1.133],
+      ["#c025-in", 31.614, 1.475],
+      ["#c026-in", 33.109, 0.997],
+      ["#c027-in", 34.126, 0.557],
+      ["#c028-in", 34.85, 0.653],
+      ["#c029-in", 35.523, 1.207],
+      ["#c030-in", 36.872, 1.475],
+      ["#c031-in", 38.367, 1.978],
+      ["#c032-in", 41.451, 1.182],
+      ["#c033-in", 43.337, 1.77],
+      ["#c034-in", 45.127, 1.107],
+      ["#c035-in", 46.254, 1.231],
+      ["#c036-in", 47.688, 0.605],
+      ["#c037-in", 48.448, 1.279],
+      ["#c038-in", 49.747, 1.071],
+      ["#c039-in", 51.524, 1.426],
+      ["#c040-in", 52.97, 0.739],
+      ["#c041-in", 53.729, 1.806],
+      ["#c042-in", 55.555, 1.23],
+      ["#c043-in", 56.805, 2.444],
+      ["#c044-in", 59.269, 1.77],
+      ["#c045-in", 61.193, 1.206],
+      ["#c046-in", 62.59, 1.046],
+      ["#c047-in", 63.656, 1.291],
+      ["#c048-in", 64.967, 0.692],
+      ["#c049-in", 66.739, 0.63],
+      ["#c050-in", 67.389, 1.157],
+      ["#c051-in", 69.25, 1.23],
+      ["#c052-in", 70.5, 1.047],
+      ["#c053-in", 71.714, 0.813],
+      ["#c054-in", 72.547, 1.856],
+      ["#c055-in", 74.606, 0.752],
+      ["#c056-in", 75.378, 1.156],
+      ["#c057-in", 76.554, 0.643],
+      ["#c058-in", 77.902, 1.23],
+      ["#c059-in", 79.152, 1.757],
+      ["#c060-in", 80.929, 0.802],
+      ["#c061-in", 81.873, 1.23],
+      ["#c062-in", 83.123, 0.801],
+      ["#c063-in", 83.944, 0.716],
+      ["#c064-in", 85.763, 0.618],
+      ["#c065-in", 86.56, 1.181],
+      ["#c066-in", 87.761, 1.156],
+      ["#c067-in", 88.937, 1.157],
+      ["#c068-in", 90.799, 1.107],
+      ["#c069-in", 91.926, 1.353],
+      ["#c070-in", 93.985, 1.193],
+      ["#c071-in", 95.198, 1.341],
+      ["#c072-in", 96.559, 1.364],
+      ["#c073-in", 97.943, 1.01],
+      ["#c074-in", 99.108, 1.156],
+      ["#c075-in", 100.284, 1.88],
+      ["#c076-in", 102.355, 1.255],
+      ["#c077-in", 103.63, 1.107],
+      ["#c078-in", 104.757, 1.219],
+      ["#c079-in", 107.067, 1.009],
+      ["#c080-in", 108.096, 0.863],
+      ["#c081-in", 108.979, 1.402],
+      ["#c082-in", 110.425, 1.292],
+      ["#c083-in", 112.421, 1.047],
+      ["#c084-in", 113.488, 0.874],
+      ["#c085-in", 114.382, 1.439],
+      ["#c086-in", 115.841, 0.617],
+      ["#c087-in", 117.547, 1.022],
+      ["#c088-in", 118.589, 1.414],
+      ["#c089-in", 120.023, 1.267],
+      ["#c090-in", 121.995, 1.009],
+      ["#c091-in", 123.024, 1.365],
+      ["#c092-in", 124.507, 1.476]
+    ];
+
+    for (const [sel, start, dur] of cues) {
+      const inDur = Math.min(0.11, dur * 0.28);
+      const outDur = Math.min(0.10, dur * 0.25);
+      tl.fromTo(sel, { opacity: 0, y: 7 }, { opacity: 1, y: 0, duration: inDur, ease: "power3.out" }, start);
+      tl.fromTo(
+        sel,
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -4, duration: outDur, ease: "power2.in", immediateRender: false },
+        Math.max(start + inDur, start + dur - outDur)
+      );
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

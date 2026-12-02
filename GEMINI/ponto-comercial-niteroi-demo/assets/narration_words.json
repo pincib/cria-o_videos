@@ -1,0 +1,817 @@
+{
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+8%",
+  "end": 62.72,
+  "words": [
+    {
+      "text": "Vai",
+      "start": 0.096,
+      "end": 0.328
+    },
+    {
+      "text": "alugar",
+      "start": 0.339,
+      "end": 0.687
+    },
+    {
+      "text": "loja",
+      "start": 0.698,
+      "end": 1.057
+    },
+    {
+      "text": "sala",
+      "start": 1.335,
+      "end": 1.659
+    },
+    {
+      "text": "ou",
+      "start": 1.67,
+      "end": 1.751
+    },
+    {
+      "text": "galpão",
+      "start": 1.763,
+      "end": 2.122
+    },
+    {
+      "text": "em",
+      "start": 2.133,
+      "end": 2.18
+    },
+    {
+      "text": "Niterói",
+      "start": 2.191,
+      "end": 2.654
+    },
+    {
+      "text": "Esses",
+      "start": 3.449,
+      "end": 3.796
+    },
+    {
+      "text": "3",
+      "start": 3.808,
+      "end": 4.062
+    },
+    {
+      "text": "descuidos",
+      "start": 4.074,
+      "end": 4.572
+    },
+    {
+      "text": "no",
+      "start": 4.583,
+      "end": 4.676
+    },
+    {
+      "text": "contrato",
+      "start": 4.688,
+      "end": 5.174
+    },
+    {
+      "text": "podem",
+      "start": 5.185,
+      "end": 5.405
+    },
+    {
+      "text": "fazer",
+      "start": 5.417,
+      "end": 5.694
+    },
+    {
+      "text": "você",
+      "start": 5.706,
+      "end": 5.949
+    },
+    {
+      "text": "pagar",
+      "start": 5.961,
+      "end": 6.227
+    },
+    {
+      "text": "aluguel",
+      "start": 6.238,
+      "end": 6.62
+    },
+    {
+      "text": "de",
+      "start": 6.632,
+      "end": 6.736
+    },
+    {
+      "text": "porta",
+      "start": 6.748,
+      "end": 7.06
+    },
+    {
+      "text": "fechada",
+      "start": 7.072,
+      "end": 7.604
+    },
+    {
+      "text": "Erro",
+      "start": 8.403,
+      "end": 8.669
+    },
+    {
+      "text": "1",
+      "start": 8.681,
+      "end": 8.843
+    },
+    {
+      "text": "assinar",
+      "start": 9.12,
+      "end": 9.525
+    },
+    {
+      "text": "antes",
+      "start": 9.537,
+      "end": 9.838
+    },
+    {
+      "text": "de",
+      "start": 9.85,
+      "end": 9.919
+    },
+    {
+      "text": "consultar",
+      "start": 9.931,
+      "end": 10.417
+    },
+    {
+      "text": "a",
+      "start": 10.428,
+      "end": 10.463
+    },
+    {
+      "text": "viabilidade",
+      "start": 10.475,
+      "end": 11.123
+    },
+    {
+      "text": "do",
+      "start": 11.134,
+      "end": 11.227
+    },
+    {
+      "text": "seu",
+      "start": 11.238,
+      "end": 11.4
+    },
+    {
+      "text": "CNAE",
+      "start": 11.412,
+      "end": 12.014
+    },
+    {
+      "text": "naquele",
+      "start": 12.025,
+      "end": 12.326
+    },
+    {
+      "text": "endereço",
+      "start": 12.338,
+      "end": 12.836
+    },
+    {
+      "text": "Em",
+      "start": 13.634,
+      "end": 13.762
+    },
+    {
+      "text": "Niterói",
+      "start": 13.773,
+      "end": 14.282
+    },
+    {
+      "text": "o",
+      "start": 14.491,
+      "end": 14.572
+    },
+    {
+      "text": "zoneamento",
+      "start": 14.583,
+      "end": 15.278
+    },
+    {
+      "text": "e",
+      "start": 15.579,
+      "end": 15.66
+    },
+    {
+      "text": "até",
+      "start": 15.671,
+      "end": 15.949
+    },
+    {
+      "text": "a",
+      "start": 15.961,
+      "end": 16.007
+    },
+    {
+      "text": "convenção",
+      "start": 16.018,
+      "end": 16.528
+    },
+    {
+      "text": "do",
+      "start": 16.539,
+      "end": 16.643
+    },
+    {
+      "text": "prédio",
+      "start": 16.655,
+      "end": 17.049
+    },
+    {
+      "text": "pode",
+      "start": 17.28,
+      "end": 17.546
+    },
+    {
+      "text": "impedir",
+      "start": 17.558,
+      "end": 17.94
+    },
+    {
+      "text": "o",
+      "start": 17.951,
+      "end": 18.009
+    },
+    {
+      "text": "alvará",
+      "start": 18.021,
+      "end": 18.356
+    },
+    {
+      "text": "da",
+      "start": 18.368,
+      "end": 18.472
+    },
+    {
+      "text": "sua",
+      "start": 18.484,
+      "end": 18.727
+    },
+    {
+      "text": "atividade",
+      "start": 18.738,
+      "end": 19.41
+    },
+    {
+      "text": "Checa",
+      "start": 20.208,
+      "end": 20.625
+    },
+    {
+      "text": "isso",
+      "start": 20.637,
+      "end": 20.937
+    },
+    {
+      "text": "antes",
+      "start": 20.949,
+      "end": 21.227
+    },
+    {
+      "text": "da",
+      "start": 21.238,
+      "end": 21.319
+    },
+    {
+      "text": "assinatura",
+      "start": 21.331,
+      "end": 21.933
+    },
+    {
+      "text": "não",
+      "start": 22.164,
+      "end": 22.373
+    },
+    {
+      "text": "depois",
+      "start": 22.384,
+      "end": 22.917
+    },
+    {
+      "text": "Erro",
+      "start": 23.715,
+      "end": 23.97
+    },
+    {
+      "text": "2",
+      "start": 23.982,
+      "end": 24.306
+    },
+    {
+      "text": "fechar",
+      "start": 24.572,
+      "end": 24.954
+    },
+    {
+      "text": "conta",
+      "start": 24.965,
+      "end": 25.278
+    },
+    {
+      "text": "olhando",
+      "start": 25.289,
+      "end": 25.625
+    },
+    {
+      "text": "só",
+      "start": 25.637,
+      "end": 25.845
+    },
+    {
+      "text": "o",
+      "start": 25.857,
+      "end": 25.926
+    },
+    {
+      "text": "aluguel",
+      "start": 25.938,
+      "end": 26.4
+    },
+    {
+      "text": "O",
+      "start": 27.199,
+      "end": 27.303
+    },
+    {
+      "text": "que",
+      "start": 27.315,
+      "end": 27.477
+    },
+    {
+      "text": "pesa",
+      "start": 27.488,
+      "end": 27.789
+    },
+    {
+      "text": "no",
+      "start": 27.801,
+      "end": 27.905
+    },
+    {
+      "text": "caixa",
+      "start": 27.917,
+      "end": 28.241
+    },
+    {
+      "text": "é",
+      "start": 28.252,
+      "end": 28.275
+    },
+    {
+      "text": "o",
+      "start": 28.287,
+      "end": 28.345
+    },
+    {
+      "text": "custo",
+      "start": 28.357,
+      "end": 28.681
+    },
+    {
+      "text": "total",
+      "start": 28.692,
+      "end": 29.039
+    },
+    {
+      "text": "de",
+      "start": 29.051,
+      "end": 29.132
+    },
+    {
+      "text": "ocupação",
+      "start": 29.143,
+      "end": 29.722
+    },
+    {
+      "text": "condomínio",
+      "start": 29.907,
+      "end": 30.463
+    },
+    {
+      "text": "IPTU",
+      "start": 30.752,
+      "end": 31.296
+    },
+    {
+      "text": "seguro",
+      "start": 31.597,
+      "end": 31.933
+    },
+    {
+      "text": "incêndio",
+      "start": 31.944,
+      "end": 32.35
+    },
+    {
+      "text": "obrigatório",
+      "start": 32.361,
+      "end": 33.021
+    },
+    {
+      "text": "e",
+      "start": 33.032,
+      "end": 33.113
+    },
+    {
+      "text": "o",
+      "start": 33.125,
+      "end": 33.183
+    },
+    {
+      "text": "índice",
+      "start": 33.194,
+      "end": 33.53
+    },
+    {
+      "text": "de",
+      "start": 33.542,
+      "end": 33.646
+    },
+    {
+      "text": "reajuste",
+      "start": 33.657,
+      "end": 34.19
+    },
+    {
+      "text": "anual",
+      "start": 34.201,
+      "end": 34.583
+    },
+    {
+      "text": "Sem",
+      "start": 35.382,
+      "end": 35.741
+    },
+    {
+      "text": "isso",
+      "start": 35.752,
+      "end": 35.984
+    },
+    {
+      "text": "na",
+      "start": 35.995,
+      "end": 36.111
+    },
+    {
+      "text": "ponta",
+      "start": 36.123,
+      "end": 36.447
+    },
+    {
+      "text": "do",
+      "start": 36.458,
+      "end": 36.539
+    },
+    {
+      "text": "lápis",
+      "start": 36.551,
+      "end": 37.025
+    },
+    {
+      "text": "a",
+      "start": 37.234,
+      "end": 37.303
+    },
+    {
+      "text": "margem",
+      "start": 37.315,
+      "end": 37.72
+    },
+    {
+      "text": "some",
+      "start": 37.731,
+      "end": 38.148
+    },
+    {
+      "text": "Erro",
+      "start": 38.947,
+      "end": 39.236
+    },
+    {
+      "text": "3",
+      "start": 39.248,
+      "end": 39.606
+    },
+    {
+      "text": "fazer",
+      "start": 39.826,
+      "end": 40.127
+    },
+    {
+      "text": "obra",
+      "start": 40.139,
+      "end": 40.428
+    },
+    {
+      "text": "sem",
+      "start": 40.44,
+      "end": 40.613
+    },
+    {
+      "text": "combinar",
+      "start": 40.625,
+      "end": 41.042
+    },
+    {
+      "text": "carência",
+      "start": 41.053,
+      "end": 41.551
+    },
+    {
+      "text": "e",
+      "start": 41.562,
+      "end": 41.586
+    },
+    {
+      "text": "benfeitorias",
+      "start": 41.597,
+      "end": 42.268
+    },
+    {
+      "text": "por",
+      "start": 42.28,
+      "end": 42.431
+    },
+    {
+      "text": "escrito",
+      "start": 42.442,
+      "end": 42.917
+    },
+    {
+      "text": "Quem",
+      "start": 43.715,
+      "end": 43.97
+    },
+    {
+      "text": "paga",
+      "start": 43.981,
+      "end": 44.259
+    },
+    {
+      "text": "a",
+      "start": 44.271,
+      "end": 44.282
+    },
+    {
+      "text": "reforma",
+      "start": 44.294,
+      "end": 44.838
+    },
+    {
+      "text": "Quantos",
+      "start": 45.637,
+      "end": 46.065
+    },
+    {
+      "text": "dias",
+      "start": 46.076,
+      "end": 46.377
+    },
+    {
+      "text": "de",
+      "start": 46.389,
+      "end": 46.47
+    },
+    {
+      "text": "carência",
+      "start": 46.481,
+      "end": 46.898
+    },
+    {
+      "text": "você",
+      "start": 46.91,
+      "end": 47.13
+    },
+    {
+      "text": "tem",
+      "start": 47.141,
+      "end": 47.292
+    },
+    {
+      "text": "enquanto",
+      "start": 47.303,
+      "end": 47.616
+    },
+    {
+      "text": "quebra",
+      "start": 47.627,
+      "end": 47.882
+    },
+    {
+      "text": "parede",
+      "start": 47.894,
+      "end": 48.31
+    },
+    {
+      "text": "E",
+      "start": 49.109,
+      "end": 49.248
+    },
+    {
+      "text": "o",
+      "start": 49.259,
+      "end": 49.306
+    },
+    {
+      "text": "que",
+      "start": 49.317,
+      "end": 49.479
+    },
+    {
+      "text": "fica",
+      "start": 49.491,
+      "end": 49.826
+    },
+    {
+      "text": "no",
+      "start": 49.838,
+      "end": 49.931
+    },
+    {
+      "text": "imóvel",
+      "start": 49.942,
+      "end": 50.393
+    },
+    {
+      "text": "quando",
+      "start": 50.405,
+      "end": 50.637
+    },
+    {
+      "text": "sair",
+      "start": 50.648,
+      "end": 51.007
+    },
+    {
+      "text": "Tudo",
+      "start": 51.806,
+      "end": 52.049
+    },
+    {
+      "text": "precisa",
+      "start": 52.06,
+      "end": 52.407
+    },
+    {
+      "text": "estar",
+      "start": 52.419,
+      "end": 52.708
+    },
+    {
+      "text": "na",
+      "start": 52.72,
+      "end": 52.812
+    },
+    {
+      "text": "vistoria",
+      "start": 52.824,
+      "end": 53.241
+    },
+    {
+      "text": "e",
+      "start": 53.252,
+      "end": 53.287
+    },
+    {
+      "text": "no",
+      "start": 53.299,
+      "end": 53.38
+    },
+    {
+      "text": "contrato",
+      "start": 53.391,
+      "end": 53.924
+    },
+    {
+      "text": "Salva",
+      "start": 54.722,
+      "end": 55.127
+    },
+    {
+      "text": "esse",
+      "start": 55.139,
+      "end": 55.312
+    },
+    {
+      "text": "vídeo",
+      "start": 55.324,
+      "end": 55.59
+    },
+    {
+      "text": "pra",
+      "start": 55.602,
+      "end": 55.706
+    },
+    {
+      "text": "revisar",
+      "start": 55.718,
+      "end": 56.157
+    },
+    {
+      "text": "antes",
+      "start": 56.169,
+      "end": 56.435
+    },
+    {
+      "text": "da",
+      "start": 56.447,
+      "end": 56.539
+    },
+    {
+      "text": "sua",
+      "start": 56.551,
+      "end": 56.759
+    },
+    {
+      "text": "próxima",
+      "start": 56.771,
+      "end": 57.176
+    },
+    {
+      "text": "visita",
+      "start": 57.188,
+      "end": 57.639
+    },
+    {
+      "text": "E",
+      "start": 58.438,
+      "end": 58.53
+    },
+    {
+      "text": "se",
+      "start": 58.542,
+      "end": 58.657
+    },
+    {
+      "text": "quiser",
+      "start": 58.669,
+      "end": 58.993
+    },
+    {
+      "text": "ajuda",
+      "start": 59.005,
+      "end": 59.387
+    },
+    {
+      "text": "pra",
+      "start": 59.398,
+      "end": 59.537
+    },
+    {
+      "text": "achar",
+      "start": 59.549,
+      "end": 59.815
+    },
+    {
+      "text": "um",
+      "start": 59.826,
+      "end": 59.919
+    },
+    {
+      "text": "ponto",
+      "start": 59.931,
+      "end": 60.22
+    },
+    {
+      "text": "seguro",
+      "start": 60.231,
+      "end": 60.625
+    },
+    {
+      "text": "em",
+      "start": 60.637,
+      "end": 60.694
+    },
+    {
+      "text": "Niterói",
+      "start": 60.706,
+      "end": 61.238
+    },
+    {
+      "text": "manda",
+      "start": 61.424,
+      "end": 61.713
+    },
+    {
+      "text": "PONTO",
+      "start": 61.725,
+      "end": 62.072
+    },
+    {
+      "text": "no",
+      "start": 62.083,
+      "end": 62.176
+    },
+    {
+      "text": "direct",
+      "start": 62.188,
+      "end": 62.72
+    }
+  ]
+}

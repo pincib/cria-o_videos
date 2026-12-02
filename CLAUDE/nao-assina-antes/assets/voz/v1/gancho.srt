@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:03,026
+Vai alugar um ponto comercial em Niterói?
+
+2
+00:00:02,976 --> 00:00:08,190
+Não assina nada antes de ver isso, porque o terceiro erro é o que mais dá prejuízo.
+

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:05,002
+Erro 1: fechar sem saber se a sua atividade é permitida naquele endereço.
+
+2
+00:00:04,952 --> 00:00:09,238
+Antes de assinar, faz a consulta de viabilidade na Prefeitura.
+
+3
+00:00:09,238 --> 00:00:13,750
+Se o alvará não sair, você fica com o contrato e sem poder abrir.
+

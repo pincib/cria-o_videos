@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      @font-face { font-family: "Calibri"; src: local("Calibri"); }
+      :root {
+        --ouro: #ffbb00;
+        --laranja: #d46e00;
+        --grafite: #333333;
+        --preto: #050505;
+        --branco: #f4f2ee;
+        --titulo: "Montserrat", sans-serif;
+        --texto: "Calibri", "Montserrat", sans-serif;
+      }
+      /* Tema: data-tema="escuro" (dinheiro: financiamento, custos, impostos) ou "claro" (imóvel: planta, área, obra). */
+      #root { --fundo: var(--preto); --tinta: var(--branco); --serie2: var(--branco); }
+      #root[data-tema="claro"] { --fundo: var(--branco); --tinta: var(--grafite); --serie2: var(--grafite); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--preto); }
+      #root { width: 100%; height: 100%; position: relative; font-family: var(--titulo); color: var(--tinta); background: var(--fundo); }
+      #palco { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      /* Texto fica entre 15% e 79% da altura: topo e rodapé são cobertos pela interface do Reels/Shorts/TikTok. */
+      .bloco { position: absolute; left: 108px; right: 108px; top: 300px; text-align: center; }
+      .titulo { font-weight: 800; font-size: 84px; line-height: 1.08; letter-spacing: -0.01em; text-transform: uppercase; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
+      .titulo em { font-style: normal; color: var(--ouro); }
+      .sub { font-family: var(--texto); font-size: 44px; margin-top: 28px; color: var(--tinta); opacity: 0.9; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+      .revisao .titulo { font-size: 60px; margin-bottom: 22px; }
+      #cta { position: absolute; inset: 0; background: var(--fundo); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; }
+      #cta .titulo { font-size: 64px; }
+      #cta .contato { font-family: var(--texto); font-size: 52px; color: var(--ouro); }
+      #root[data-tema="claro"] #cta .contato { color: var(--grafite); font-weight: 700; } /* dourado sobre claro tem pouco contraste em texto pequeno */
+      /* Legendas: base em ~79% da altura, 2 a 4 palavras numa linha, no tempo de cada palavra. */
+      .leg { position: absolute; left: 60px; right: 60px; bottom: 400px; opacity: 0; white-space: nowrap; text-align: center; font-family: var(--titulo); font-weight: 700; font-size: 52px; line-height: 1.2; color: var(--branco); text-shadow: 0 2px 12px rgba(0,0,0,.9); }
+      .leg em { font-style: normal; color: var(--ouro); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-tema="escuro" data-composition-id="main" data-start="0" data-duration="103" data-width="1080" data-height="1920">
+      <canvas id="palco" width="1080" height="1920"></canvas>
+
+      <div id="gancho" class="clip" data-start="0" data-duration="12.29" data-track-index="1" data-track-kind="graphics">
+        <div id="gancho-b" class="bloco">
+          <h1 id="gancho-titulo" class="titulo" style="font-size: 76px" data-var-text>3 erros antes de alugar um <em>ponto comercial</em></h1>
+        </div>
+      </div>
+
+      <div id="erro1" class="clip" data-start="12.29" data-duration="20.77" data-track-index="1" data-track-kind="graphics">
+        <div id="erro1-b" class="bloco">
+          <h2 id="erro1-titulo" class="titulo" style="font-size: 64px" data-var-text>1. Consulte a <em>viabilidade</em> antes</h2>
+        </div>
+      </div>
+
+      <div id="erro2" class="clip" data-start="33.06" data-duration="21.75" data-track-index="1" data-track-kind="graphics">
+        <div id="erro2-b" class="bloco">
+          <h2 id="erro2-titulo" class="titulo" style="font-size: 64px" data-var-text>2. Aluguel R$ 5 mil &rarr; <em>custo real R$ 7 mil</em></h2>
+          <p id="erro2-sub" class="sub" style="font-size: 38px" data-var-text>Aluguel + condomínio + IPTU + seguro</p>
+          <p id="erro2-nota" class="sub" style="font-size: 32px; opacity: 0.7" data-var-text>Exemplo ilustrativo.</p>
+        </div>
+      </div>
+
+      <div id="erro3" class="clip" data-start="54.81" data-duration="20.86" data-track-index="1" data-track-kind="graphics">
+        <div id="erro3-b" class="bloco">
+          <h2 id="erro3-titulo" class="titulo" style="font-size: 64px" data-var-text>3. Reforma e <em>benfeitorias</em> no contrato</h2>
+        </div>
+      </div>
+
+      <div id="conclusao" class="clip" data-start="75.67" data-duration="15.32" data-track-index="1" data-track-kind="graphics">
+        <div id="revisao-b" class="bloco revisao">
+          <p id="rev1" class="titulo" data-var-text>&#10003; <em>Viabilidade</em></p>
+          <p id="rev2" class="titulo" data-var-text>&#10003; <em>Custo real</em></p>
+          <p id="rev3" class="titulo" data-var-text>&#10003; <em>Reforma</em> no contrato</p>
+        </div>
+        <div id="conclusao-b" class="bloco">
+          <h2 id="conclusao-titulo" class="titulo" style="font-size: 64px" data-var-text>Conferir antes sai barato. <em>Descobrir depois</em> sai caro.</h2>
+        </div>
+      </div>
+
+      <div id="cta" class="clip" data-start="90.99" data-duration="9.01" data-track-index="2" data-track-kind="graphics">
+        <p id="cta-titulo" class="titulo" data-var-text>Salva &#128204; &middot; Direct: <em>PONTO</em></p>
+        <p id="cta-contato" class="contato" data-var-text>@pinciaraimoveis</p>
+      </div>
+
+      <div id="legendas" class="clip" data-start="0" data-duration="103" data-track-index="3" data-track-kind="captions">
+        <p id="leg1" class="leg">Você assinaria o aluguel</p>
+        <p id="leg2" class="leg">de uma loja sem</p>
+        <p id="leg3" class="leg">saber se pode abrir</p>
+        <p id="leg4" class="leg">ela ali?</p>
+        <p id="leg5" class="leg">Muita gente assina.</p>
+        <p id="leg6" class="leg">E esse nem é</p>
+        <p id="leg7" class="leg">o erro mais caro.</p>
+        <p id="leg8" class="leg">Vou te mostrar os</p>
+        <p id="leg9" class="leg">três que mais dão prejuízo.</p>
+        <p id="leg10" class="leg">O primeiro é justamente</p>
+        <p id="leg11" class="leg">esse: fechar o contrato</p>
+        <p id="leg12" class="leg">sem checar se a</p>
+        <p id="leg13" class="leg">sua atividade é permitida</p>
+        <p id="leg14" class="leg">no endereço.</p>
+        <p id="leg15" class="leg">Uma loja de roupa</p>
+        <p id="leg16" class="leg">pode abrir sem problema</p>
+        <p id="leg17" class="leg">onde um restaurante ou</p>
+        <p id="leg18" class="leg">uma clínica não podem.</p>
+        <p id="leg19" class="leg">Antes de assinar,</p>
+        <p id="leg20" class="leg">pede a consulta de</p>
+        <p id="leg21" class="leg"><em>viabilidade</em> na Prefeitura.</p>
+        <p id="leg22" class="leg">Se o alvará não</p>
+        <p id="leg23" class="leg">sair, você fica com</p>
+        <p id="leg24" class="leg">o aluguel pra pagar</p>
+        <p id="leg25" class="leg">e a porta fechada.</p>
+        <p id="leg26" class="leg">E mesmo com o</p>
+        <p id="leg27" class="leg">alvará liberado,</p>
+        <p id="leg28" class="leg">tem a conta.</p>
+        <p id="leg29" class="leg">O segundo erro é</p>
+        <p id="leg30" class="leg">olhar só o valor</p>
+        <p id="leg31" class="leg">do aluguel.</p>
+        <p id="leg32" class="leg">No comercial,</p>
+        <p id="leg33" class="leg">condomínio, IPTU e seguro</p>
+        <p id="leg34" class="leg">geralmente ficam com você.</p>
+        <p id="leg35" class="leg">Aqueles 5 mil viram uns</p>
+        <p id="leg36" class="leg"><em>7</em> fácil, e isso antes</p>
+        <p id="leg37" class="leg">de luz e água.</p>
+        <p id="leg38" class="leg">Pede os últimos boletos</p>
+        <p id="leg39" class="leg">de condomínio e o</p>
+        <p id="leg40" class="leg">carnê do IPTU antes</p>
+        <p id="leg41" class="leg">de fechar.</p>
+        <p id="leg42" class="leg">Agora, o que mais</p>
+        <p id="leg43" class="leg">pesa é o terceiro:</p>
+        <p id="leg44" class="leg">começar a <em>reforma</em> sem</p>
+        <p id="leg45" class="leg">combinar no contrato quem</p>
+        <p id="leg46" class="leg">paga e o que</p>
+        <p id="leg47" class="leg">fica no imóvel quando</p>
+        <p id="leg48" class="leg">você sair.</p>
+        <p id="leg49" class="leg">Muito contrato comercial</p>
+        <p id="leg50" class="leg">traz uma cláusula em</p>
+        <p id="leg51" class="leg">que você abre mão</p>
+        <p id="leg52" class="leg">de receber pelas melhorias.</p>
+        <p id="leg53" class="leg">Sem ler isso antes,</p>
+        <p id="leg54" class="leg">você investe em piso,</p>
+        <p id="leg55" class="leg">fachada e instalação,</p>
+        <p id="leg56" class="leg">e na saída fica</p>
+        <p id="leg57" class="leg">tudo pro dono.</p>
+        <p id="leg58" class="leg">Nem todo ponto tem</p>
+        <p id="leg59" class="leg">esses problemas.</p>
+        <p id="leg60" class="leg">Mas, pra revisar:</p>
+        <p id="leg61" class="leg"><em>viabilidade</em> antes de assinar,</p>
+        <p id="leg62" class="leg">custo real e não</p>
+        <p id="leg63" class="leg">só o aluguel,</p>
+        <p id="leg64" class="leg">e <em>reforma</em> no contrato.</p>
+        <p id="leg65" class="leg">Conferir antes sai barato.</p>
+        <p id="leg66" class="leg">Descobrir depois sai caro.</p>
+        <p id="leg67" class="leg">Salva esse vídeo e</p>
+        <p id="leg68" class="leg">manda pra quem tá</p>
+        <p id="leg69" class="leg">procurando ponto.</p>
+        <p id="leg70" class="leg">E se quiser ajuda</p>
+        <p id="leg71" class="leg">pra escolher o seu,</p>
+        <p id="leg72" class="leg">me chama no direct</p>
+        <p id="leg73" class="leg">com a palavra <em>PONTO</em>.</p>
+      </div>
+
+      <audio id="voz-gancho" src="assets/voz/gancho.mp3" data-start="0" data-duration="12.14" data-track-index="4"></audio>
+      <audio id="voz-erro1" src="assets/voz/erro1.mp3" data-start="12.29" data-duration="20.62" data-track-index="4"></audio>
+      <audio id="voz-erro2" src="assets/voz/erro2.mp3" data-start="33.06" data-duration="21.6" data-track-index="4"></audio>
+      <audio id="voz-erro3" src="assets/voz/erro3.mp3" data-start="54.81" data-duration="20.71" data-track-index="4"></audio>
+      <audio id="voz-conclusao" src="assets/voz/conclusao.mp3" data-start="75.67" data-duration="15.17" data-track-index="4"></audio>
+      <audio id="voz-cta" src="assets/voz/cta.mp3" data-start="90.99" data-duration="8.62" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Títulos entram pela direita e saem pela esquerda, no mesmo lugar (mesma direção da linha do tempo).
+      const entra = (sel, t) => tl.from(sel, { x: 1080, opacity: 0, duration: 0.6, ease: "power3.out" }, t);
+      const sai = (sel, t) => tl.to(sel, { x: -1080, opacity: 0, duration: 0.4, ease: "power2.in" }, t);
+      entra("#gancho-b", 4.44); sai("#gancho-b", 11.85);
+      entra("#erro1-b", 12.5); sai("#erro1-b", 32.62);
+      entra("#erro2-b", 33.3); sai("#erro2-b", 54.37);
+      entra("#erro3-b", 55.2); sai("#erro3-b", 75.23);
+      entra("#rev1", 80.19); entra("#rev2", 82.03); entra("#rev3", 84.14); sai("#revisao-b", 85.7);
+      entra("#conclusao-b", 86.16); sai("#conclusao-b", 90.55);
+      tl.from(["#cta-titulo", "#cta-contato"], { y: 24, opacity: 0, duration: 0.5, stagger: 0.15, ease: "power3.out" }, 91.1);
+      tl.set("#leg1", { opacity: 1 }, 0.10).set("#leg1", { opacity: 0 }, 1.31);
+      tl.set("#leg2", { opacity: 1 }, 1.31).set("#leg2", { opacity: 0 }, 2.13);
+      tl.set("#leg3", { opacity: 1 }, 2.13).set("#leg3", { opacity: 0 }, 3.19);
+      tl.set("#leg4", { opacity: 1 }, 3.19).set("#leg4", { opacity: 0 }, 4.44);
+      tl.set("#leg5", { opacity: 1 }, 4.44).set("#leg5", { opacity: 0 }, 6.39);
+      tl.set("#leg6", { opacity: 1 }, 6.39).set("#leg6", { opacity: 0 }, 7.23);
+      tl.set("#leg7", { opacity: 1 }, 7.23).set("#leg7", { opacity: 0 }, 8.94);
+      tl.set("#leg8", { opacity: 1 }, 8.94).set("#leg8", { opacity: 0 }, 9.89);
+      tl.set("#leg9", { opacity: 1 }, 9.89).set("#leg9", { opacity: 0 }, 11.62);
+      tl.set("#leg10", { opacity: 1 }, 12.39).set("#leg10", { opacity: 0 }, 13.65);
+      tl.set("#leg11", { opacity: 1 }, 13.65).set("#leg11", { opacity: 0 }, 15.11);
+      tl.set("#leg12", { opacity: 1 }, 15.11).set("#leg12", { opacity: 0 }, 15.86);
+      tl.set("#leg13", { opacity: 1 }, 15.86).set("#leg13", { opacity: 0 }, 17.18);
+      tl.set("#leg14", { opacity: 1 }, 17.18).set("#leg14", { opacity: 0 }, 18.60);
+      tl.set("#leg15", { opacity: 1 }, 18.60).set("#leg15", { opacity: 0 }, 19.64);
+      tl.set("#leg16", { opacity: 1 }, 19.64).set("#leg16", { opacity: 0 }, 20.78);
+      tl.set("#leg17", { opacity: 1 }, 20.78).set("#leg17", { opacity: 0 }, 21.76);
+      tl.set("#leg18", { opacity: 1 }, 21.76).set("#leg18", { opacity: 0 }, 23.73);
+      tl.set("#leg19", { opacity: 1 }, 23.73).set("#leg19", { opacity: 0 }, 24.82);
+      tl.set("#leg20", { opacity: 1 }, 24.82).set("#leg20", { opacity: 0 }, 25.73);
+      tl.set("#leg21", { opacity: 1 }, 25.73).set("#leg21", { opacity: 0 }, 27.97);
+      tl.set("#leg22", { opacity: 1 }, 27.97).set("#leg22", { opacity: 0 }, 28.82);
+      tl.set("#leg23", { opacity: 1 }, 28.82).set("#leg23", { opacity: 0 }, 30.15);
+      tl.set("#leg24", { opacity: 1 }, 30.15).set("#leg24", { opacity: 0 }, 31.04);
+      tl.set("#leg25", { opacity: 1 }, 31.04).set("#leg25", { opacity: 0 }, 32.37);
+      tl.set("#leg26", { opacity: 1 }, 33.16).set("#leg26", { opacity: 0 }, 33.97);
+      tl.set("#leg27", { opacity: 1 }, 33.97).set("#leg27", { opacity: 0 }, 35.11);
+      tl.set("#leg28", { opacity: 1 }, 35.11).set("#leg28", { opacity: 0 }, 36.56);
+      tl.set("#leg29", { opacity: 1 }, 36.56).set("#leg29", { opacity: 0 }, 37.55);
+      tl.set("#leg30", { opacity: 1 }, 37.55).set("#leg30", { opacity: 0 }, 38.54);
+      tl.set("#leg31", { opacity: 1 }, 38.54).set("#leg31", { opacity: 0 }, 39.95);
+      tl.set("#leg32", { opacity: 1 }, 39.95).set("#leg32", { opacity: 0 }, 41.06);
+      tl.set("#leg33", { opacity: 1 }, 41.06).set("#leg33", { opacity: 0 }, 42.98);
+      tl.set("#leg34", { opacity: 1 }, 42.98).set("#leg34", { opacity: 0 }, 45.31);
+      tl.set("#leg35", { opacity: 1 }, 45.31).set("#leg35", { opacity: 0 }, 46.68);
+      tl.set("#leg36", { opacity: 1 }, 46.68).set("#leg36", { opacity: 0 }, 48.45);
+      tl.set("#leg37", { opacity: 1 }, 48.45).set("#leg37", { opacity: 0 }, 50.05);
+      tl.set("#leg38", { opacity: 1 }, 50.05).set("#leg38", { opacity: 0 }, 51.25);
+      tl.set("#leg39", { opacity: 1 }, 51.25).set("#leg39", { opacity: 0 }, 52.02);
+      tl.set("#leg40", { opacity: 1 }, 52.02).set("#leg40", { opacity: 0 }, 53.29);
+      tl.set("#leg41", { opacity: 1 }, 53.29).set("#leg41", { opacity: 0 }, 54.13);
+      tl.set("#leg42", { opacity: 1 }, 54.91).set("#leg42", { opacity: 0 }, 56.15);
+      tl.set("#leg43", { opacity: 1 }, 56.15).set("#leg43", { opacity: 0 }, 57.40);
+      tl.set("#leg44", { opacity: 1 }, 57.40).set("#leg44", { opacity: 0 }, 58.60);
+      tl.set("#leg45", { opacity: 1 }, 58.60).set("#leg45", { opacity: 0 }, 59.91);
+      tl.set("#leg46", { opacity: 1 }, 59.91).set("#leg46", { opacity: 0 }, 60.55);
+      tl.set("#leg47", { opacity: 1 }, 60.55).set("#leg47", { opacity: 0 }, 61.61);
+      tl.set("#leg48", { opacity: 1 }, 61.61).set("#leg48", { opacity: 0 }, 63.06);
+      tl.set("#leg49", { opacity: 1 }, 63.06).set("#leg49", { opacity: 0 }, 64.42);
+      tl.set("#leg50", { opacity: 1 }, 64.42).set("#leg50", { opacity: 0 }, 65.36);
+      tl.set("#leg51", { opacity: 1 }, 65.36).set("#leg51", { opacity: 0 }, 66.21);
+      tl.set("#leg52", { opacity: 1 }, 66.21).set("#leg52", { opacity: 0 }, 68.55);
+      tl.set("#leg53", { opacity: 1 }, 68.55).set("#leg53", { opacity: 0 }, 69.99);
+      tl.set("#leg54", { opacity: 1 }, 69.99).set("#leg54", { opacity: 0 }, 71.49);
+      tl.set("#leg55", { opacity: 1 }, 71.49).set("#leg55", { opacity: 0 }, 73.04);
+      tl.set("#leg56", { opacity: 1 }, 73.04).set("#leg56", { opacity: 0 }, 73.93);
+      tl.set("#leg57", { opacity: 1 }, 73.93).set("#leg57", { opacity: 0 }, 74.99);
+      tl.set("#leg58", { opacity: 1 }, 75.77).set("#leg58", { opacity: 0 }, 76.94);
+      tl.set("#leg59", { opacity: 1 }, 76.94).set("#leg59", { opacity: 0 }, 78.61);
+      tl.set("#leg60", { opacity: 1 }, 78.61).set("#leg60", { opacity: 0 }, 80.19);
+      tl.set("#leg61", { opacity: 1 }, 80.19).set("#leg61", { opacity: 0 }, 82.03);
+      tl.set("#leg62", { opacity: 1 }, 82.03).set("#leg62", { opacity: 0 }, 83.04);
+      tl.set("#leg63", { opacity: 1 }, 83.04).set("#leg63", { opacity: 0 }, 84.06);
+      tl.set("#leg64", { opacity: 1 }, 84.06).set("#leg64", { opacity: 0 }, 86.16);
+      tl.set("#leg65", { opacity: 1 }, 86.16).set("#leg65", { opacity: 0 }, 88.48);
+      tl.set("#leg66", { opacity: 1 }, 88.48).set("#leg66", { opacity: 0 }, 90.32);
+      tl.set("#leg67", { opacity: 1 }, 91.09).set("#leg67", { opacity: 0 }, 92.05);
+      tl.set("#leg68", { opacity: 1 }, 92.05).set("#leg68", { opacity: 0 }, 92.94);
+      tl.set("#leg69", { opacity: 1 }, 92.94).set("#leg69", { opacity: 0 }, 94.67);
+      tl.set("#leg70", { opacity: 1 }, 94.67).set("#leg70", { opacity: 0 }, 95.64);
+      tl.set("#leg71", { opacity: 1 }, 95.64).set("#leg71", { opacity: 0 }, 96.79);
+      tl.set("#leg72", { opacity: 1 }, 96.79).set("#leg72", { opacity: 0 }, 97.77);
+      tl.set("#leg73", { opacity: 1 }, 97.77).set("#leg73", { opacity: 0 }, 99.06);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { iniciar, trilha, curva } from "./assets/pinciara3d.js";
+
+      const tema = document.getElementById("root").dataset.tema;
+      // Uma câmera só, sempre para a frente: cada cena termina no enquadramento/movimento em que a próxima começa.
+      // Exemplo ilustrativo: aluguel 5.000 + condomínio 1.200 + IPTU 600 + seguro 200. Conferir para o bairro.
+      const plano = [
+        // gancho: loja já montada, câmera avança devagar até a fachada
+        { cena: "casa", inicio: 0, dur: 12.29, montada: true,
+          cam: trilha([[0, [-1.5, 6, 21], [0, 4, 0]], [12.29, [0, 2.2, 9], [0, 1.6, 0]]]) },
+        // erro 1: anda pela linha, para em "Viabilidade" na frase da Prefeitura, segue até "Abrir"
+        { cena: "linhaDoTempo", inicio: 12.29, dur: 20.77, marcos: ["Achar o ponto", "Viabilidade", "Assinar", "Alvará", "Abrir"],
+          progresso: curva([[0, 0], [11.4, 0.25], [14.8, 0.25], [20.4, 1]]) },
+        // erro 2: uma barra por custo citado; no fim a câmera sobe acima da barra mais alta
+        { cena: "grafico", inicio: 33.06, dur: 21.75, series: [{ nome: "Custo", valores: [5000, 6200, 6800, 7000], material: "ouro" }],
+          rotulos: [0, 3], entradas: [4.5, 8.0, 8.9, 9.5],
+          cam: trilha([[0, [0, 4.5, 23], [0, 3.72, 0]], [19.5, [0, 4.5, 21.5], [0, 3.72, 0]], [21.75, [0, 13, 12], [0, 5, 0]]]) },
+        // erro 3: desce de cima de volta na loja, chega perto da fachada no "piso, fachada", recua um pouco
+        { cena: "casa", inicio: 54.81, dur: 20.86, montada: true,
+          cam: trilha([[0, [0, 14, 8], [0, 0.5, 0]], [4, [1.2, 2.6, 8.5], [0, 1.6, 0]], [16, [0.9, 2.2, 7.2], [0, 1.5, 0.5]], [20.86, [1, 2, 7], [0, 1.4, 0]]]) },
+        // conclusão (e por baixo do CTA): afasta até ver a loja inteira, fechando o círculo com a abertura
+        { cena: "casa", inicio: 75.67, dur: 24.33, montada: true,
+          cam: trilha([[0, [1, 2, 7], [0, 1.4, 0]], [12, [-4.5, 6, 20.5], [0, 4, 0]]]) },
+        // assinatura
+        { cena: "vinheta", inicio: 100, dur: 3 },
+      ];
+      iniciar(document.getElementById("palco"), plano.map((p) => ({ tema, ...p })));
+    </script>
+  </body>
+</html>

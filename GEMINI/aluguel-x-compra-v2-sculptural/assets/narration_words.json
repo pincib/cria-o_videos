@@ -1,0 +1,2092 @@
+{
+  "voice": "pt-BR-AntonioNeural",
+  "narration_duration": 124.972,
+  "outro_duration": 3.0,
+  "total_duration": 127.972,
+  "blocks": [
+    {
+      "id": "b1_hook",
+      "start": 0.0,
+      "end": 6.84,
+      "duration": 6.84
+    },
+    {
+      "id": "b2_bridge",
+      "start": 7.06,
+      "end": 18.796,
+      "duration": 11.736
+    },
+    {
+      "id": "b3_costs",
+      "start": 19.016,
+      "end": 39.128,
+      "duration": 20.112
+    },
+    {
+      "id": "b4_opportunity",
+      "start": 39.348,
+      "end": 58.644,
+      "duration": 19.296
+    },
+    {
+      "id": "b5_rent",
+      "start": 58.864,
+      "end": 77.872,
+      "duration": 19.008
+    },
+    {
+      "id": "b6_buy",
+      "start": 78.092,
+      "end": 100.316,
+      "duration": 22.224
+    },
+    {
+      "id": "b7_conclusion",
+      "start": 100.536,
+      "end": 115.728,
+      "duration": 15.192
+    },
+    {
+      "id": "b8_cta",
+      "start": 115.948,
+      "end": 124.972,
+      "duration": 9.024
+    }
+  ],
+  "words": [
+    {
+      "word": "Pagar",
+      "start": 0.099,
+      "end": 0.402,
+      "block": "b1_hook"
+    },
+    {
+      "word": "aluguel",
+      "start": 0.414,
+      "end": 0.815,
+      "block": "b1_hook"
+    },
+    {
+      "word": "é",
+      "start": 0.827,
+      "end": 0.875,
+      "block": "b1_hook"
+    },
+    {
+      "word": "mesmo",
+      "start": 0.887,
+      "end": 1.288,
+      "block": "b1_hook"
+    },
+    {
+      "word": "jogar",
+      "start": 1.3,
+      "end": 1.652,
+      "block": "b1_hook"
+    },
+    {
+      "word": "dinheiro",
+      "start": 1.664,
+      "end": 2.04,
+      "block": "b1_hook"
+    },
+    {
+      "word": "fora",
+      "start": 2.052,
+      "end": 2.453,
+      "block": "b1_hook"
+    },
+    {
+      "word": "Ou",
+      "start": 3.289,
+      "end": 3.459,
+      "block": "b1_hook"
+    },
+    {
+      "word": "será",
+      "start": 3.471,
+      "end": 3.799,
+      "block": "b1_hook"
+    },
+    {
+      "word": "que",
+      "start": 3.811,
+      "end": 3.908,
+      "block": "b1_hook"
+    },
+    {
+      "word": "comprar",
+      "start": 3.92,
+      "end": 4.272,
+      "block": "b1_hook"
+    },
+    {
+      "word": "na",
+      "start": 4.284,
+      "end": 4.405,
+      "block": "b1_hook"
+    },
+    {
+      "word": "hora",
+      "start": 4.417,
+      "end": 4.563,
+      "block": "b1_hook"
+    },
+    {
+      "word": "errada",
+      "start": 4.575,
+      "end": 4.927,
+      "block": "b1_hook"
+    },
+    {
+      "word": "sai",
+      "start": 4.939,
+      "end": 5.182,
+      "block": "b1_hook"
+    },
+    {
+      "word": "ainda",
+      "start": 5.194,
+      "end": 5.437,
+      "block": "b1_hook"
+    },
+    {
+      "word": "mais",
+      "start": 5.449,
+      "end": 5.667,
+      "block": "b1_hook"
+    },
+    {
+      "word": "caro",
+      "start": 5.68,
+      "end": 5.995,
+      "block": "b1_hook"
+    },
+    {
+      "word": "Olha",
+      "start": 7.159,
+      "end": 7.523,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "essa",
+      "start": 7.62,
+      "end": 7.85,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "é",
+      "start": 7.862,
+      "end": 7.899,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "a",
+      "start": 7.911,
+      "end": 7.959,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "dúvida",
+      "start": 7.972,
+      "end": 8.36,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "que",
+      "start": 8.372,
+      "end": 8.469,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "a",
+      "start": 8.481,
+      "end": 8.542,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "gente",
+      "start": 8.554,
+      "end": 8.87,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "mais",
+      "start": 8.882,
+      "end": 9.076,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "escuta",
+      "start": 9.088,
+      "end": 9.561,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "por",
+      "start": 9.574,
+      "end": 9.695,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "aqui",
+      "start": 9.707,
+      "end": 10.035,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "E",
+      "start": 10.871,
+      "end": 10.98,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "sendo",
+      "start": 10.992,
+      "end": 11.356,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "bem",
+      "start": 11.368,
+      "end": 11.575,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "sincero",
+      "start": 11.587,
+      "end": 12.145,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "não",
+      "start": 12.388,
+      "end": 12.606,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "existe",
+      "start": 12.618,
+      "end": 13.031,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "resposta",
+      "start": 13.043,
+      "end": 13.577,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "pronta",
+      "start": 13.589,
+      "end": 13.977,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "Depende",
+      "start": 14.815,
+      "end": 15.337,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "da",
+      "start": 15.349,
+      "end": 15.458,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "conta",
+      "start": 15.47,
+      "end": 15.859,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "e",
+      "start": 16.126,
+      "end": 16.21,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "do",
+      "start": 16.223,
+      "end": 16.308,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "momento",
+      "start": 16.32,
+      "end": 16.805,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "que",
+      "start": 16.817,
+      "end": 16.914,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "você",
+      "start": 16.927,
+      "end": 17.181,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "está",
+      "start": 17.194,
+      "end": 17.424,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "vivendo",
+      "start": 17.436,
+      "end": 17.946,
+      "block": "b2_bridge"
+    },
+    {
+      "word": "O",
+      "start": 19.115,
+      "end": 19.224,
+      "block": "b3_costs"
+    },
+    {
+      "word": "que",
+      "start": 19.236,
+      "end": 19.382,
+      "block": "b3_costs"
+    },
+    {
+      "word": "mais",
+      "start": 19.394,
+      "end": 19.661,
+      "block": "b3_costs"
+    },
+    {
+      "word": "confunde",
+      "start": 19.673,
+      "end": 20.182,
+      "block": "b3_costs"
+    },
+    {
+      "word": "quem",
+      "start": 20.195,
+      "end": 20.352,
+      "block": "b3_costs"
+    },
+    {
+      "word": "está",
+      "start": 20.365,
+      "end": 20.534,
+      "block": "b3_costs"
+    },
+    {
+      "word": "decidindo",
+      "start": 20.547,
+      "end": 21.044,
+      "block": "b3_costs"
+    },
+    {
+      "word": "é",
+      "start": 21.056,
+      "end": 21.105,
+      "block": "b3_costs"
+    },
+    {
+      "word": "comparar",
+      "start": 21.117,
+      "end": 21.59,
+      "block": "b3_costs"
+    },
+    {
+      "word": "só",
+      "start": 21.602,
+      "end": 21.797,
+      "block": "b3_costs"
+    },
+    {
+      "word": "o",
+      "start": 21.809,
+      "end": 21.882,
+      "block": "b3_costs"
+    },
+    {
+      "word": "aluguel",
+      "start": 21.894,
+      "end": 22.306,
+      "block": "b3_costs"
+    },
+    {
+      "word": "com",
+      "start": 22.318,
+      "end": 22.452,
+      "block": "b3_costs"
+    },
+    {
+      "word": "a",
+      "start": 22.464,
+      "end": 22.5,
+      "block": "b3_costs"
+    },
+    {
+      "word": "parcela",
+      "start": 22.513,
+      "end": 22.937,
+      "block": "b3_costs"
+    },
+    {
+      "word": "do",
+      "start": 22.949,
+      "end": 23.047,
+      "block": "b3_costs"
+    },
+    {
+      "word": "financiamento",
+      "start": 23.059,
+      "end": 23.872,
+      "block": "b3_costs"
+    },
+    {
+      "word": "e",
+      "start": 24.163,
+      "end": 24.26,
+      "block": "b3_costs"
+    },
+    {
+      "word": "parar",
+      "start": 24.272,
+      "end": 24.612,
+      "block": "b3_costs"
+    },
+    {
+      "word": "por",
+      "start": 24.624,
+      "end": 24.806,
+      "block": "b3_costs"
+    },
+    {
+      "word": "aí",
+      "start": 24.818,
+      "end": 25.098,
+      "block": "b3_costs"
+    },
+    {
+      "word": "Quando",
+      "start": 25.933,
+      "end": 26.225,
+      "block": "b3_costs"
+    },
+    {
+      "word": "você",
+      "start": 26.237,
+      "end": 26.492,
+      "block": "b3_costs"
+    },
+    {
+      "word": "compra",
+      "start": 26.504,
+      "end": 26.904,
+      "block": "b3_costs"
+    },
+    {
+      "word": "antes",
+      "start": 27.183,
+      "end": 27.523,
+      "block": "b3_costs"
+    },
+    {
+      "word": "mesmo",
+      "start": 27.535,
+      "end": 27.924,
+      "block": "b3_costs"
+    },
+    {
+      "word": "de",
+      "start": 27.936,
+      "end": 28.009,
+      "block": "b3_costs"
+    },
+    {
+      "word": "pegar",
+      "start": 28.021,
+      "end": 28.276,
+      "block": "b3_costs"
+    },
+    {
+      "word": "as",
+      "start": 28.288,
+      "end": 28.397,
+      "block": "b3_costs"
+    },
+    {
+      "word": "chaves",
+      "start": 28.409,
+      "end": 28.895,
+      "block": "b3_costs"
+    },
+    {
+      "word": "já",
+      "start": 29.077,
+      "end": 29.271,
+      "block": "b3_costs"
+    },
+    {
+      "word": "sai",
+      "start": 29.283,
+      "end": 29.526,
+      "block": "b3_costs"
+    },
+    {
+      "word": "um",
+      "start": 29.538,
+      "end": 29.635,
+      "block": "b3_costs"
+    },
+    {
+      "word": "dinheiro",
+      "start": 29.647,
+      "end": 30.023,
+      "block": "b3_costs"
+    },
+    {
+      "word": "pesado",
+      "start": 30.035,
+      "end": 30.472,
+      "block": "b3_costs"
+    },
+    {
+      "word": "do",
+      "start": 30.484,
+      "end": 30.594,
+      "block": "b3_costs"
+    },
+    {
+      "word": "bolso",
+      "start": 30.606,
+      "end": 30.994,
+      "block": "b3_costs"
+    },
+    {
+      "word": "a",
+      "start": 31.346,
+      "end": 31.419,
+      "block": "b3_costs"
+    },
+    {
+      "word": "entrada",
+      "start": 31.431,
+      "end": 31.88,
+      "block": "b3_costs"
+    },
+    {
+      "word": "e",
+      "start": 31.892,
+      "end": 31.941,
+      "block": "b3_costs"
+    },
+    {
+      "word": "a",
+      "start": 31.953,
+      "end": 32.001,
+      "block": "b3_costs"
+    },
+    {
+      "word": "documentação",
+      "start": 32.014,
+      "end": 32.79,
+      "block": "b3_costs"
+    },
+    {
+      "word": "ITBI",
+      "start": 33.094,
+      "end": 33.494,
+      "block": "b3_costs"
+    },
+    {
+      "word": "escritura",
+      "start": 33.761,
+      "end": 34.259,
+      "block": "b3_costs"
+    },
+    {
+      "word": "e",
+      "start": 34.271,
+      "end": 34.295,
+      "block": "b3_costs"
+    },
+    {
+      "word": "registro",
+      "start": 34.307,
+      "end": 34.902,
+      "block": "b3_costs"
+    },
+    {
+      "word": "que",
+      "start": 35.108,
+      "end": 35.254,
+      "block": "b3_costs"
+    },
+    {
+      "word": "costumam",
+      "start": 35.266,
+      "end": 35.788,
+      "block": "b3_costs"
+    },
+    {
+      "word": "somar",
+      "start": 35.8,
+      "end": 36.14,
+      "block": "b3_costs"
+    },
+    {
+      "word": "entre",
+      "start": 36.152,
+      "end": 36.382,
+      "block": "b3_costs"
+    },
+    {
+      "word": "quatro",
+      "start": 36.395,
+      "end": 36.819,
+      "block": "b3_costs"
+    },
+    {
+      "word": "e",
+      "start": 36.832,
+      "end": 36.88,
+      "block": "b3_costs"
+    },
+    {
+      "word": "cinco",
+      "start": 36.892,
+      "end": 37.196,
+      "block": "b3_costs"
+    },
+    {
+      "word": "por",
+      "start": 37.208,
+      "end": 37.353,
+      "block": "b3_costs"
+    },
+    {
+      "word": "cento",
+      "start": 37.365,
+      "end": 37.693,
+      "block": "b3_costs"
+    },
+    {
+      "word": "do",
+      "start": 37.705,
+      "end": 37.802,
+      "block": "b3_costs"
+    },
+    {
+      "word": "imóvel",
+      "start": 37.815,
+      "end": 38.288,
+      "block": "b3_costs"
+    },
+    {
+      "word": "E",
+      "start": 39.447,
+      "end": 39.556,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "tem",
+      "start": 39.568,
+      "end": 39.726,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "uma",
+      "start": 39.738,
+      "end": 39.896,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "coisa",
+      "start": 39.908,
+      "end": 40.272,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "que",
+      "start": 40.284,
+      "end": 40.417,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "quase",
+      "start": 40.43,
+      "end": 40.757,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "ninguém",
+      "start": 40.769,
+      "end": 41.109,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "coloca",
+      "start": 41.121,
+      "end": 41.546,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "no",
+      "start": 41.558,
+      "end": 41.655,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "papel",
+      "start": 41.667,
+      "end": 42.092,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "esse",
+      "start": 42.311,
+      "end": 42.505,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "dinheiro",
+      "start": 42.517,
+      "end": 42.869,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "parado",
+      "start": 42.881,
+      "end": 43.257,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "na",
+      "start": 43.269,
+      "end": 43.354,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "entrada",
+      "start": 43.366,
+      "end": 43.755,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "poderia",
+      "start": 43.767,
+      "end": 44.095,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "estar",
+      "start": 44.107,
+      "end": 44.362,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "rendendo",
+      "start": 44.374,
+      "end": 44.908,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "Quando",
+      "start": 45.744,
+      "end": 46.023,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "o",
+      "start": 46.035,
+      "end": 46.059,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "aluguel",
+      "start": 46.071,
+      "end": 46.472,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "é",
+      "start": 46.484,
+      "end": 46.532,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "baixo",
+      "start": 46.545,
+      "end": 46.884,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "perto",
+      "start": 46.897,
+      "end": 47.2,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "do",
+      "start": 47.212,
+      "end": 47.309,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "preço",
+      "start": 47.321,
+      "end": 47.661,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "do",
+      "start": 47.673,
+      "end": 47.758,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "imóvel",
+      "start": 47.77,
+      "end": 48.219,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "e",
+      "start": 48.511,
+      "end": 48.632,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "os",
+      "start": 48.644,
+      "end": 48.766,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "juros",
+      "start": 48.778,
+      "end": 49.057,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "estão",
+      "start": 49.069,
+      "end": 49.433,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "altos",
+      "start": 49.445,
+      "end": 49.87,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "a",
+      "start": 50.113,
+      "end": 50.173,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "diferença",
+      "start": 50.185,
+      "end": 50.756,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "entre",
+      "start": 50.768,
+      "end": 50.95,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "comprar",
+      "start": 50.962,
+      "end": 51.387,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "e",
+      "start": 51.399,
+      "end": 51.435,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "alugar",
+      "start": 51.447,
+      "end": 51.848,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "pode",
+      "start": 51.86,
+      "end": 52.127,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "trabalhar",
+      "start": 52.139,
+      "end": 52.528,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "a",
+      "start": 52.54,
+      "end": 52.588,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "seu",
+      "start": 52.6,
+      "end": 52.746,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "favor",
+      "start": 52.758,
+      "end": 53.171,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "claro",
+      "start": 53.341,
+      "end": 53.668,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "se",
+      "start": 53.984,
+      "end": 54.105,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "você",
+      "start": 54.117,
+      "end": 54.409,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "realmente",
+      "start": 54.421,
+      "end": 54.979,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "investir",
+      "start": 54.991,
+      "end": 55.355,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "essa",
+      "start": 55.367,
+      "end": 55.562,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "sobra",
+      "start": 55.574,
+      "end": 55.974,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "e",
+      "start": 56.302,
+      "end": 56.387,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "não",
+      "start": 56.399,
+      "end": 56.593,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "gastar",
+      "start": 56.605,
+      "end": 57.054,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "no",
+      "start": 57.066,
+      "end": 57.188,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "dia",
+      "start": 57.2,
+      "end": 57.382,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "a",
+      "start": 57.394,
+      "end": 57.431,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "dia",
+      "start": 57.443,
+      "end": 57.795,
+      "block": "b4_opportunity"
+    },
+    {
+      "word": "Por",
+      "start": 58.963,
+      "end": 59.132,
+      "block": "b5_rent"
+    },
+    {
+      "word": "isso",
+      "start": 59.145,
+      "end": 59.436,
+      "block": "b5_rent"
+    },
+    {
+      "word": "alugar",
+      "start": 59.715,
+      "end": 60.115,
+      "block": "b5_rent"
+    },
+    {
+      "word": "faz",
+      "start": 60.128,
+      "end": 60.346,
+      "block": "b5_rent"
+    },
+    {
+      "word": "muito",
+      "start": 60.358,
+      "end": 60.674,
+      "block": "b5_rent"
+    },
+    {
+      "word": "sentido",
+      "start": 60.686,
+      "end": 61.147,
+      "block": "b5_rent"
+    },
+    {
+      "word": "se",
+      "start": 61.159,
+      "end": 61.256,
+      "block": "b5_rent"
+    },
+    {
+      "word": "você",
+      "start": 61.268,
+      "end": 61.511,
+      "block": "b5_rent"
+    },
+    {
+      "word": "ainda",
+      "start": 61.523,
+      "end": 61.754,
+      "block": "b5_rent"
+    },
+    {
+      "word": "não",
+      "start": 61.766,
+      "end": 61.924,
+      "block": "b5_rent"
+    },
+    {
+      "word": "sabe",
+      "start": 61.936,
+      "end": 62.227,
+      "block": "b5_rent"
+    },
+    {
+      "word": "se",
+      "start": 62.239,
+      "end": 62.361,
+      "block": "b5_rent"
+    },
+    {
+      "word": "fica",
+      "start": 62.373,
+      "end": 62.603,
+      "block": "b5_rent"
+    },
+    {
+      "word": "naquele",
+      "start": 62.615,
+      "end": 62.907,
+      "block": "b5_rent"
+    },
+    {
+      "word": "bairro",
+      "start": 62.919,
+      "end": 63.307,
+      "block": "b5_rent"
+    },
+    {
+      "word": "pelos",
+      "start": 63.319,
+      "end": 63.586,
+      "block": "b5_rent"
+    },
+    {
+      "word": "próximos",
+      "start": 63.598,
+      "end": 64.06,
+      "block": "b5_rent"
+    },
+    {
+      "word": "cinco",
+      "start": 64.072,
+      "end": 64.399,
+      "block": "b5_rent"
+    },
+    {
+      "word": "anos",
+      "start": 64.412,
+      "end": 64.739,
+      "block": "b5_rent"
+    },
+    {
+      "word": "se",
+      "start": 64.994,
+      "end": 65.103,
+      "block": "b5_rent"
+    },
+    {
+      "word": "a",
+      "start": 65.115,
+      "end": 65.164,
+      "block": "b5_rent"
+    },
+    {
+      "word": "sua",
+      "start": 65.176,
+      "end": 65.443,
+      "block": "b5_rent"
+    },
+    {
+      "word": "vida",
+      "start": 65.455,
+      "end": 65.722,
+      "block": "b5_rent"
+    },
+    {
+      "word": "ou",
+      "start": 65.734,
+      "end": 65.795,
+      "block": "b5_rent"
+    },
+    {
+      "word": "carreira",
+      "start": 65.807,
+      "end": 66.147,
+      "block": "b5_rent"
+    },
+    {
+      "word": "estão",
+      "start": 66.159,
+      "end": 66.353,
+      "block": "b5_rent"
+    },
+    {
+      "word": "mudando",
+      "start": 66.365,
+      "end": 66.827,
+      "block": "b5_rent"
+    },
+    {
+      "word": "ou",
+      "start": 67.118,
+      "end": 67.239,
+      "block": "b5_rent"
+    },
+    {
+      "word": "se",
+      "start": 67.251,
+      "end": 67.361,
+      "block": "b5_rent"
+    },
+    {
+      "word": "comprar",
+      "start": 67.373,
+      "end": 67.7,
+      "block": "b5_rent"
+    },
+    {
+      "word": "agora",
+      "start": 67.713,
+      "end": 68.052,
+      "block": "b5_rent"
+    },
+    {
+      "word": "for",
+      "start": 68.064,
+      "end": 68.283,
+      "block": "b5_rent"
+    },
+    {
+      "word": "zerar",
+      "start": 68.295,
+      "end": 68.574,
+      "block": "b5_rent"
+    },
+    {
+      "word": "a",
+      "start": 68.586,
+      "end": 68.635,
+      "block": "b5_rent"
+    },
+    {
+      "word": "sua",
+      "start": 68.647,
+      "end": 68.853,
+      "block": "b5_rent"
+    },
+    {
+      "word": "reserva",
+      "start": 68.865,
+      "end": 69.424,
+      "block": "b5_rent"
+    },
+    {
+      "word": "Nesses",
+      "start": 70.26,
+      "end": 70.672,
+      "block": "b5_rent"
+    },
+    {
+      "word": "casos",
+      "start": 70.684,
+      "end": 71.194,
+      "block": "b5_rent"
+    },
+    {
+      "word": "você",
+      "start": 71.364,
+      "end": 71.655,
+      "block": "b5_rent"
+    },
+    {
+      "word": "não",
+      "start": 71.667,
+      "end": 71.789,
+      "block": "b5_rent"
+    },
+    {
+      "word": "está",
+      "start": 71.801,
+      "end": 71.995,
+      "block": "b5_rent"
+    },
+    {
+      "word": "jogando",
+      "start": 72.007,
+      "end": 72.42,
+      "block": "b5_rent"
+    },
+    {
+      "word": "dinheiro",
+      "start": 72.432,
+      "end": 72.82,
+      "block": "b5_rent"
+    },
+    {
+      "word": "fora",
+      "start": 72.832,
+      "end": 73.221,
+      "block": "b5_rent"
+    },
+    {
+      "word": "Você",
+      "start": 74.058,
+      "end": 74.349,
+      "block": "b5_rent"
+    },
+    {
+      "word": "está",
+      "start": 74.362,
+      "end": 74.568,
+      "block": "b5_rent"
+    },
+    {
+      "word": "comprando",
+      "start": 74.58,
+      "end": 75.017,
+      "block": "b5_rent"
+    },
+    {
+      "word": "liberdade",
+      "start": 75.029,
+      "end": 75.684,
+      "block": "b5_rent"
+    },
+    {
+      "word": "e",
+      "start": 75.697,
+      "end": 75.745,
+      "block": "b5_rent"
+    },
+    {
+      "word": "protegendo",
+      "start": 75.757,
+      "end": 76.315,
+      "block": "b5_rent"
+    },
+    {
+      "word": "o",
+      "start": 76.328,
+      "end": 76.352,
+      "block": "b5_rent"
+    },
+    {
+      "word": "seu",
+      "start": 76.364,
+      "end": 76.582,
+      "block": "b5_rent"
+    },
+    {
+      "word": "caixa",
+      "start": 76.595,
+      "end": 77.019,
+      "block": "b5_rent"
+    },
+    {
+      "word": "Agora",
+      "start": 78.191,
+      "end": 78.688,
+      "block": "b6_buy"
+    },
+    {
+      "word": "o",
+      "start": 78.967,
+      "end": 79.04,
+      "block": "b6_buy"
+    },
+    {
+      "word": "jogo",
+      "start": 79.052,
+      "end": 79.368,
+      "block": "b6_buy"
+    },
+    {
+      "word": "vira",
+      "start": 79.38,
+      "end": 79.671,
+      "block": "b6_buy"
+    },
+    {
+      "word": "quando",
+      "start": 79.683,
+      "end": 79.914,
+      "block": "b6_buy"
+    },
+    {
+      "word": "você",
+      "start": 79.926,
+      "end": 80.193,
+      "block": "b6_buy"
+    },
+    {
+      "word": "pensa",
+      "start": 80.205,
+      "end": 80.606,
+      "block": "b6_buy"
+    },
+    {
+      "word": "no",
+      "start": 80.618,
+      "end": 80.715,
+      "block": "b6_buy"
+    },
+    {
+      "word": "longo",
+      "start": 80.727,
+      "end": 81.079,
+      "block": "b6_buy"
+    },
+    {
+      "word": "prazo",
+      "start": 81.091,
+      "end": 81.492,
+      "block": "b6_buy"
+    },
+    {
+      "word": "Se",
+      "start": 82.327,
+      "end": 82.522,
+      "block": "b6_buy"
+    },
+    {
+      "word": "você",
+      "start": 82.534,
+      "end": 82.776,
+      "block": "b6_buy"
+    },
+    {
+      "word": "já",
+      "start": 82.789,
+      "end": 82.922,
+      "block": "b6_buy"
+    },
+    {
+      "word": "sabe",
+      "start": 82.934,
+      "end": 83.274,
+      "block": "b6_buy"
+    },
+    {
+      "word": "onde",
+      "start": 83.286,
+      "end": 83.492,
+      "block": "b6_buy"
+    },
+    {
+      "word": "quer",
+      "start": 83.505,
+      "end": 83.65,
+      "block": "b6_buy"
+    },
+    {
+      "word": "morar",
+      "start": 83.662,
+      "end": 84.051,
+      "block": "b6_buy"
+    },
+    {
+      "word": "tem",
+      "start": 84.269,
+      "end": 84.403,
+      "block": "b6_buy"
+    },
+    {
+      "word": "estabilidade",
+      "start": 84.415,
+      "end": 85.082,
+      "block": "b6_buy"
+    },
+    {
+      "word": "de",
+      "start": 85.094,
+      "end": 85.191,
+      "block": "b6_buy"
+    },
+    {
+      "word": "renda",
+      "start": 85.204,
+      "end": 85.556,
+      "block": "b6_buy"
+    },
+    {
+      "word": "uma",
+      "start": 85.859,
+      "end": 86.065,
+      "block": "b6_buy"
+    },
+    {
+      "word": "boa",
+      "start": 86.077,
+      "end": 86.308,
+      "block": "b6_buy"
+    },
+    {
+      "word": "entrada",
+      "start": 86.32,
+      "end": 86.757,
+      "block": "b6_buy"
+    },
+    {
+      "word": "e",
+      "start": 86.769,
+      "end": 86.854,
+      "block": "b6_buy"
+    },
+    {
+      "word": "achou",
+      "start": 86.866,
+      "end": 87.17,
+      "block": "b6_buy"
+    },
+    {
+      "word": "um",
+      "start": 87.182,
+      "end": 87.303,
+      "block": "b6_buy"
+    },
+    {
+      "word": "imóvel",
+      "start": 87.315,
+      "end": 87.764,
+      "block": "b6_buy"
+    },
+    {
+      "word": "bem",
+      "start": 87.776,
+      "end": 87.971,
+      "block": "b6_buy"
+    },
+    {
+      "word": "localizado",
+      "start": 87.983,
+      "end": 88.662,
+      "block": "b6_buy"
+    },
+    {
+      "word": "comprar",
+      "start": 88.929,
+      "end": 89.378,
+      "block": "b6_buy"
+    },
+    {
+      "word": "deixa",
+      "start": 89.391,
+      "end": 89.718,
+      "block": "b6_buy"
+    },
+    {
+      "word": "de",
+      "start": 89.73,
+      "end": 89.827,
+      "block": "b6_buy"
+    },
+    {
+      "word": "ser",
+      "start": 89.84,
+      "end": 90.034,
+      "block": "b6_buy"
+    },
+    {
+      "word": "só",
+      "start": 90.046,
+      "end": 90.228,
+      "block": "b6_buy"
+    },
+    {
+      "word": "emoção",
+      "start": 90.24,
+      "end": 90.774,
+      "block": "b6_buy"
+    },
+    {
+      "word": "Você",
+      "start": 91.611,
+      "end": 91.951,
+      "block": "b6_buy"
+    },
+    {
+      "word": "ganha",
+      "start": 91.963,
+      "end": 92.267,
+      "block": "b6_buy"
+    },
+    {
+      "word": "paz",
+      "start": 92.279,
+      "end": 92.497,
+      "block": "b6_buy"
+    },
+    {
+      "word": "pra",
+      "start": 92.509,
+      "end": 92.643,
+      "block": "b6_buy"
+    },
+    {
+      "word": "reformar",
+      "start": 92.655,
+      "end": 93.201,
+      "block": "b6_buy"
+    },
+    {
+      "word": "do",
+      "start": 93.213,
+      "end": 93.31,
+      "block": "b6_buy"
+    },
+    {
+      "word": "seu",
+      "start": 93.323,
+      "end": 93.505,
+      "block": "b6_buy"
+    },
+    {
+      "word": "jeito",
+      "start": 93.517,
+      "end": 93.881,
+      "block": "b6_buy"
+    },
+    {
+      "word": "foge",
+      "start": 94.209,
+      "end": 94.536,
+      "block": "b6_buy"
+    },
+    {
+      "word": "de",
+      "start": 94.548,
+      "end": 94.633,
+      "block": "b6_buy"
+    },
+    {
+      "word": "reajustes",
+      "start": 94.645,
+      "end": 95.264,
+      "block": "b6_buy"
+    },
+    {
+      "word": "inesperados",
+      "start": 95.276,
+      "end": 95.956,
+      "block": "b6_buy"
+    },
+    {
+      "word": "e",
+      "start": 95.968,
+      "end": 96.077,
+      "block": "b6_buy"
+    },
+    {
+      "word": "transforma",
+      "start": 96.09,
+      "end": 96.611,
+      "block": "b6_buy"
+    },
+    {
+      "word": "o",
+      "start": 96.624,
+      "end": 96.648,
+      "block": "b6_buy"
+    },
+    {
+      "word": "esforço",
+      "start": 96.66,
+      "end": 97.097,
+      "block": "b6_buy"
+    },
+    {
+      "word": "de",
+      "start": 97.109,
+      "end": 97.267,
+      "block": "b6_buy"
+    },
+    {
+      "word": "todo",
+      "start": 97.279,
+      "end": 97.594,
+      "block": "b6_buy"
+    },
+    {
+      "word": "mês",
+      "start": 97.607,
+      "end": 97.825,
+      "block": "b6_buy"
+    },
+    {
+      "word": "em",
+      "start": 97.837,
+      "end": 97.995,
+      "block": "b6_buy"
+    },
+    {
+      "word": "patrimônio",
+      "start": 98.007,
+      "end": 98.59,
+      "block": "b6_buy"
+    },
+    {
+      "word": "seu",
+      "start": 98.602,
+      "end": 98.82,
+      "block": "b6_buy"
+    },
+    {
+      "word": "de",
+      "start": 98.832,
+      "end": 98.905,
+      "block": "b6_buy"
+    },
+    {
+      "word": "verdade",
+      "start": 98.917,
+      "end": 99.463,
+      "block": "b6_buy"
+    },
+    {
+      "word": "No",
+      "start": 100.635,
+      "end": 100.792,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "fundo",
+      "start": 100.804,
+      "end": 101.217,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "é",
+      "start": 101.363,
+      "end": 101.448,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "simples",
+      "start": 101.46,
+      "end": 102.042,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "alugar",
+      "start": 102.297,
+      "end": 102.661,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "protege",
+      "start": 102.673,
+      "end": 103.122,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "o",
+      "start": 103.135,
+      "end": 103.159,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "seu",
+      "start": 103.171,
+      "end": 103.353,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "caixa",
+      "start": 103.365,
+      "end": 103.717,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "no",
+      "start": 103.729,
+      "end": 103.826,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "curto",
+      "start": 103.838,
+      "end": 104.142,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "prazo",
+      "start": 104.154,
+      "end": 104.554,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "comprar",
+      "start": 104.821,
+      "end": 105.222,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "constrói",
+      "start": 105.234,
+      "end": 105.647,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "estabilidade",
+      "start": 105.659,
+      "end": 106.326,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "e",
+      "start": 106.338,
+      "end": 106.363,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "patrimônio",
+      "start": 106.375,
+      "end": 106.909,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "no",
+      "start": 106.921,
+      "end": 107.006,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "longo",
+      "start": 107.018,
+      "end": 107.358,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "prazo",
+      "start": 107.37,
+      "end": 107.734,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "O",
+      "start": 108.57,
+      "end": 108.728,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "erro",
+      "start": 108.74,
+      "end": 108.983,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "nunca",
+      "start": 108.995,
+      "end": 109.407,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "é",
+      "start": 109.419,
+      "end": 109.504,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "alugar",
+      "start": 109.517,
+      "end": 109.893,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "ou",
+      "start": 109.905,
+      "end": 109.978,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "comprar",
+      "start": 109.99,
+      "end": 110.403,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "É",
+      "start": 111.24,
+      "end": 111.349,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "decidir",
+      "start": 111.361,
+      "end": 111.822,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "no",
+      "start": 111.835,
+      "end": 111.932,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "impulso",
+      "start": 111.944,
+      "end": 112.417,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "sem",
+      "start": 112.745,
+      "end": 112.939,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "colocar",
+      "start": 112.951,
+      "end": 113.449,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "tudo",
+      "start": 113.461,
+      "end": 113.752,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "na",
+      "start": 113.764,
+      "end": 113.91,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "ponta",
+      "start": 113.922,
+      "end": 114.262,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "do",
+      "start": 114.274,
+      "end": 114.359,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "lápis",
+      "start": 114.371,
+      "end": 114.881,
+      "block": "b7_conclusion"
+    },
+    {
+      "word": "Salva",
+      "start": 116.047,
+      "end": 116.459,
+      "block": "b8_cta"
+    },
+    {
+      "word": "esse",
+      "start": 116.471,
+      "end": 116.653,
+      "block": "b8_cta"
+    },
+    {
+      "word": "vídeo",
+      "start": 116.665,
+      "end": 116.969,
+      "block": "b8_cta"
+    },
+    {
+      "word": "pra",
+      "start": 116.981,
+      "end": 117.102,
+      "block": "b8_cta"
+    },
+    {
+      "word": "rever",
+      "start": 117.115,
+      "end": 117.406,
+      "block": "b8_cta"
+    },
+    {
+      "word": "antes",
+      "start": 117.418,
+      "end": 117.721,
+      "block": "b8_cta"
+    },
+    {
+      "word": "da",
+      "start": 117.733,
+      "end": 117.843,
+      "block": "b8_cta"
+    },
+    {
+      "word": "sua",
+      "start": 117.855,
+      "end": 118.073,
+      "block": "b8_cta"
+    },
+    {
+      "word": "próxima",
+      "start": 118.085,
+      "end": 118.498,
+      "block": "b8_cta"
+    },
+    {
+      "word": "decisão",
+      "start": 118.51,
+      "end": 119.056,
+      "block": "b8_cta"
+    },
+    {
+      "word": "E",
+      "start": 119.892,
+      "end": 120.001,
+      "block": "b8_cta"
+    },
+    {
+      "word": "se",
+      "start": 120.014,
+      "end": 120.135,
+      "block": "b8_cta"
+    },
+    {
+      "word": "quiser",
+      "start": 120.147,
+      "end": 120.523,
+      "block": "b8_cta"
+    },
+    {
+      "word": "fazer",
+      "start": 120.535,
+      "end": 120.802,
+      "block": "b8_cta"
+    },
+    {
+      "word": "essa",
+      "start": 120.815,
+      "end": 121.021,
+      "block": "b8_cta"
+    },
+    {
+      "word": "conta",
+      "start": 121.033,
+      "end": 121.324,
+      "block": "b8_cta"
+    },
+    {
+      "word": "pro",
+      "start": 121.336,
+      "end": 121.446,
+      "block": "b8_cta"
+    },
+    {
+      "word": "seu",
+      "start": 121.458,
+      "end": 121.615,
+      "block": "b8_cta"
+    },
+    {
+      "word": "cenário",
+      "start": 121.628,
+      "end": 122.016,
+      "block": "b8_cta"
+    },
+    {
+      "word": "real",
+      "start": 122.028,
+      "end": 122.356,
+      "block": "b8_cta"
+    },
+    {
+      "word": "manda",
+      "start": 122.647,
+      "end": 122.938,
+      "block": "b8_cta"
+    },
+    {
+      "word": "CONTA",
+      "start": 122.95,
+      "end": 123.266,
+      "block": "b8_cta"
+    },
+    {
+      "word": "aqui",
+      "start": 123.278,
+      "end": 123.448,
+      "block": "b8_cta"
+    },
+    {
+      "word": "no",
+      "start": 123.46,
+      "end": 123.569,
+      "block": "b8_cta"
+    },
+    {
+      "word": "direct",
+      "start": 123.582,
+      "end": 124.116,
+      "block": "b8_cta"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:03,942
+Salva pra não esquecer e manda pra quem tá procurando ponto.
+
+2
+00:00:03,892 --> 00:00:06,309
+Quer ajuda pra escolher o seu?
+
+3
+00:00:06,309 --> 00:00:08,619
+Manda PONTO no direct.
+

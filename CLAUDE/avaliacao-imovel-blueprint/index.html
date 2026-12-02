@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Calibri"; src: local("Calibri"); }
+      :root {
+        --azul: #0b1f3a; --azul2: #12305a; --linha: #eaf2ff; --ouro: #ffbb00; --vermelho: #ff5a4a;
+        --titulo: "Montserrat", sans-serif; --texto: "Calibri", "Montserrat", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--azul); }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: var(--titulo); color: var(--linha);
+        background: radial-gradient(ellipse at 50% 42%, var(--azul2) 0%, var(--azul) 70%); perspective: 1400px; }
+      /* Papel milimetrado fixo: não se move com a câmera, como a mesa de desenho. */
+      #papel { position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(234,242,255,.10) 2px, transparent 2px), linear-gradient(90deg, rgba(234,242,255,.10) 2px, transparent 2px),
+          linear-gradient(rgba(234,242,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(234,242,255,.045) 1px, transparent 1px);
+        background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px; }
+      #vinhetaBorda { position: absolute; inset: 0; box-shadow: inset 0 0 260px rgba(0,0,0,.55); pointer-events: none; }
+      #folha { position: absolute; inset: 0; transform-origin: 50% 42%; }
+      svg#mesa { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      svg text { font-family: var(--titulo); }
+      .d { stroke-dasharray: 1; stroke-dashoffset: 1; }  /* traços que se desenham (pathLength=1) */
+      .h { opacity: 0; }
+      /* Selo de prancha, canto superior (fora da área da interface do app). */
+      .selo { position: absolute; top: 292px; right: 72px; border: 3px solid var(--linha); padding: 12px 22px; display: flex; gap: 18px; align-items: center;
+        font-weight: 800; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; background: rgba(11,31,58,.85); opacity: 0; }
+      .selo b { color: var(--ouro); border-right: 3px solid var(--linha); padding-right: 18px; }
+      .painel { position: absolute; left: 90px; right: 90px; text-align: center; opacity: 0; }
+      #media { top: 1250px; font-weight: 800; font-size: 44px; letter-spacing: .06em; }
+      #media em, .aj em, #valor em { font-style: normal; color: var(--ouro); }
+      #ajustes { top: 1196px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; opacity: 1; }
+      .aj { border: 2px solid rgba(234,242,255,.5); padding: 12px 16px; font-weight: 700; font-size: 30px; letter-spacing: .06em; text-transform: uppercase;
+        display: flex; justify-content: space-between; opacity: 0; background: rgba(11,31,58,.8); }
+      .aj em { font-weight: 800; }
+      .aj.menos em { color: var(--vermelho); }
+      #valor { top: 1190px; border: 3px solid var(--linha); background: rgba(11,31,58,.9); padding: 22px 10px 26px; }
+      #valor .conta { font-family: var(--texto); font-size: 32px; opacity: .8; }
+      #valor .rot { font-weight: 800; font-size: 34px; letter-spacing: .2em; margin-top: 8px; }
+      #valor .num { font-weight: 800; font-size: 66px; color: var(--ouro); margin-top: 6px; }
+      #carimbo { position: absolute; left: 290px; top: 700px; width: 500px; text-align: center; border: 10px double var(--ouro); color: var(--ouro);
+        font-weight: 800; font-size: 92px; letter-spacing: .12em; padding: 10px 0; opacity: 0; transform: rotate(-11deg); }
+      #regua { position: absolute; top: 0; left: -200px; width: 110px; height: 1920px; opacity: .95;
+        background: repeating-linear-gradient(180deg, transparent 0 22px, rgba(11,31,58,.8) 22px 24px), linear-gradient(90deg, #f4f2ee 0 70%, #d9d3c4 100%);
+        border-right: 4px solid var(--ouro); box-shadow: 0 0 40px rgba(0,0,0,.5); }
+      #cta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; opacity: 0; }
+      #cta .titulo { font-weight: 800; font-size: 72px; line-height: 1.1; text-transform: uppercase; text-align: center; padding: 0 100px; }
+      #cta .titulo em { font-style: normal; color: var(--ouro); }
+      #cta .arroba { font-family: var(--texto); font-weight: 700; font-size: 60px; color: var(--ouro); border-bottom: 3px solid var(--ouro); padding-bottom: 8px; }
+      #vinheta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; background: var(--azul); }
+      #vinheta img { width: 760px; height: 190px; }
+      #vinheta .traco { width: 760px; height: 3px; background: var(--ouro); margin-top: 40px; transform-origin: 0 50%; }
+      .leg { position: absolute; left: 60px; right: 60px; bottom: 400px; opacity: 0; white-space: nowrap; text-align: center; font-weight: 700; font-size: 54px;
+        color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.9); }
+      .leg em { font-style: normal; color: var(--ouro); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="110" data-width="1080" data-height="1920">
+      <div id="papel"></div>
+
+      <div id="folha" class="clip" data-start="0" data-duration="110" data-track-index="1" data-track-kind="graphics">
+        <svg id="mesa" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <pattern id="hach" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="18" stroke="#ff5a4a" stroke-width="4" />
+            </pattern>
+            <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#ffbb00" stroke="none" />
+            </marker>
+          </defs>
+
+          <!-- Gancho: a pergunta riscada à mão (coordenadas de tela) -->
+          <g id="pergunta">
+            <text id="q-txt" x="540" y="860" text-anchor="middle" font-size="112" font-weight="800" stroke="#eaf2ff" stroke-width="3" fill="#eaf2ff" fill-opacity="0"
+              style="stroke-dasharray: 1400; stroke-dashoffset: 1400">QUANTO VALE<tspan id="q-int" fill="#ffbb00" stroke="#ffbb00" fill-opacity="0">?</tspan></text>
+            <path id="q-risco" class="d" pathLength="1" d="M150 905 Q540 935 930 900" stroke="#ffbb00" stroke-width="6" />
+          </g>
+
+          <!-- Câmera: tudo do mundo técnico mora aqui dentro -->
+          <g id="cam">
+            <!-- MAPA (aparece no zoom-out) -->
+            <g id="mapa" stroke="#eaf2ff" stroke-width="10">
+              <g id="ruas" opacity=".55">
+                <path class="d" pathLength="1" d="M-1500 150 H2600 M-1500 290 H2600" />
+                <path class="d" pathLength="1" d="M-1500 1350 H2600 M-1500 1490 H2600" />
+                <path class="d" pathLength="1" d="M-90 -1200 V3000 M50 -1200 V3000" />
+                <path class="d" pathLength="1" d="M1030 -1200 V3000 M1170 -1200 V3000" />
+                <path class="d" pathLength="1" d="M-1500 -900 H2600 M-1500 -760 H2600" />
+                <path class="d" pathLength="1" d="M-1500 2380 H2600 M-1500 2520 H2600" />
+              </g>
+              <g id="predios" opacity=".35" stroke-width="8">
+                <rect class="d" pathLength="1" x="-900" y="380" width="700" height="420" />
+                <rect class="d" pathLength="1" x="-900" y="880" width="700" height="380" />
+                <rect class="d" pathLength="1" x="1280" y="380" width="520" height="880" />
+                <rect class="d" pathLength="1" x="-600" y="-660" width="560" height="700" />
+                <rect class="d" pathLength="1" x="150" y="-660" width="780" height="700" />
+                <rect class="d" pathLength="1" x="1280" y="-660" width="900" height="700" />
+                <rect class="d" pathLength="1" x="-900" y="1600" width="740" height="680" />
+                <rect class="d" pathLength="1" x="150" y="1600" width="780" height="680" />
+                <rect class="d" pathLength="1" x="1280" y="1600" width="700" height="680" />
+              </g>
+              <rect id="lote" class="d" pathLength="1" x="200" y="440" width="680" height="760" stroke="#ffbb00" stroke-width="14" />
+              <g id="raios" stroke-dasharray="40 40" stroke-width="8" opacity=".7">
+                <circle cx="540" cy="820" r="0" /><circle cx="540" cy="820" r="0" /><circle cx="540" cy="820" r="0" />
+              </g>
+              <g id="ic-metro" class="h icone" transform="translate(-780 -620)">
+                <circle r="110" fill="#0b1f3a" /><text y="44" text-anchor="middle" font-size="130" font-weight="800" fill="#eaf2ff" stroke="none">M</text>
+                <text y="250" text-anchor="middle" font-size="110" font-weight="800" fill="#eaf2ff" stroke="none">METRÔ</text>
+                <text x="170" y="-60" font-size="190" font-weight="800" fill="#ffbb00" stroke="none">+</text>
+              </g>
+              <g id="ic-escola" class="h icone" transform="translate(1900 -300)">
+                <path d="M-110 60 V-30 L0 -110 L110 -30 V60 Z" fill="#0b1f3a" /><path d="M-30 60 V0 H30 V60" />
+                <text y="250" text-anchor="middle" font-size="110" font-weight="800" fill="#eaf2ff" stroke="none">ESCOLA</text>
+                <text x="-310" y="-60" font-size="190" font-weight="800" fill="#ffbb00" stroke="none">+</text>
+              </g>
+              <g id="ic-mercado" class="h icone" transform="translate(-560 2000)">
+                <path d="M-120 -60 H-80 L-40 70 H90 L120 -30 H-60" fill="#0b1f3a" /><circle cx="-20" cy="110" r="22" /><circle cx="70" cy="110" r="22" />
+                <text y="290" text-anchor="middle" font-size="110" font-weight="800" fill="#eaf2ff" stroke="none">MERCADO</text>
+                <text x="180" y="-60" font-size="190" font-weight="800" fill="#ffbb00" stroke="none">+</text>
+              </g>
+              <g id="ic-orla" class="h icone">
+                <path d="M-1500 2780 q150 -70 300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0" />
+                <path d="M-1500 2900 q150 -70 300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0" opacity=".5" />
+                <text x="1500" y="2700" text-anchor="middle" font-size="110" font-weight="800" fill="#eaf2ff" stroke="none">ORLA</text>
+                <text x="1800" y="2720" font-size="190" font-weight="800" fill="#ffbb00" stroke="none">+</text>
+              </g>
+
+              <!-- Comparativos: vendidos de verdade -->
+              <g id="comps" stroke-width="10">
+                <g id="comp1" class="h" transform="translate(-620 1000)">
+                  <rect x="-200" y="-200" width="400" height="420" fill="#0b1f3a" /><path d="M0 -200 V40 M-200 40 H200" />
+                  <text y="-260" text-anchor="middle" font-size="120" font-weight="800" fill="#ffbb00" stroke="none">R$ 9.800/m²</text>
+                  <text y="340" text-anchor="middle" font-size="80" font-weight="700" fill="#eaf2ff" stroke="none" opacity=".75">VENDIDO</text>
+                </g>
+                <g id="comp2" class="h" transform="translate(1560 820)">
+                  <rect x="-200" y="-220" width="400" height="440" fill="#0b1f3a" /><path d="M-60 -220 V220 M-60 0 H200" />
+                  <text y="-280" text-anchor="middle" font-size="120" font-weight="800" fill="#ffbb00" stroke="none">R$ 10.300/m²</text>
+                  <text y="340" text-anchor="middle" font-size="80" font-weight="700" fill="#eaf2ff" stroke="none" opacity=".75">VENDIDO</text>
+                </g>
+                <g id="comp3" class="h" transform="translate(540 -360)">
+                  <rect x="-220" y="-180" width="440" height="360" fill="#0b1f3a" /><path d="M60 -180 V180 M-220 -20 H60" />
+                  <text y="-240" text-anchor="middle" font-size="120" font-weight="800" fill="#ffbb00" stroke="none">R$ 10.100/m²</text>
+                  <text y="300" text-anchor="middle" font-size="80" font-weight="700" fill="#eaf2ff" stroke="none" opacity=".75">VENDIDO</text>
+                </g>
+                <g id="cotasComp" class="h" stroke="#ffbb00" stroke-width="12" marker-end="url(#seta)">
+                  <path class="d" pathLength="1" d="M-410 1000 C-200 1000 -40 900 230 860" />
+                  <path class="d" pathLength="1" d="M1350 820 C1150 820 1000 840 870 840" />
+                  <path class="d" pathLength="1" d="M540 -170 C540 100 540 250 540 420" />
+                </g>
+              </g>
+            </g>
+
+            <!-- PLANTA -->
+            <g id="planta">
+              <g id="cotas" stroke="#eaf2ff" stroke-width="3">
+                <path class="d" pathLength="1" d="M260 450 H820 M260 430 V470 M820 430 V470" />
+                <path class="d" pathLength="1" d="M210 500 V1140 M190 500 H230 M190 1140 H230" />
+                <text class="h" x="540" y="436" text-anchor="middle" font-size="30" font-weight="700" fill="#eaf2ff" stroke="none">8,00 m</text>
+                <text class="h" x="192" y="820" text-anchor="middle" font-size="30" font-weight="700" fill="#eaf2ff" stroke="none" transform="rotate(-90 192 820)">9,80 m</text>
+              </g>
+              <g id="paredes" stroke="#eaf2ff">
+                <path id="p-ext" class="d" pathLength="1" stroke-width="12" d="M260 500 H820 V1140 H260 Z" />
+                <path class="d" pathLength="1" stroke-width="7" d="M580 500 V700 M580 780 V1140" />
+                <path class="d" pathLength="1" stroke-width="7" d="M260 760 H420 M500 760 H580" />
+                <path class="d" pathLength="1" stroke-width="7" d="M580 840 H640 M720 840 H820" />
+                <path class="d" pathLength="1" stroke-width="7" d="M700 840 V960 H820" />
+                <path class="d" pathLength="1" stroke-width="3" d="M250 900 V1040 M270 900 V1040 M810 1150 H690" />
+              </g>
+              <g id="portas" stroke="#eaf2ff" stroke-width="3" opacity=".85">
+                <path class="d" pathLength="1" d="M580 700 L660 700 M580 780 A80 80 0 0 0 660 700" />
+                <path class="d" pathLength="1" d="M420 760 L420 680 M500 760 A80 80 0 0 0 420 680" />
+                <path class="d" pathLength="1" d="M640 840 L640 920 M720 840 A80 80 0 0 1 640 920" />
+              </g>
+              <g id="rotulos" fill="#eaf2ff" stroke="none" font-size="28" font-weight="700" letter-spacing="4" text-anchor="middle">
+                <text id="rot-coz" class="h" x="420" y="640">COZINHA</text>
+                <text class="h" x="420" y="880">SALA</text>
+                <text class="h" x="700" y="690">SUÍTE</text>
+                <text class="h" x="640" y="1060">QUARTO</text>
+                <text class="h" x="760" y="908" font-size="22">WC</text>
+              </g>
+              <text id="area" class="h" x="420" y="1040" text-anchor="middle" font-size="64" font-weight="800" fill="#ffbb00" stroke="none">78,40 m²</text>
+              <rect id="destaque" class="h" x="260" y="500" width="560" height="640" fill="#ffbb00" fill-opacity=".07" stroke="none" />
+            </g>
+
+            <!-- Camadas de vegetal (características) -->
+            <g id="camadas">
+              <g id="cam1" class="h">
+                <rect x="232" y="472" width="616" height="696" fill="#eaf2ff" fill-opacity=".05" stroke="#eaf2ff" stroke-opacity=".35" stroke-width="3" />
+                <g stroke="#ffbb00" stroke-width="5">
+                  <circle cx="770" cy="560" r="26" />
+                  <path d="M770 518 V506 M770 602 V614 M728 560 H716 M812 560 H824 M740 530 L732 522 M800 530 L808 522 M740 590 L732 598 M800 590 L808 598" />
+                  <path class="d" pathLength="1" d="M740 600 Q650 680 560 640" marker-end="url(#seta)" />
+                </g>
+                <text x="770" y="652" text-anchor="middle" font-size="22" font-weight="800" fill="#ffbb00" stroke="none" letter-spacing="3">SOL</text>
+                <text x="300" y="1116" font-size="26" font-weight="800" fill="#ffbb00" stroke="none" letter-spacing="3">7º ANDAR</text>
+              </g>
+              <g id="cam2" class="h">
+                <g stroke="#eaf2ff" stroke-width="4">
+                  <rect x="880" y="900" width="70" height="110" /><rect x="960" y="900" width="70" height="110" />
+                </g>
+                <text x="915" y="972" text-anchor="middle" font-size="40" font-weight="800" fill="#ffbb00" stroke="none">P</text>
+                <text x="995" y="972" text-anchor="middle" font-size="40" font-weight="800" fill="#ffbb00" stroke="none">P</text>
+                <text x="955" y="1050" text-anchor="middle" font-size="22" font-weight="800" fill="#eaf2ff" stroke="none" letter-spacing="3">2 VAGAS</text>
+              </g>
+              <g id="cam3" class="h">
+                <rect x="266" y="506" width="308" height="248" fill="url(#hach)" fill-opacity=".55" stroke="#ff5a4a" stroke-width="4" />
+                <rect x="330" y="598" width="180" height="56" fill="#0b1f3a" stroke="#ff5a4a" stroke-width="3" />
+                <text x="420" y="636" text-anchor="middle" font-size="24" font-weight="800" fill="#ff5a4a" stroke="none" letter-spacing="3">REFORMAR</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- Prancha de documentos (coordenadas de tela) -->
+          <g id="docs" class="h" stroke="#eaf2ff" stroke-width="4">
+            <g id="doc1" transform="translate(160 560)">
+              <rect width="230" height="310" fill="#0b1f3a" /><path d="M30 60 H200 M30 100 H200 M30 140 H160 M30 180 H200 M30 220 H120" opacity=".6" />
+              <path class="d" pathLength="1" d="M120 250 L150 285 L215 200" stroke="#ffbb00" stroke-width="12" />
+              <text x="115" y="370" text-anchor="middle" font-size="30" font-weight="800" fill="#eaf2ff" stroke="none" letter-spacing="2">MATRÍCULA</text>
+            </g>
+            <g id="doc2" transform="translate(425 560)">
+              <rect width="230" height="310" fill="#0b1f3a" /><path d="M30 60 H200 M30 100 H200 M30 140 H160 M30 180 H200 M30 220 H120" opacity=".6" />
+              <path class="d" pathLength="1" d="M120 250 L150 285 L215 200" stroke="#ffbb00" stroke-width="12" />
+              <text x="115" y="370" text-anchor="middle" font-size="30" font-weight="800" fill="#eaf2ff" stroke="none" letter-spacing="2">IPTU</text>
+            </g>
+            <g id="doc3" transform="translate(690 560)">
+              <rect width="230" height="310" fill="#0b1f3a" /><path d="M30 60 H200 M30 100 H200 M30 140 H160 M30 180 H200 M30 220 H120" opacity=".6" />
+              <path class="d" pathLength="1" d="M120 250 L150 285 L215 200" stroke="#ffbb00" stroke-width="12" />
+              <text x="115" y="370" text-anchor="middle" font-size="30" font-weight="800" fill="#eaf2ff" stroke="none" letter-spacing="2">HABITE-SE</text>
+            </g>
+            <text id="docs-nota" x="540" y="1040" text-anchor="middle" font-size="40" font-weight="800" fill="#eaf2ff" stroke="none" letter-spacing="4">PENDÊNCIA = <tspan fill="#ff5a4a">−VALOR +PRAZO</tspan></text>
+          </g>
+        </svg>
+
+        <div class="selo" id="selo1"><b>01/05</b>O IMÓVEL</div>
+        <div class="selo" id="selo2"><b>02/05</b>LOCALIZAÇÃO</div>
+        <div class="selo" id="selo3"><b>03/05</b>COMPARATIVO</div>
+        <div class="selo" id="selo4"><b>04/05</b>CARACTERÍSTICAS</div>
+        <div class="selo" id="selo5"><b>05/05</b>DOCUMENTOS</div>
+        <div class="selo" id="selo6"><b>LAUDO</b>VALOR FINAL</div>
+
+        <div id="media" class="painel">BASE DA REGIÃO ≈ <em>R$ 10.070/m²</em></div>
+        <div id="ajustes" class="painel">
+          <div class="aj" id="aj1">Andar alto <em>+3%</em></div>
+          <div class="aj" id="aj2">Sol da manhã <em>+2%</em></div>
+          <div class="aj" id="aj3">2 vagas <em>+2%</em></div>
+          <div class="aj menos" id="aj4">Reforma <em>−5%</em></div>
+        </div>
+        <div id="valor" class="painel">
+          <div class="conta">78,40 m² × base × ajustes</div>
+          <div class="rot">VALOR DE MERCADO</div>
+          <div class="num">R$ 760 MIL – R$ 800 MIL</div>
+        </div>
+        <div id="carimbo">AVALIADO</div>
+      </div>
+
+      <div id="regua"></div>
+
+      <div id="cta" class="clip" data-start="100" data-duration="6" data-track-index="2" data-track-kind="graphics">
+        <p class="titulo">Quer saber quanto vale <em>o seu?</em></p>
+        <p class="arroba">@pinciaraimoveis</p>
+      </div>
+
+      <div id="vinheta" class="clip" data-start="106" data-duration="4" data-track-index="2" data-track-kind="graphics">
+        <img src="assets/logo-pinciara.svg" alt="Pinciara Imóveis Exclusivos" />
+        <div class="traco"></div>
+      </div>
+
+      <div id="legendas" class="clip" data-start="0" data-duration="110" data-track-index="3" data-track-kind="captions"></div>
+      <audio id="voz-c1" src="assets/voz/c1.mp3" data-start="0.3" data-duration="7.44" data-track-index="4"></audio>
+      <audio id="voz-c2" src="assets/voz/c2.mp3" data-start="8.3" data-duration="9.98" data-track-index="4"></audio>
+      <audio id="voz-c3" src="assets/voz/c3.mp3" data-start="20.3" data-duration="11.93" data-track-index="4"></audio>
+      <audio id="voz-c4" src="assets/voz/c4.mp3" data-start="36.3" data-duration="15.91" data-track-index="4"></audio>
+      <audio id="voz-c5" src="assets/voz/c5.mp3" data-start="56.3" data-duration="13.78" data-track-index="4"></audio>
+      <audio id="voz-c6" src="assets/voz/c6.mp3" data-start="76.4" data-duration="9.0" data-track-index="4"></audio>
+      <audio id="voz-c7" src="assets/voz/c7.mp3" data-start="88.3" data-duration="8.14" data-track-index="4"></audio>
+      <audio id="voz-c8" src="assets/voz/c8.mp3" data-start="100.0" data-duration="6.22" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const S = (sel) => gsap.utils.toArray(sel);
+      const desenha = (sel, t, dur = 1.2, stagger = 0.15) =>
+        tl.to(S(sel), { strokeDashoffset: 0, duration: dur, ease: "power2.inOut", stagger }, t);
+      const mostra = (sel, t, dur = 0.5, extra = {}) => tl.to(sel, { opacity: 1, duration: dur, ease: "power2.out", ...extra }, t);
+      const esconde = (sel, t, dur = 0.5) => tl.to(sel, { opacity: 0, duration: dur, ease: "power2.in" }, t);
+      const O = "540 820"; // origem da câmera = centro da planta
+
+      // Régua puxa a cena seguinte, sempre da esquerda para a direita.
+      [7.6, 19.6, 35.6, 55.6, 75.6, 87.6].forEach((t) =>
+        tl.fromTo("#regua", { x: 0 }, { x: 1400, duration: 0.9, ease: "power2.inOut", immediateRender: false }, t));
+
+      // Câmera: um único movimento contínuo por cena.
+      tl.fromTo("#cam", { scale: 1.25, svgOrigin: O }, { scale: 1.0, svgOrigin: O, duration: 20, ease: "none" }, 0);
+      tl.to("#cam", { scale: 0.28, svgOrigin: O, duration: 4.5, ease: "power2.inOut" }, 20);
+      tl.to("#cam", { scale: 0.255, svgOrigin: O, duration: 31, ease: "none" }, 24.5);
+      tl.to("#cam", { scale: 1.0, svgOrigin: O, duration: 3.5, ease: "power2.inOut" }, 56);
+      tl.to("#cam", { scale: 1.06, svgOrigin: O, duration: 44, ease: "none" }, 59.5);
+
+      // 1 — Gancho
+      tl.to("#q-txt", { strokeDashoffset: 0, duration: 3, ease: "power1.inOut" }, 0.2);
+      tl.to(["#q-txt", "#q-int"], { fillOpacity: 1, duration: 0.6 }, 2.9);
+      desenha("#q-risco", 3.4, 0.7);
+      tl.to("#pergunta", { y: -520, scale: 0.4, svgOrigin: "540 860", opacity: 0, duration: 1.4, ease: "power2.in" }, 6.2);
+
+      // 2 — A planta nasce (a parede começa onde a pergunta sai)
+      desenha("#p-ext", 6.6, 2.2, 0);
+      desenha("#paredes path:not(#p-ext)", 8.6, 1.1, 0.25);
+      desenha("#portas path", 10.2, 0.8, 0.25);
+      mostra("#rotulos text", 11.2, 0.5, { stagger: 0.3 });
+      desenha("#cotas path", 12.6, 1, 0.2);
+      mostra("#cotas text", 13.4);
+      mostra("#area", 14.4, 0.6);
+      tl.from("#area", { scale: 0.6, svgOrigin: "420 1020", duration: 0.6, ease: "back.out(2)" }, 14.4);
+      mostra("#selo1", 8.6); esconde("#selo1", 19.8, 0.3);
+
+      // 3 — Localização (zoom-out)
+      mostra("#destaque", 20.5);
+      desenha("#ruas path", 20.6, 1.6, 0.12);
+      desenha("#predios rect", 21.6, 1.2, 0.08);
+      desenha("#lote", 22.6, 1.2);
+      S("#raios circle").forEach((c, i) => tl.to(c, { attr: { r: [800, 1450, 2100][i] }, duration: 2, ease: "power2.out" }, 24 + i * 0.4));
+      ["#ic-metro", "#ic-escola", "#ic-mercado", "#ic-orla"].forEach((s, i) => mostra(s, 26 + i * 1.7, 0.6));
+      mostra("#selo2", 20.6); esconde("#selo2", 35.8, 0.3);
+
+      // 4 — Comparativos
+      tl.to(["#ic-metro", "#ic-escola", "#ic-mercado", "#ic-orla", "#raios"], { opacity: 0.25, duration: 0.8 }, 36.2);
+      ["#comp1", "#comp2", "#comp3"].forEach((s, i) => mostra(s, 38 + i * 2.2, 0.6));
+      mostra("#cotasComp", 45, 0.3); desenha("#cotasComp path", 45, 1.5, 0.4);
+      mostra("#media", 48.5, 0.6); tl.from("#media", { y: 30, duration: 0.6, ease: "power3.out" }, 48.5);
+      tl.to("#destaque", { attr: { "fill-opacity": 0.22 }, duration: 0.8 }, 48.5);
+      esconde("#ic-orla", 48.2, 0.4);
+      esconde("#media", 55.6, 0.4);
+      mostra("#selo3", 36.6); esconde("#selo3", 55.8, 0.3);
+
+      // 5 — Características (zoom-in, camadas de vegetal entram pela esquerda)
+      tl.to(["#mapa", "#destaque"], { opacity: 0, duration: 1.5 }, 56.2);
+      [["#cam1", 60], ["#cam2", 64.5], ["#cam3", 68.5]].forEach(([s, t]) => {
+        tl.fromTo(s, { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: "power3.out", immediateRender: false }, t);
+      });
+      desenha("#cam1 .d", 60.8, 1.2);
+      esconde("#rot-coz", 68.4, 0.3); // a etiqueta REFORMAR ocupa o lugar
+      [["#aj1", 61.4], ["#aj2", 62.4], ["#aj3", 65.6], ["#aj4", 69.6]].forEach(([s, t]) => {
+        tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, t);
+      });
+      mostra("#selo4", 56.6); esconde("#selo4", 75.8, 0.3);
+
+      // 6 — Documentação: a folha desliza para a direita e revela a prancha de baixo
+      tl.to(["#planta", "#camadas"], { x: 1150, duration: 1.2, ease: "power2.inOut" }, 76);
+      tl.to("#ajustes", { opacity: 0, duration: 0.5 }, 76);
+      mostra("#docs", 76.6, 0.6);
+      desenha("#docs .d", 78.5, 0.7, 1.6);
+      tl.from("#docs-nota", { opacity: 0, duration: 0.6 }, 83.5);
+      mostra("#selo5", 76.6); esconde("#selo5", 87.8, 0.3);
+
+      // 7 — Valor final: tudo converge para o carimbo
+      tl.to("#docs", { x: 1150, opacity: 0, duration: 1, ease: "power2.in" }, 88);
+      tl.fromTo(["#planta", "#camadas"], { x: -1150 }, { x: 0, duration: 1.2, ease: "power2.out", immediateRender: false }, 88.6);
+      tl.to("#ajustes", { opacity: 1, duration: 0.4 }, 89.6);
+      tl.to(".aj", { scale: 0.2, y: (i) => [60, 60, -20, -20][i], x: (i) => [200, -200, 200, -200][i], opacity: 0, duration: 0.9, ease: "power3.in", stagger: 0.1 }, 91);
+      tl.fromTo("#valor", { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 92.2);
+      tl.to("#camadas", { opacity: 0.35, duration: 0.6 }, 92.2);
+      tl.fromTo("#carimbo", { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in", immediateRender: false }, 95.5);
+      tl.to("#folha", { x: 6, y: -4, duration: 0.06, yoyo: true, repeat: 3 }, 95.85); // tranco do carimbo
+      mostra("#selo6", 88.6);
+
+      // 8 — CTA: a planta dobra e a câmera atravessa a dobra
+      tl.to("#folha", { rotationX: 88, scale: 2.4, opacity: 0, duration: 1.3, ease: "power3.in" }, 99.6);
+      tl.to("#papel", { opacity: 0.4, duration: 1.3 }, 99.6);
+      tl.fromTo("#cta", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out", immediateRender: false }, 100.6);
+      tl.to("#cta", { opacity: 0, duration: 0.4 }, 105.6);
+
+      // 9 — Vinheta
+      tl.to("#vinheta", { opacity: 1, duration: 0.4 }, 106);
+      tl.from("#vinheta img", { opacity: 0, y: 30, duration: 0.9, ease: "power3.out" }, 106.3);
+      tl.from("#vinheta .traco", { scaleX: 0, duration: 1.1, ease: "power2.inOut" }, 106.6);
+
+      // Legendas: 2–4 palavras, uma linha, palavra-chave em *dourado*. Tempos proporcionais ao texto até chegar a voz.
+      // Legendas no tempo de cada palavra da narração (gerado dos .srt em assets/voz).
+      const legendas = [[0.4, 1.4, "Você sabe quanto"], [1.4, 1.97, "vale o seu"], [1.97, 3.71, "imóvel de verdade?"], [4.02, 4.55, "Não o que"], [4.55, 5.56, "você acha…"], [5.56, 5.88, "o que o"], [5.88, 7.21, "<em>mercado</em> paga?"], [8.4, 9.6, "Avaliar um imóvel"], [9.6, 10.34, "não é chute"], [10.34, 11.88, "nem sentimento."], [12.19, 13.01, "É quase como"], [13.01, 14.12, "ler uma <em>planta:</em>"], [14.12, 14.96, "cada detalhe tem"], [14.96, 16.08, "medida, e cada"], [16.08, 17.77, "medida pesa no preço."], [20.4, 20.99, "E a primeira"], [20.99, 21.85, "coisa que entra"], [21.85, 22.59, "na conta nem"], [22.59, 23.82, "está dentro dele:"], [23.82, 24.51, "é onde ele"], [24.51, 27.29, "está. Rua, bairro,"], [27.29, 27.73, "o que tem"], [27.73, 28.98, "a poucos minutos…"], [28.98, 30.08, "<em>localização</em> é o"], [30.08, 30.87, "que mais move"], [30.87, 31.7, "o valor."], [36.4, 37.03, "Aí vem o"], [37.03, 38.55, "método mais usado:"], [38.55, 40.11, "o <em>comparativo.</em>"], [40.42, 41.21, "A gente olha"], [41.21, 42.85, "imóveis parecidos, na"], [42.85, 44.18, "mesma região, que"], [44.18, 45.11, "foram vendidos de"], [45.11, 46.48, "verdade não só"], [46.48, 48.79, "anunciados. O valor"], [48.79, 49.81, "do metro quadrado"], [49.81, 50.39, "deles vira a"], [50.39, 51.7, "base do seu."], [56.4, 58.02, "Depois, a avaliação"], [58.02, 59.23, "desce pro <em>detalhe:</em>"], [59.23, 60.57, "andar, posição do"], [60.57, 62.3, "sol, vagas, área"], [62.3, 63.61, "de lazer, idade"], [63.61, 64.66, "do prédio, se"], [64.66, 66.46, "precisa de reforma…"], [66.77, 67.79, "Cada item soma"], [67.79, 68.29, "ou tira um"], [68.29, 69.57, "pouco do valor."], [76.5, 76.96, "E tem um"], [76.96, 77.84, "ponto que muita"], [77.84, 78.88, "gente esquece:"], [78.88, 80.88, "<em>documentação</em> em dia."], [81.19, 82.51, "Imóvel com pendência"], [82.51, 83.23, "vale menos e"], [83.23, 84.89, "demora mais pra vender."], [88.4, 89.48, "No fim, tudo"], [89.48, 90.07, "isso vira um"], [90.07, 90.98, "número com base"], [90.98, 92.34, "técnica o <em>preço</em>"], [92.34, 93.24, "<em>certo</em> pra vender"], [93.24, 94.61, "rápido, sem deixar"], [94.61, 95.91, "dinheiro na mesa."], [100.1, 101.08, "Quer saber quanto"], [101.08, 102.33, "vale o seu?"], [102.64, 103.49, "Chama a gente"], [103.49, 105.69, "no <em>@pinciaraimoveis</em>"]];
+      const caixa = document.getElementById("legendas");
+      legendas.forEach(([ini, fim, html], i) => {
+        const p = document.createElement("p");
+        p.className = "leg"; p.id = "leg" + (i + 1); p.innerHTML = html;
+        caixa.appendChild(p);
+        tl.set(p, { opacity: 1 }, ini).set(p, { opacity: 0 }, fim);
+      });
+
+      tl.set({}, {}, 110);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

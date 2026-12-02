@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      @font-face { font-family: "Calibri"; src: local("Calibri"); }
+      :root {
+        --ouro: #ffbb00;
+        --laranja: #d46e00;
+        --grafite: #333333;
+        --preto: #050505;
+        --branco: #f4f2ee;
+        --titulo: "Montserrat", sans-serif;
+        --texto: "Calibri", "Montserrat", sans-serif;
+      }
+      /* Tema: data-tema="escuro" (dinheiro: financiamento, custos, impostos) ou "claro" (imóvel: planta, área, obra). */
+      #root { --fundo: var(--preto); --tinta: var(--branco); --serie2: var(--branco); }
+      #root[data-tema="claro"] { --fundo: var(--branco); --tinta: var(--grafite); --serie2: var(--grafite); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--preto); }
+      #root { width: 100%; height: 100%; position: relative; font-family: var(--titulo); color: var(--tinta); background: var(--fundo); }
+      #palco { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      /* Texto fica entre 15% e 79% da altura: topo e rodapé são cobertos pela interface do Reels/Shorts/TikTok. */
+      .bloco { position: absolute; left: 108px; right: 108px; top: 300px; text-align: center; }
+      .titulo { font-weight: 800; font-size: 84px; line-height: 1.08; letter-spacing: -0.01em; text-transform: uppercase; text-shadow: 0 4px 24px rgba(0,0,0,.7); }
+      .titulo em { font-style: normal; color: var(--ouro); }
+      .sub { font-family: var(--texto); font-size: 44px; margin-top: 28px; color: var(--tinta); opacity: 0.9; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+      .revisao .titulo { font-size: 60px; margin-bottom: 22px; }
+      #cta { position: absolute; inset: 0; background: var(--fundo); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; }
+      #cta .titulo { font-size: 64px; }
+      #cta .contato { font-family: var(--texto); font-size: 52px; color: var(--ouro); }
+      #root[data-tema="claro"] #cta .contato { color: var(--grafite); font-weight: 700; } /* dourado sobre claro tem pouco contraste em texto pequeno */
+      /* Legendas: base em ~79% da altura, 2 a 4 palavras numa linha, no tempo de cada palavra. */
+      .etiqueta { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 880px; padding: 18px 44px; border: 3px solid var(--ouro); border-radius: 60px; background: rgba(5,5,5,.75); font-weight: 800; font-size: 72px; color: var(--ouro); white-space: nowrap; }
+      .leg { position: absolute; left: 60px; right: 60px; bottom: 400px; opacity: 0; white-space: nowrap; text-align: center; font-family: var(--titulo); font-weight: 700; font-size: 52px; line-height: 1.2; color: var(--branco); text-shadow: 0 2px 12px rgba(0,0,0,.9); }
+      .leg em { font-style: normal; color: var(--ouro); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-tema="escuro" data-composition-id="main" data-start="0" data-duration="118.51" data-width="1080" data-height="1920">
+      <canvas id="palco" width="1080" height="1920"></canvas>
+
+      <div id="t2" class="clip" data-start="9.17" data-duration="11.33" data-track-index="1" data-track-kind="graphics">
+        <div id="t2-b" class="bloco">
+          <h1 id="t2-titulo" class="titulo" style="font-size: 76px" data-var-text>Alugar ou comprar: <em>quando vale a pena</em></h1>
+        </div>
+        <div id="etiqueta" class="etiqueta" data-var-text>R$ 500 mil</div>
+      </div>
+
+      <div id="t3" class="clip" data-start="20.5" data-duration="18.31" data-track-index="1" data-track-kind="graphics">
+        <div id="t3-b" class="bloco">
+          <h2 id="t3-titulo" class="titulo" style="font-size: 64px" data-var-text>Parcela R$ 4.400 &rarr; <em>R$ 3.500 são juros</em></h2>
+          <p id="t3-nota" class="sub" style="font-size: 32px; opacity: 0.7" data-var-text>Exemplo ilustrativo.</p>
+        </div>
+      </div>
+
+      <div id="t4" class="clip" data-start="38.81" data-duration="20.47" data-track-index="1" data-track-kind="graphics">
+        <div id="t4-b" class="bloco">
+          <h2 id="t4-titulo" class="titulo" style="font-size: 64px" data-var-text>A conta certa: aluguel x <em>juros + custos</em></h2>
+          <p id="t4-nota" class="sub" style="font-size: 32px; opacity: 0.7" data-var-text>Exemplo ilustrativo.</p>
+        </div>
+      </div>
+
+      <div id="t5" class="clip" data-start="59.28" data-duration="18.36" data-track-index="1" data-track-kind="graphics">
+        <div id="t5-b" class="bloco">
+          <h2 id="t5-titulo" class="titulo" style="font-size: 68px" data-var-text>Pouco tempo? <em>Alugar</em> costuma ganhar</h2>
+        </div>
+      </div>
+
+      <div id="t6" class="clip" data-start="77.64" data-duration="16.94" data-track-index="1" data-track-kind="graphics">
+        <div id="t6-b" class="bloco">
+          <h2 id="t6-titulo" class="titulo" style="font-size: 60px" data-var-text>Muitos anos e renda estável? <em>Comprar</em> começa a valer</h2>
+        </div>
+      </div>
+
+      <div id="t7" class="clip" data-start="94.58" data-duration="11.95" data-track-index="1" data-track-kind="graphics">
+        <div id="t7-b" class="bloco">
+          <h2 id="t7-titulo" class="titulo" style="font-size: 68px" data-var-text>Não é jogar fora. <em>É fazer a conta.</em></h2>
+        </div>
+      </div>
+
+      <div id="cta" class="clip" data-start="106.54" data-duration="8.97" data-track-index="2" data-track-kind="graphics">
+        <p id="cta-titulo" class="titulo" data-var-text>Salva &#128204; &middot; Direct: <em>CONTA</em></p>
+        <p id="cta-contato" class="contato" data-var-text>@pinciaraimoveis</p>
+      </div>
+
+      <div id="legendas" class="clip" data-start="0" data-duration="118.51" data-track-index="3" data-track-kind="captions">
+        <p id="leg1" class="leg">Aluguel é dinheiro</p>
+        <p id="leg2" class="leg"><em>jogado fora</em>?</p>
+        <p id="leg3" class="leg">Olha…</p>
+        <p id="leg4" class="leg">eu escuto isso</p>
+        <p id="leg5" class="leg">quase todo dia.</p>
+        <p id="leg6" class="leg">E a resposta</p>
+        <p id="leg7" class="leg">sincera é:</p>
+        <p id="leg8" class="leg">depende.</p>
+        <p id="leg9" class="leg">Vamos fazer essa</p>
+        <p id="leg10" class="leg"><em>conta</em> juntos.</p>
+        <p id="leg11" class="leg">Pensa num apartamento</p>
+        <p id="leg12" class="leg">de <em>R$ 500 mil</em>.</p>
+        <p id="leg13" class="leg">Pra morar nele</p>
+        <p id="leg14" class="leg">de aluguel,</p>
+        <p id="leg15" class="leg">você paga mais ou</p>
+        <p id="leg16" class="leg">menos R$ 2.200 por mês.</p>
+        <p id="leg17" class="leg">Agora, se você <em>comprar</em>…</p>
+        <p id="leg18" class="leg">dando 20% de entrada</p>
+        <p id="leg19" class="leg">e financiando o resto,</p>
+        <p id="leg20" class="leg">a primeira parcela fica</p>
+        <p id="leg21" class="leg">em torno de R$ 4.400.</p>
+        <p id="leg22" class="leg">Só que repara</p>
+        <p id="leg23" class="leg">numa coisa:</p>
+        <p id="leg24" class="leg">desse valor,</p>
+        <p id="leg25" class="leg">uns R$ 3.500 são</p>
+        <p id="leg26" class="leg">só <em>juros</em>.</p>
+        <p id="leg27" class="leg">E <em>juro</em>,</p>
+        <p id="leg28" class="leg">assim como o aluguel,</p>
+        <p id="leg29" class="leg">não volta pro</p>
+        <p id="leg30" class="leg">seu bolso.</p>
+        <p id="leg31" class="leg">E não para</p>
+        <p id="leg32" class="leg">por aí.</p>
+        <p id="leg33" class="leg">Na hora de <em>comprar</em>,</p>
+        <p id="leg34" class="leg">ainda tem ITBI</p>
+        <p id="leg35" class="leg">e cartório,</p>
+        <p id="leg36" class="leg">coisa de uns <em>R$ 20 mil</em>.</p>
+        <p id="leg37" class="leg">Sem contar que os</p>
+        <p id="leg38" class="leg">R$ 100 mil da entrada deixam</p>
+        <p id="leg39" class="leg">de render numa aplicação.</p>
+        <p id="leg40" class="leg">Então a comparação</p>
+        <p id="leg41" class="leg">certa não é</p>
+        <p id="leg42" class="leg">aluguel contra parcela,</p>
+        <p id="leg43" class="leg">tá?</p>
+        <p id="leg44" class="leg">É aluguel contra <em>juros</em>,</p>
+        <p id="leg45" class="leg">taxas…</p>
+        <p id="leg46" class="leg">e o que</p>
+        <p id="leg47" class="leg">o seu dinheiro</p>
+        <p id="leg48" class="leg">deixa de ganhar.</p>
+        <p id="leg49" class="leg">E aí,</p>
+        <p id="leg50" class="leg">o que pesa</p>
+        <p id="leg51" class="leg">mesmo nessa decisão</p>
+        <p id="leg52" class="leg">é o <em>tempo</em>.</p>
+        <p id="leg53" class="leg">Se existe chance de</p>
+        <p id="leg54" class="leg">você mudar de cidade,</p>
+        <p id="leg55" class="leg">de emprego,</p>
+        <p id="leg56" class="leg">ou de a família</p>
+        <p id="leg57" class="leg">crescer nos próximos anos,</p>
+        <p id="leg58" class="leg"><em>alugar</em> costuma sair</p>
+        <p id="leg59" class="leg">mais barato.</p>
+        <p id="leg60" class="leg">E ainda te</p>
+        <p id="leg61" class="leg">deixa livre.</p>
+        <p id="leg62" class="leg">Os custos da compra</p>
+        <p id="leg63" class="leg">simplesmente não têm <em>tempo</em></p>
+        <p id="leg64" class="leg">de se pagar.</p>
+        <p id="leg65" class="leg">Agora,</p>
+        <p id="leg66" class="leg">se a ideia é</p>
+        <p id="leg67" class="leg">ficar muitos anos,</p>
+        <p id="leg68" class="leg">se a sua</p>
+        <p id="leg69" class="leg">renda é estável,</p>
+        <p id="leg70" class="leg">e você consegue dar</p>
+        <p id="leg71" class="leg">a entrada sem</p>
+        <p id="leg72" class="leg">zerar a reserva…</p>
+        <p id="leg73" class="leg">aí sim,</p>
+        <p id="leg74" class="leg">a compra começa</p>
+        <p id="leg75" class="leg">a fazer sentido.</p>
+        <p id="leg76" class="leg">A parcela vai</p>
+        <p id="leg77" class="leg">ficando mais leve</p>
+        <p id="leg78" class="leg">com o <em>tempo</em>,</p>
+        <p id="leg79" class="leg">o imóvel é seu,</p>
+        <p id="leg80" class="leg">e você reforma do</p>
+        <p id="leg81" class="leg">jeito que quiser.</p>
+        <p id="leg82" class="leg">Então não,</p>
+        <p id="leg83" class="leg">aluguel não é</p>
+        <p id="leg84" class="leg">dinheiro <em>jogado fora</em>.</p>
+        <p id="leg85" class="leg">Mas <em>comprar</em> também</p>
+        <p id="leg86" class="leg">nem sempre é</p>
+        <p id="leg87" class="leg">o melhor negócio.</p>
+        <p id="leg88" class="leg">O segredo é fazer</p>
+        <p id="leg89" class="leg">a <em>conta</em> com o</p>
+        <p id="leg90" class="leg">seu prazo e</p>
+        <p id="leg91" class="leg">a sua renda,</p>
+        <p id="leg92" class="leg">antes de decidir.</p>
+        <p id="leg93" class="leg">Salva esse vídeo pra</p>
+        <p id="leg94" class="leg">fazer essa <em>conta</em></p>
+        <p id="leg95" class="leg">com calma depois.</p>
+        <p id="leg96" class="leg">E se quiser</p>
+        <p id="leg97" class="leg">ajuda pra comparar</p>
+        <p id="leg98" class="leg">o seu caso,</p>
+        <p id="leg99" class="leg">me chama no direct</p>
+        <p id="leg100" class="leg">com a palavra <em>CONTA</em>.</p>
+      </div>
+
+      <audio id="voz-b1" src="assets/voz/b1.mp3" data-start="0.0" data-duration="9.17" data-track-index="4"></audio>
+      <audio id="voz-b2" src="assets/voz/b2.mp3" data-start="9.17" data-duration="11.33" data-track-index="4"></audio>
+      <audio id="voz-b3" src="assets/voz/b3.mp3" data-start="20.5" data-duration="18.31" data-track-index="4"></audio>
+      <audio id="voz-b4" src="assets/voz/b4.mp3" data-start="38.81" data-duration="20.47" data-track-index="4"></audio>
+      <audio id="voz-b5" src="assets/voz/b5.mp3" data-start="59.28" data-duration="18.36" data-track-index="4"></audio>
+      <audio id="voz-b6" src="assets/voz/b6.mp3" data-start="77.64" data-duration="16.94" data-track-index="4"></audio>
+      <audio id="voz-b7" src="assets/voz/b7.mp3" data-start="94.58" data-duration="11.95" data-track-index="4"></audio>
+      <audio id="voz-b8" src="assets/voz/b8.mp3" data-start="106.54" data-duration="8.98" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Títulos entram pela direita e saem pela esquerda, no mesmo lugar.
+      const entra = (sel, t) => tl.from(sel, { x: 1080, opacity: 0, duration: 0.6, ease: "power3.out" }, t);
+      const sai = (sel, t) => tl.to(sel, { x: -1080, opacity: 0, duration: 0.4, ease: "power2.in" }, t);
+      entra("#t2-b", 9.47); sai("#t2-b", 20.05);
+      tl.from("#etiqueta", { y: 120, opacity: 0, duration: 0.8, ease: "power3.out" }, 13.15);
+      tl.to("#etiqueta", { y: 420, scale: 0.6, opacity: 0, duration: 0.6, ease: "power2.in" }, 19.90); // desce e "vira" a 1ª barra
+      entra("#t3-b", 29.64); sai("#t3-b", 38.36);
+      entra("#t4-b", 50.39); sai("#t4-b", 58.83);
+      entra("#t5-b", 68.38); sai("#t5-b", 77.19);
+      entra("#t6-b", 85.33); sai("#t6-b", 94.13);
+      entra("#t7-b", 101.48); sai("#t7-b", 106.08);
+      tl.from(["#cta-titulo", "#cta-contato"], { y: 24, opacity: 0, duration: 0.5, stagger: 0.15, ease: "power3.out" }, 106.64);
+      tl.set("#leg1", { opacity: 1 }, 0.10).set("#leg1", { opacity: 0 }, 1.07);
+      tl.set("#leg2", { opacity: 1 }, 1.07).set("#leg2", { opacity: 0 }, 2.08);
+      tl.set("#leg3", { opacity: 1 }, 2.65).set("#leg3", { opacity: 0 }, 3.19);
+      tl.set("#leg4", { opacity: 1 }, 3.19).set("#leg4", { opacity: 0 }, 4.02);
+      tl.set("#leg5", { opacity: 1 }, 4.02).set("#leg5", { opacity: 0 }, 5.30);
+      tl.set("#leg6", { opacity: 1 }, 5.87).set("#leg6", { opacity: 0 }, 6.63);
+      tl.set("#leg7", { opacity: 1 }, 6.63).set("#leg7", { opacity: 0 }, 7.77);
+      tl.set("#leg8", { opacity: 1 }, 7.77).set("#leg8", { opacity: 0 }, 8.58);
+      tl.set("#leg9", { opacity: 1 }, 9.27).set("#leg9", { opacity: 0 }, 10.15);
+      tl.set("#leg10", { opacity: 1 }, 10.15).set("#leg10", { opacity: 0 }, 11.28);
+      tl.set("#leg11", { opacity: 1 }, 11.85).set("#leg11", { opacity: 0 }, 13.04);
+      tl.set("#leg12", { opacity: 1 }, 13.04).set("#leg12", { opacity: 0 }, 14.75);
+      tl.set("#leg13", { opacity: 1 }, 15.32).set("#leg13", { opacity: 0 }, 16.16);
+      tl.set("#leg14", { opacity: 1 }, 16.16).set("#leg14", { opacity: 0 }, 16.91);
+      tl.set("#leg15", { opacity: 1 }, 16.91).set("#leg15", { opacity: 0 }, 17.86);
+      tl.set("#leg16", { opacity: 1 }, 17.86).set("#leg16", { opacity: 0 }, 19.92);
+      tl.set("#leg17", { opacity: 1 }, 20.60).set("#leg17", { opacity: 0 }, 22.48);
+      tl.set("#leg18", { opacity: 1 }, 22.48).set("#leg18", { opacity: 0 }, 24.05);
+      tl.set("#leg19", { opacity: 1 }, 24.05).set("#leg19", { opacity: 0 }, 25.35);
+      tl.set("#leg20", { opacity: 1 }, 25.35).set("#leg20", { opacity: 0 }, 26.48);
+      tl.set("#leg21", { opacity: 1 }, 26.48).set("#leg21", { opacity: 0 }, 28.67);
+      tl.set("#leg22", { opacity: 1 }, 29.24).set("#leg22", { opacity: 0 }, 29.95);
+      tl.set("#leg23", { opacity: 1 }, 29.95).set("#leg23", { opacity: 0 }, 30.74);
+      tl.set("#leg24", { opacity: 1 }, 30.74).set("#leg24", { opacity: 0 }, 31.76);
+      tl.set("#leg25", { opacity: 1 }, 31.76).set("#leg25", { opacity: 0 }, 33.23);
+      tl.set("#leg26", { opacity: 1 }, 33.23).set("#leg26", { opacity: 0 }, 34.21);
+      tl.set("#leg27", { opacity: 1 }, 34.78).set("#leg27", { opacity: 0 }, 35.46);
+      tl.set("#leg28", { opacity: 1 }, 35.46).set("#leg28", { opacity: 0 }, 36.68);
+      tl.set("#leg29", { opacity: 1 }, 36.68).set("#leg29", { opacity: 0 }, 37.39);
+      tl.set("#leg30", { opacity: 1 }, 37.39).set("#leg30", { opacity: 0 }, 38.24);
+      tl.set("#leg31", { opacity: 1 }, 38.91).set("#leg31", { opacity: 0 }, 39.53);
+      tl.set("#leg32", { opacity: 1 }, 39.53).set("#leg32", { opacity: 0 }, 40.22);
+      tl.set("#leg33", { opacity: 1 }, 40.79).set("#leg33", { opacity: 0 }, 42.07);
+      tl.set("#leg34", { opacity: 1 }, 42.07).set("#leg34", { opacity: 0 }, 42.68);
+      tl.set("#leg35", { opacity: 1 }, 42.68).set("#leg35", { opacity: 0 }, 43.49);
+      tl.set("#leg36", { opacity: 1 }, 43.49).set("#leg36", { opacity: 0 }, 45.41);
+      tl.set("#leg37", { opacity: 1 }, 45.98).set("#leg37", { opacity: 0 }, 46.91);
+      tl.set("#leg38", { opacity: 1 }, 46.91).set("#leg38", { opacity: 0 }, 48.08);
+      tl.set("#leg39", { opacity: 1 }, 48.08).set("#leg39", { opacity: 0 }, 49.63);
+      tl.set("#leg40", { opacity: 1 }, 50.20).set("#leg40", { opacity: 0 }, 51.31);
+      tl.set("#leg41", { opacity: 1 }, 51.31).set("#leg41", { opacity: 0 }, 52.02);
+      tl.set("#leg42", { opacity: 1 }, 52.02).set("#leg42", { opacity: 0 }, 53.39);
+      tl.set("#leg43", { opacity: 1 }, 53.39).set("#leg43", { opacity: 0 }, 53.88);
+      tl.set("#leg44", { opacity: 1 }, 54.45).set("#leg44", { opacity: 0 }, 55.96);
+      tl.set("#leg45", { opacity: 1 }, 55.96).set("#leg45", { opacity: 0 }, 56.77);
+      tl.set("#leg46", { opacity: 1 }, 56.77).set("#leg46", { opacity: 0 }, 57.01);
+      tl.set("#leg47", { opacity: 1 }, 57.01).set("#leg47", { opacity: 0 }, 57.67);
+      tl.set("#leg48", { opacity: 1 }, 57.67).set("#leg48", { opacity: 0 }, 58.69);
+      tl.set("#leg49", { opacity: 1 }, 59.38).set("#leg49", { opacity: 0 }, 60.07);
+      tl.set("#leg50", { opacity: 1 }, 60.07).set("#leg50", { opacity: 0 }, 60.64);
+      tl.set("#leg51", { opacity: 1 }, 60.64).set("#leg51", { opacity: 0 }, 61.78);
+      tl.set("#leg52", { opacity: 1 }, 61.78).set("#leg52", { opacity: 0 }, 62.59);
+      tl.set("#leg53", { opacity: 1 }, 63.16).set("#leg53", { opacity: 0 }, 64.26);
+      tl.set("#leg54", { opacity: 1 }, 64.26).set("#leg54", { opacity: 0 }, 65.61);
+      tl.set("#leg55", { opacity: 1 }, 65.61).set("#leg55", { opacity: 0 }, 66.41);
+      tl.set("#leg56", { opacity: 1 }, 66.41).set("#leg56", { opacity: 0 }, 67.05);
+      tl.set("#leg57", { opacity: 1 }, 67.05).set("#leg57", { opacity: 0 }, 68.68);
+      tl.set("#leg58", { opacity: 1 }, 68.68).set("#leg58", { opacity: 0 }, 69.90);
+      tl.set("#leg59", { opacity: 1 }, 69.90).set("#leg59", { opacity: 0 }, 70.89);
+      tl.set("#leg60", { opacity: 1 }, 71.46).set("#leg60", { opacity: 0 }, 72.14);
+      tl.set("#leg61", { opacity: 1 }, 72.14).set("#leg61", { opacity: 0 }, 73.10);
+      tl.set("#leg62", { opacity: 1 }, 73.67).set("#leg62", { opacity: 0 }, 74.79);
+      tl.set("#leg63", { opacity: 1 }, 74.79).set("#leg63", { opacity: 0 }, 76.24);
+      tl.set("#leg64", { opacity: 1 }, 76.24).set("#leg64", { opacity: 0 }, 77.05);
+      tl.set("#leg65", { opacity: 1 }, 77.74).set("#leg65", { opacity: 0 }, 78.49);
+      tl.set("#leg66", { opacity: 1 }, 78.49).set("#leg66", { opacity: 0 }, 79.06);
+      tl.set("#leg67", { opacity: 1 }, 79.06).set("#leg67", { opacity: 0 }, 80.44);
+      tl.set("#leg68", { opacity: 1 }, 80.44).set("#leg68", { opacity: 0 }, 80.88);
+      tl.set("#leg69", { opacity: 1 }, 80.88).set("#leg69", { opacity: 0 }, 82.02);
+      tl.set("#leg70", { opacity: 1 }, 82.02).set("#leg70", { opacity: 0 }, 82.99);
+      tl.set("#leg71", { opacity: 1 }, 82.99).set("#leg71", { opacity: 0 }, 83.67);
+      tl.set("#leg72", { opacity: 1 }, 83.67).set("#leg72", { opacity: 0 }, 84.76);
+      tl.set("#leg73", { opacity: 1 }, 84.76).set("#leg73", { opacity: 0 }, 85.56);
+      tl.set("#leg74", { opacity: 1 }, 85.56).set("#leg74", { opacity: 0 }, 86.39);
+      tl.set("#leg75", { opacity: 1 }, 86.39).set("#leg75", { opacity: 0 }, 87.53);
+      tl.set("#leg76", { opacity: 1 }, 88.10).set("#leg76", { opacity: 0 }, 88.84);
+      tl.set("#leg77", { opacity: 1 }, 88.84).set("#leg77", { opacity: 0 }, 89.78);
+      tl.set("#leg78", { opacity: 1 }, 89.78).set("#leg78", { opacity: 0 }, 90.69);
+      tl.set("#leg79", { opacity: 1 }, 90.69).set("#leg79", { opacity: 0 }, 91.97);
+      tl.set("#leg80", { opacity: 1 }, 91.97).set("#leg80", { opacity: 0 }, 92.94);
+      tl.set("#leg81", { opacity: 1 }, 92.94).set("#leg81", { opacity: 0 }, 94.01);
+      tl.set("#leg82", { opacity: 1 }, 94.68).set("#leg82", { opacity: 0 }, 95.58);
+      tl.set("#leg83", { opacity: 1 }, 95.58).set("#leg83", { opacity: 0 }, 96.24);
+      tl.set("#leg84", { opacity: 1 }, 96.24).set("#leg84", { opacity: 0 }, 97.65);
+      tl.set("#leg85", { opacity: 1 }, 98.22).set("#leg85", { opacity: 0 }, 99.25);
+      tl.set("#leg86", { opacity: 1 }, 99.25).set("#leg86", { opacity: 0 }, 99.96);
+      tl.set("#leg87", { opacity: 1 }, 99.96).set("#leg87", { opacity: 0 }, 101.09);
+      tl.set("#leg88", { opacity: 1 }, 101.66).set("#leg88", { opacity: 0 }, 102.61);
+      tl.set("#leg89", { opacity: 1 }, 102.61).set("#leg89", { opacity: 0 }, 103.22);
+      tl.set("#leg90", { opacity: 1 }, 103.22).set("#leg90", { opacity: 0 }, 103.90);
+      tl.set("#leg91", { opacity: 1 }, 103.90).set("#leg91", { opacity: 0 }, 104.77);
+      tl.set("#leg92", { opacity: 1 }, 104.77).set("#leg92", { opacity: 0 }, 105.96);
+      tl.set("#leg93", { opacity: 1 }, 106.64).set("#leg93", { opacity: 0 }, 107.64);
+      tl.set("#leg94", { opacity: 1 }, 107.64).set("#leg94", { opacity: 0 }, 108.48);
+      tl.set("#leg95", { opacity: 1 }, 108.48).set("#leg95", { opacity: 0 }, 109.74);
+      tl.set("#leg96", { opacity: 1 }, 110.31).set("#leg96", { opacity: 0 }, 110.90);
+      tl.set("#leg97", { opacity: 1 }, 110.90).set("#leg97", { opacity: 0 }, 111.83);
+      tl.set("#leg98", { opacity: 1 }, 111.83).set("#leg98", { opacity: 0 }, 112.67);
+      tl.set("#leg99", { opacity: 1 }, 112.67).set("#leg99", { opacity: 0 }, 113.71);
+      tl.set("#leg100", { opacity: 1 }, 113.71).set("#leg100", { opacity: 0 }, 114.94);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { iniciar, trilha, curva } from "./assets/pinciara3d.js";
+
+      const tema = document.getElementById("root").dataset.tema;
+      // Gerado por gerar_html.py a partir dos tempos da voz. Uma câmera só, sempre para a frente / para a direita.
+      // Exemplo ilustrativo: R$ 500 mil, 20% de entrada, SAC 35 anos ~11% a.a., ITBI + cartório ~4%. Conferir antes de publicar.
+      const plano = [
+        // 1–2: prédio já montado, câmera avança devagar até a fachada (a etiqueta R$ 500 mil sobe em HTML)
+        { cena: "casa", inicio: 0, dur: 20.5, montada: true,
+          cam: trilha([[0, [-1.5, 6, 21], [0, 4, 0]], [20.5, [0, 2.4, 10], [0, 1.8, 0]]]) },
+        // 3–4: as contas, da esquerda para a direita; a parcela se divide em amortização + juros; no fim recua e vê tudo
+        { cena: "conta", inicio: 20.5, dur: 38.78, itens: [
+            { nome: "Aluguel/mês", texto: "R$ 2.200", h: 2.2, x: 0, entra: 0 },
+            { nome: "Parcela/mês", texto: "R$ 4.400", x: 2.4, entra: 5.28, divide: 12.58,
+              partes: [{ texto: "Amortização R$ 900", h: 0.9, material: "ouro" }, { texto: "Juros R$ 3.500", h: 3.5, material: "grafite" }] },
+            { nome: "ITBI + cartório", texto: "R$ 20 mil", h: 4.2, x: 4.8, material: "marmoreClaro", entra: 22.04 },
+            { nome: "Entrada parada", texto: "R$ 100 mil", h: 5.6, x: 7.2, material: "marmoreClaro", entra: 26.41 },
+          ],
+          cam: trilha([
+            [0, [-1.5, 4.2, 13], [0, 0.9, 0]], [2.5, [0, 3.6, 12], [0, 1, 0]],
+            [4.98, [0.3, 3.6, 12], [0.3, 1, 0]], [7.08, [2.4, 4, 13], [2.4, 1.6, 0]],
+            [12.58, [2.4, 4, 13], [2.4, 1.6, 0]], [14.58, [2.8, 4.2, 11.5], [2.4, 3.2, 0]],
+            [21.74, [2.9, 4.2, 11.3], [2.4, 3.2, 0]], [23.84, [4.8, 4, 13], [4.8, 1.7, 0]],
+            [26.11, [5, 4, 13], [4.8, 1.7, 0]], [28.21, [7.2, 4.4, 15], [7.2, 2.2, 0]],
+            [29.69, [7.3, 4.4, 14.8], [7.2, 2.2, 0]], [32.69, [3.6, 6, 25.5], [3.6, 3.6, 0]],
+            [38.78, [3.9, 5.8, 25], [3.6, 3.6, 0]] ]) },
+        // 5–6a: linha do tempo; para em 3 anos no "alugar", passa devagar pelo 5 (virada), chega a 20 no "compra"
+        { cena: "linhaDoTempo", inicio: 59.28, dur: 28.65,
+          marcos: ["1 ano: alugar", "3 anos: alugar", "5 anos", "10 anos: comprar", "20 anos: comprar"],
+          progresso: curva([[0, 0], [9.4, 0.25], [18.36, 0.5], [27.85, 1]]) },
+        // 6b: o último marco abre na casa por dentro, câmera andando pelo ambiente
+        { cena: "casa", inicio: 87.93, dur: 6.65, montada: true,
+          cam: trilha([[0, [1.5, 1.4, 1.3], [-2, 1.2, -1.6]], [6.65, [-1.1, 1.5, 1.3], [1.6, 1.2, -1.6]]]) },
+        // 7 (e por baixo do CTA): corta para a porta, por fora, e recua até ver o prédio inteiro, fechando o círculo com a abertura
+        { cena: "casa", inicio: 94.58, dur: 20.93, montada: true,
+          cam: trilha([[0, [0, 2.4, 9], [0, 1.8, 0]], [10, [-4.5, 6, 20.5], [0, 4, 0]]]) },
+        // assinatura
+        { cena: "vinheta", inicio: 115.51, dur: 3 },
+      ];
+      iniciar(document.getElementById("palco"), plano.map((p) => ({ tema, ...p })));
+    </script>
+  </body>
+</html>
