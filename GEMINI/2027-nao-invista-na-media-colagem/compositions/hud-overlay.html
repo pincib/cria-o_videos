@@ -1,0 +1,161 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      font-family: "Montserrat", "Inter", sans-serif;
+      pointer-events: none;
+    }
+
+    /* Discreet Monogram "P" Watermark (opacity 0.30 during video, hidden in outro) */
+    .watermark-p {
+      position: absolute;
+      left: 64px;
+      top: 245px;
+      width: 48px;
+      height: 48px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(255, 187, 0, 0.45);
+      background: rgba(18, 18, 18, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.30;
+    }
+
+    .watermark-p span {
+      font-size: 27px;
+      font-weight: 900;
+      color: #ffbb00;
+      line-height: 1;
+    }
+
+    /* Upper Graphite Cardboard Tag HUD pinned with thin gold foil strip */
+    .hud-slot {
+      position: absolute;
+      left: 128px;
+      top: 245px;
+      width: 792px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hud-tag {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(145deg, #3a3a3a 0%, #262626 100%);
+      color: #f5f5f5;
+      padding: 11px 22px 11px 20px;
+      border-radius: 3px;
+      border-left: 6px solid #ffbb00;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 2px solid #161616;
+      box-shadow:
+        6px 10px 22px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+
+    /* Thin gold washi-tape strip holding the cardboard label */
+    .hud-tag::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      right: 18px;
+      width: 34px;
+      height: 10px;
+      background: linear-gradient(90deg, rgba(255, 187, 0, 0.85), rgba(212, 110, 0, 0.92));
+      transform: rotate(-3deg);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .hud-tag .gold {
+      color: #ffbb00;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hud-overlay" data-width="1080" data-height="1920">
+    <!-- Subtle Monogram "P" Watermark (0..129.35, hidden in final 3s outro) -->
+    <div id="wm-clip" class="clip" data-start="0" data-duration="129.4" data-track-index="0" data-layout-allow-safe-zone>
+      <div id="wm-in" class="watermark-p"><span>P</span></div>
+    </div>
+
+    <!-- Block 2 HUD (Block 1 Hook has NO HUD for full impact) -->
+    <div id="hud-b2" class="clip hud-slot" data-start="11.13" data-duration="16.25" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b2-in" class="hud-tag">O INSTINTO DA <span class="gold">MANCHETE</span></div>
+    </div>
+
+    <!-- Block 3 HUD -->
+    <div id="hud-b3" class="clip hud-slot" data-start="27.68" data-duration="24.70" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b3-in" class="hud-tag"><span class="gold">SÃO PAULO</span> · MESMOS JUROS</div>
+    </div>
+
+    <!-- Block 4 HUD -->
+    <div id="hud-b4" class="clip hud-slot" data-start="52.68" data-duration="8.50" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b4-in" class="hud-tag">MÉDIA × <span class="gold">ENDEREÇO</span></div>
+    </div>
+
+    <!-- Block 5 HUD -->
+    <div id="hud-b5" class="clip hud-slot" data-start="61.48" data-duration="15.25" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b5-in" class="hud-tag"><span class="gold">NITERÓI</span> · CENTRO HOJE</div>
+    </div>
+
+    <!-- Block 6 HUD -->
+    <div id="hud-b6" class="clip hud-slot" data-start="77.02" data-duration="23.95" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b6-in" class="hud-tag">CENTRO · <span class="gold">NOVO CICLO</span></div>
+    </div>
+
+    <!-- Block 7 HUD -->
+    <div id="hud-b7" class="clip hud-slot" data-start="101.26" data-duration="17.78" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b7-in" class="hud-tag"><span class="gold">2027</span> · ESCOLHA ESTRATÉGICA</div>
+    </div>
+
+    <!-- Block 8 HUD (no logo) -->
+    <div id="hud-b8" class="clip hud-slot" data-start="119.32" data-duration="9.95" data-track-index="1" data-layout-allow-safe-zone>
+      <div id="hud-b8-in" class="hud-tag">DIRECT · <span class="gold">2027</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const slots = [
+      ["#hud-b2-in", 11.13, 16.25],
+      ["#hud-b3-in", 27.68, 24.70],
+      ["#hud-b4-in", 52.68, 8.50],
+      ["#hud-b5-in", 61.48, 15.25],
+      ["#hud-b6-in", 77.02, 23.95],
+      ["#hud-b7-in", 101.26, 17.78],
+      ["#hud-b8-in", 119.32, 9.95],
+    ];
+
+    for (const [sel, start, dur] of slots) {
+      tl.fromTo(
+        sel,
+        { opacity: 0, y: -12, rotation: -1.5 },
+        { opacity: 1, y: 0, rotation: 0, duration: 0.30, ease: "power3.out" },
+        start
+      );
+      tl.fromTo(
+        sel,
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -8, duration: 0.24, ease: "power2.in", immediateRender: false },
+        start + dur - 0.26
+      );
+    }
+
+    tl.fromTo("#wm-in", { opacity: 0.30 }, { opacity: 0, duration: 0.25, immediateRender: false }, 129.10);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hud-overlay"] = tl;
+  </script>
+</template>

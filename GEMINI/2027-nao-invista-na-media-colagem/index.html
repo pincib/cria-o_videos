@@ -1,0 +1,161 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"gold","type":"color","label":"Dourado Pinciara","default":"#FFBB00"},
+    {"id":"amber","type":"color","label":"Âmbar Metálico","default":"#D46E00"},
+    {"id":"mat","type":"color","label":"Mesa de Corte Escura","default":"#050505"},
+    {"id":"ctaKeyword","type":"string","label":"Palavra-chave Direct","default":"2027"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Pinciara — 2027: Não Invista na Média (Colagem Papel & Papelão 2.5D)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --gold: #ffbb00;
+        --amber: #d46e00;
+        --mat: #050505;
+        --graphite: #333333;
+        --newsprint: #efece4;
+        --kraft: #b89b78;
+        --kraft-dark: #8c7254;
+        --font-display: "Montserrat", sans-serif;
+        --font-body: "Inter", "Montserrat", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--mat);
+        font-family: var(--font-body);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #bg-fill {
+        position: absolute;
+        inset: 0;
+        background: var(--mat);
+        z-index: 0;
+      }
+      #collage-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      #hud-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+      #captions {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="132.5"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="bg-fill" data-layout-ignore></div>
+
+      <div
+        id="collage-stage"
+        class="clip"
+        data-composition-id="collage-stage"
+        data-composition-src="compositions/collage-stage.html"
+        data-start="0"
+        data-duration="132.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="hud-overlay"
+        class="clip"
+        data-composition-id="hud-overlay"
+        data-composition-src="compositions/hud-overlay.html"
+        data-start="0"
+        data-duration="132.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="129.5"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <audio
+        id="narration"
+        class="clip"
+        src="assets/narration.mp3"
+        data-start="0"
+        data-duration="129.496"
+        data-track-index="3"
+        data-volume="1"
+      ></audio>
+
+      <audio
+        id="music-bed"
+        class="clip"
+        src="assets/music_bed.mp3"
+        data-start="0"
+        data-duration="132.5"
+        data-track-index="4"
+        data-volume="0.22"
+      ></audio>
+
+      <audio
+        id="sfx-collage"
+        class="clip"
+        src="assets/sfx_collage.mp3"
+        data-start="0"
+        data-duration="132.5"
+        data-track-index="5"
+        data-volume="0.54"
+      ></audio>
+    </div>
+
+    <script>
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 132.5 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = mainTl;
+      mainTl.seek(0);
+    </script>
+  </body>
+</html>

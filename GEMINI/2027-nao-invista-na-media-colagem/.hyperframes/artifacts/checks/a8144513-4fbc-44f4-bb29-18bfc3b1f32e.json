@@ -1,0 +1,869 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 395 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 92 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#s7-sheen\" uses motion that snaps to integer device pixels: left. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#s7-sheen",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\compositions\\collage-stage.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace left with the transform equivalent (x), e.g. tl.fromTo(\"#s7-sheen\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#s9-sheen\" uses motion that snaps to integer device pixels: left. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#s9-sheen",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\compositions\\collage-stage.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace left with the transform equivalent (x), e.g. tl.fromTo(\"#s9-sheen\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 829 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\compositions\\collage-stage.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\compositions\\hud-overlay.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 66.25,
+        "selector": "div.niteroi-board > svg:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 83,
+          "top": 438,
+          "right": 923,
+          "bottom": 1198,
+          "width": 840,
+          "height": 760
+        },
+        "containerSelector": "div.niteroi-board",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 80,
+          "top": 435,
+          "right": 920,
+          "bottom": 1195,
+          "width": 840,
+          "height": 760
+        },
+        "overflow": {
+          "right": 3,
+          "bottom": 3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 83,
+          "y": 438,
+          "width": 840,
+          "height": 760
+        },
+        "firstSeen": 66.25,
+        "lastSeen": 95.694,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          66.25,
+          80.972,
+          95.694
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 66.25,
+        "selector": "#nit-dial-wheel",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 763,
+          "top": 464,
+          "right": 887,
+          "bottom": 712,
+          "width": 124,
+          "height": 248
+        },
+        "containerSelector": "#nit-dial",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 759,
+          "top": 460,
+          "right": 891,
+          "bottom": 592,
+          "width": 132,
+          "height": 132
+        },
+        "overflow": {
+          "bottom": 120
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 763,
+          "y": 464,
+          "width": 124,
+          "height": 248
+        },
+        "firstSeen": 66.25,
+        "lastSeen": 95.694,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          66.25,
+          80.972,
+          95.694
+        ]
+      },
+      {
+        "selector": "#s2-h1 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 114.32,
+          "y": 447.59,
+          "width": 413.06,
+          "height": 54.74
+        },
+        "time": 22.083,
+        "rect": {
+          "left": 114.32,
+          "top": 447.59,
+          "right": 527.38,
+          "bottom": 502.33,
+          "width": 413.06,
+          "height": 54.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "JUROS MANTIDOS EM 13%",
+        "message": "<span> \"JUROS MANTIDOS EM 13%\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.083,
+        "lastSeen": 22.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "selector": "div.gauge-top > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 587.86,
+          "y": 905.97,
+          "width": 213.93,
+          "height": 19.3
+        },
+        "time": 22.083,
+        "rect": {
+          "left": 587.86,
+          "top": 905.97,
+          "right": 801.79,
+          "bottom": 925.27,
+          "width": 213.93,
+          "height": 19.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0,0% · CONGELADO",
+        "message": "<span> \"0,0% · CONGELADO\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.083,
+        "lastSeen": 22.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "selector": "div.gauge-ticks > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 763.65,
+          "y": 993.76,
+          "width": 38.14,
+          "height": 17.36
+        },
+        "time": 22.083,
+        "rect": {
+          "left": 763.65,
+          "top": 993.76,
+          "right": 801.79,
+          "bottom": 1011.12,
+          "width": 38.14,
+          "height": 17.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ALTA",
+        "message": "<span> \"ALTA\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.083,
+        "lastSeen": 22.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "selector": "#sp-st4",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 544.22,
+          "y": 1116.15,
+          "width": 295.36,
+          "height": 25.65
+        },
+        "time": 51.528,
+        "rect": {
+          "left": 544.22,
+          "top": 1116.15,
+          "right": 839.58,
+          "bottom": 1141.8,
+          "width": 295.36,
+          "height": 25.65
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "RESULTADOS OPOSTOS",
+        "message": "<div> \"RESULTADOS OPOSTOS\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 51.528,
+        "lastSeen": 51.528,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          51.528
+        ]
+      },
+      {
+        "selector": "#nit-stat-2x > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 510.39,
+          "y": 1080,
+          "width": 359.61,
+          "height": 49
+        },
+        "time": 95.694,
+        "rect": {
+          "left": 510.39,
+          "top": 1080,
+          "right": 870,
+          "bottom": 1129,
+          "width": 359.61,
+          "height": 49
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2×+ MORADORES",
+        "message": "<div> \"2×+ MORADORES\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 95.694,
+        "lastSeen": 95.694,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          95.694
+        ]
+      },
+      {
+        "selector": "#s7-media > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 115.07,
+          "y": 505.61,
+          "width": 143,
+          "height": 25.88
+        },
+        "time": 110.417,
+        "rect": {
+          "left": 115.07,
+          "top": 505.61,
+          "right": 258.07,
+          "bottom": 531.49,
+          "width": 143,
+          "height": 25.88
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MANCHETE 2027",
+        "message": "<div> \"MANCHETE 2027\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 110.417,
+        "lastSeen": 110.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          110.417
+        ]
+      },
+      {
+        "selector": "#s7-media > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 118,
+          "y": 547.58,
+          "width": 144.71,
+          "height": 64.72
+        },
+        "time": 110.417,
+        "rect": {
+          "left": 118,
+          "top": 547.58,
+          "right": 262.71,
+          "bottom": 612.3,
+          "width": 144.71,
+          "height": 64.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MÉDIA",
+        "message": "<div> \"MÉDIA\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 110.417,
+        "lastSeen": 110.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          110.417
+        ]
+      }
+    ],
+    "duration": 132.5,
+    "samples": [
+      7.361,
+      22.083,
+      36.806,
+      51.528,
+      66.25,
+      80.972,
+      95.694,
+      110.417,
+      125.139
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 9,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 2.95:1; WCAG AA requires 4.5:1.",
+        "text": "BAÍA DE GUANABARA",
+        "fg": "rgb(111,122,138)",
+        "bg": "rgb(50,50,50)",
+        "ratio": 2.95,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(145,154,166)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(3) > div > div:nth-of-type(5) > div > div > svg > text",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 125,
+          "y": 1121,
+          "width": 256.171875,
+          "height": 19
+        },
+        "time": 95.694,
+        "times": [
+          66.25,
+          95.694
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      7.361,
+      36.806,
+      66.25,
+      95.694,
+      125.139
+    ],
+    "checked": 35,
+    "passed": 33
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 21 text elements stay under it for 0.5 s or more, the smallest \"CENÁRIO PROJETADO\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CENÁRIO PROJETADO",
+        "selector": "div.stamp-2027-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/collage-stage.html",
+        "bbox": {
+          "x": 393.76,
+          "y": 393.81,
+          "width": 212.48,
+          "height": 16.47
+        },
+        "time": 0,
+        "times": [
+          0,
+          22.12,
+          22.12,
+          22.12,
+          22.12,
+          22.12,
+          38.268,
+          41.365,
+          45.346,
+          47.116,
+          48.443,
+          50.213,
+          61.494,
+          65.476,
+          69.679,
+          79.854,
+          85.163,
+          93.79,
+          101.753,
+          120.334,
+          130.067
+        ],
+        "fontPx": 11.78,
+        "floorPx": 28,
+        "seconds": 11.06,
+        "elements": [
+          {
+            "selector": "div.stamp-2027-sub",
+            "text": "CENÁRIO PROJETADO",
+            "fontPx": 11.78,
+            "time": 0,
+            "seconds": 11.06
+          },
+          {
+            "selector": "div.wax-seal-sub",
+            "text": "NITERÓI",
+            "fontPx": 12.6,
+            "time": 120.334,
+            "seconds": 12.166
+          },
+          {
+            "selector": "#nit-stat-35 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "LANÇAMENTOS 2025",
+            "fontPx": 13.52,
+            "time": 79.854,
+            "seconds": 21.456
+          },
+          {
+            "selector": "#nit-stat-2x > div:nth-of-type(2)",
+            "text": "META DO PLANO URBANO",
+            "fontPx": 13.52,
+            "time": 85.163,
+            "seconds": 16.147
+          },
+          {
+            "selector": "div.gauge-ticks > span:nth-of-type(1)",
+            "text": "QUEDA",
+            "fontPx": 13.86,
+            "time": 22.12,
+            "seconds": 5.309
+          },
+          {
+            "selector": "div.gauge-ticks > span:nth-of-type(2)",
+            "text": "ESTAGNADO",
+            "fontPx": 13.86,
+            "time": 22.12,
+            "seconds": 5.309
+          },
+          {
+            "selector": "div.gauge-ticks > span:nth-of-type(3)",
+            "text": "ALTA",
+            "fontPx": 13.86,
+            "time": 22.12,
+            "seconds": 5.309
+          },
+          {
+            "selector": "div.niteroi-board > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "BAÍA DE GUANABARA",
+            "fontPx": 14.08,
+            "time": 61.494,
+            "seconds": 39.816
+          },
+          {
+            "selector": "#nit-stat-41 > div:nth-of-type(2)",
+            "text": "DOS EMPREGOS",
+            "fontPx": 16,
+            "time": 65.476,
+            "seconds": 3.981
+          },
+          {
+            "selector": "#nit-stat-5 > div:nth-of-type(2)",
+            "text": "DOS MORADORES",
+            "fontPx": 16,
+            "time": 69.679,
+            "seconds": 7.52
+          },
+          {
+            "selector": "div.gauge-top > span:nth-of-type(1)",
+            "text": "RITMO APARENTE DO MERCADO",
+            "fontPx": 16.83,
+            "time": 22.12,
+            "seconds": 5.309
+          },
+          {
+            "selector": "div.gauge-top > span:nth-of-type(2)",
+            "text": "0,0% · CONGELADO",
+            "fontPx": 16.83,
+            "time": 22.12,
+            "seconds": 5.309
+          },
+          {
+            "selector": "#nit-stat-18h > div:nth-of-type(1)",
+            "text": "APÓS AS 18H · BAIRRO VIVO",
+            "fontPx": 17.38,
+            "time": 93.79,
+            "seconds": 7.52
+          },
+          {
+            "selector": "div.outro-creci",
+            "text": "IMÓVEIS EXCLUSIVOS · CRECI CJ7119",
+            "fontPx": 17.85,
+            "time": 130.067,
+            "seconds": 2.433
+          },
+          {
+            "selector": "#s3-badge-left",
+            "text": "RECORDE DE ALUGUEL",
+            "fontPx": 19,
+            "time": 38.268,
+            "seconds": 14.378
+          },
+          {
+            "selector": "#s3-badge-right",
+            "text": "VAGO · DESCONTO",
+            "fontPx": 19,
+            "time": 41.365,
+            "seconds": 11.281
+          },
+          {
+            "selector": "#sp-st1",
+            "text": "MESMA CIDADE",
+            "fontPx": 20.9,
+            "time": 45.346,
+            "seconds": 7.3
+          },
+          {
+            "selector": "#sp-st2",
+            "text": "MESMO ANO",
+            "fontPx": 20.9,
+            "time": 47.116,
+            "seconds": 5.53
+          },
+          {
+            "selector": "#sp-st3",
+            "text": "MESMOS JUROS",
+            "fontPx": 20.9,
+            "time": 48.443,
+            "seconds": 4.203
+          },
+          {
+            "selector": "#sp-st4",
+            "text": "RESULTADOS OPOSTOS",
+            "fontPx": 20.9,
+            "time": 50.213,
+            "seconds": 2.433
+          },
+          {
+            "selector": "#s7-address > div:nth-of-type(1)",
+            "text": "QUARTEIRÃO A QUARTEIRÃO",
+            "fontPx": 25.33,
+            "time": 101.753,
+            "seconds": 17.696
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 14 text elements stay under it for 0.5 s or more, the smallest \"O INSTINTO DA\" at 19 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "O INSTINTO DA",
+        "selector": "#hud-b2-in",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hud-overlay.html",
+        "bbox": {
+          "x": 153.97,
+          "y": 255.9,
+          "width": 177.96,
+          "height": 23.41
+        },
+        "time": 11.281,
+        "times": [
+          11.281,
+          11.281,
+          28.093,
+          28.093,
+          52.867,
+          52.867,
+          61.715,
+          61.715,
+          77.199,
+          77.199,
+          101.532,
+          101.532,
+          119.449,
+          119.449
+        ],
+        "fontPx": 19,
+        "floorPx": 28,
+        "seconds": 16.148,
+        "elements": [
+          {
+            "selector": "#hud-b2-in",
+            "text": "O INSTINTO DA",
+            "fontPx": 19,
+            "time": 11.281,
+            "seconds": 16.148
+          },
+          {
+            "selector": "#hud-b2-in > span:nth-of-type(1)",
+            "text": "MANCHETE",
+            "fontPx": 19,
+            "time": 11.281,
+            "seconds": 16.148
+          },
+          {
+            "selector": "#hud-b3-in",
+            "text": "· MESMOS JUROS",
+            "fontPx": 19,
+            "time": 28.093,
+            "seconds": 24.11
+          },
+          {
+            "selector": "#hud-b3-in > span:nth-of-type(1)",
+            "text": "SÃO PAULO",
+            "fontPx": 19,
+            "time": 28.093,
+            "seconds": 24.11
+          },
+          {
+            "selector": "#hud-b4-in",
+            "text": "MÉDIA ×",
+            "fontPx": 19,
+            "time": 52.867,
+            "seconds": 8.406
+          },
+          {
+            "selector": "#hud-b4-in > span:nth-of-type(1)",
+            "text": "ENDEREÇO",
+            "fontPx": 19,
+            "time": 52.867,
+            "seconds": 8.406
+          },
+          {
+            "selector": "#hud-b5-in",
+            "text": "· CENTRO HOJE",
+            "fontPx": 19,
+            "time": 61.715,
+            "seconds": 15.042
+          },
+          {
+            "selector": "#hud-b5-in > span:nth-of-type(1)",
+            "text": "NITERÓI",
+            "fontPx": 19,
+            "time": 61.715,
+            "seconds": 15.042
+          },
+          {
+            "selector": "#hud-b6-in",
+            "text": "CENTRO ·",
+            "fontPx": 19,
+            "time": 77.199,
+            "seconds": 23.89
+          },
+          {
+            "selector": "#hud-b6-in > span:nth-of-type(1)",
+            "text": "NOVO CICLO",
+            "fontPx": 19,
+            "time": 77.199,
+            "seconds": 23.89
+          },
+          {
+            "selector": "#hud-b7-in",
+            "text": "· ESCOLHA ESTRATÉGICA",
+            "fontPx": 19,
+            "time": 101.532,
+            "seconds": 17.474
+          },
+          {
+            "selector": "#hud-b7-in > span:nth-of-type(1)",
+            "text": "2027",
+            "fontPx": 19,
+            "time": 101.532,
+            "seconds": 17.474
+          },
+          {
+            "selector": "#hud-b8-in",
+            "text": "DIRECT ·",
+            "fontPx": 19,
+            "time": 119.449,
+            "seconds": 9.954
+          },
+          {
+            "selector": "#hud-b8-in > span:nth-of-type(1)",
+            "text": "2027",
+            "fontPx": 19,
+            "time": 119.449,
+            "seconds": 9.954
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.22100000000000364,
+    "samples": 525
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

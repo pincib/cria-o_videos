@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- GERADO por build.py: edite build.py / estilo.css e rode python build.py -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #b8875a; }
+#root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Montserrat", sans-serif; color: #1d1d1d; }
+:root { --ouro: #ffbb00; --marinho: #1f2d4a; --papel: #f4f1ea; --cinza: #a8a49b; --vermelho: #c62a1f; }
+em { font-style: normal; background: var(--ouro); padding: 0 10px; }
+
+/* papelão kraft com a borda ondulada (miolo corrugado) à mostra */
+.cena, #wipe {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.07) 0 2px, transparent 3px) 0 0 / 23px 31px,
+    radial-gradient(circle at 70% 60%, rgba(60,30,0,.08) 0 1.5px, transparent 2.5px) 0 0 / 17px 19px,
+    linear-gradient(160deg, #c99a68, #b7875a 60%, #a97b50);
+}
+.cena { position: absolute; inset: 0; opacity: 0; }
+.cena::before, .cena::after { content: ""; position: absolute; top: 0; bottom: 0; width: 34px;
+  background: repeating-linear-gradient(180deg, #8f663f 0 9px, #d4a978 9px 18px); }
+.cena::before { left: 0; } .cena::after { right: 0; }
+#wipe { position: absolute; top: 0; left: 0; width: 1180px; height: 1920px; z-index: 20; filter: drop-shadow(-14px 0 18px rgba(0,0,0,.45)); }
+
+/* sombra curta de recorte colado */
+.chip, .card, .tira, .opcao, .letra, .mapa, .predio, .barra, .dn, .lista p, .jornal, .rotulo, .mid, .num, .sub, .graf, .linha-b, .carimbo {
+  filter: drop-shadow(2px 5px 0 rgba(0,0,0,.16)) drop-shadow(3px 9px 10px rgba(0,0,0,.22)); }
+
+/* fita crepe */
+.fita { position: absolute; width: 260px; height: 64px; background: rgba(236,222,170,.9);
+  clip-path: polygon(2% 8%,98% 0,100% 30%,97% 60%,100% 100%,3% 94%,0 60%,3% 30%); }
+.chip::before, .card::before, .tira::before, .opcao::before { content: ""; position: absolute; left: 50%; top: -26px; width: 150px; height: 50px; margin-left: -75px;
+  background: rgba(236,222,170,.9); rotate: -4deg; clip-path: polygon(2% 8%,98% 0,100% 30%,97% 60%,100% 100%,3% 94%,0 60%,3% 30%); }
+
+/* papel rasgado genérico */
+.chip, .card, .tira, .opcao, .rotulo, .lista p, .sub { clip-path: polygon(0 4%,8% 0,22% 3%,40% 0,58% 4%,75% 1%,92% 3%,100% 0,99% 30%,100% 62%,98% 100%,80% 97%,62% 100%,44% 96%,26% 100%,10% 97%,0 100%,1% 60%); }
+.chip::before, .card::before, .tira::before, .opcao::before { display: none; } /* fita sai quando o clip-path corta; fica só no .fita solto */
+
+/* tipografia recortada */
+.big { position: absolute; left: 0; right: 0; text-align: center; line-height: 1.1; }
+.letra { display: inline-block; padding: 2px 12px; margin: 0 3px; line-height: 1.05; font-weight: 700; }
+.esp { display: inline-block; width: 34px; }
+.jornal { position: absolute; left: 90px; right: 90px; top: 200px; height: 860px; background:
+  repeating-linear-gradient(180deg, transparent 0 18px, rgba(40,40,40,.2) 18px 26px) 40px 220px / 400px 620px no-repeat,
+  repeating-linear-gradient(180deg, transparent 0 18px, rgba(40,40,40,.2) 18px 26px) 470px 220px / 400px 620px no-repeat,
+  #d8d5cd; text-align: center; padding-top: 24px; color: #2a2a2a; }
+.jornal span { font-family: "Playfair Display"; font-weight: 700; font-size: 66px; display: block; border-bottom: 4px double #2a2a2a; margin: 0 40px; }
+.jornal small { font-family: "Space Mono"; font-size: 24px; letter-spacing: .2em; }
+
+.mid { position: absolute; left: 90px; right: 90px; text-align: center; font-family: "Archivo Black"; font-size: 86px; line-height: 1.1;
+  background: var(--papel); padding: 24px 20px; }
+.mid.cinza { background: #d8d5cd; color: #6f6c66; }
+.mid.claro { background: var(--papel); color: var(--marinho); }
+#pilha .mid { left: 120px; right: auto; padding: 14px 34px; font-size: 78px; }
+.rotulo { position: absolute; left: 260px; right: 260px; text-align: center; font-family: "Space Mono"; font-weight: 700; font-size: 40px;
+  letter-spacing: .2em; background: var(--papel); padding: 14px 0; }
+.chip { position: absolute; padding: 14px 30px; background: var(--papel); color: #1d1d1d; font-family: "Archivo Black"; font-size: 46px; white-space: nowrap; }
+.chip.ouro { background: var(--ouro); }
+.risca { position: absolute; left: -3%; right: -3%; top: 50%; height: 16px; margin-top: -8px; background: var(--vermelho); border-radius: 8px;
+  transform-origin: left center; rotate: -3deg; }
+.risca.ouro { background: var(--ouro); }
+.rel { position: relative; display: inline-block; }
+.q { position: absolute; right: 110px; top: 1120px; width: 220px; height: 260px; font-family: "Archivo Black"; font-size: 230px; line-height: 260px;
+  text-align: center; background: var(--ouro); color: #1d1d1d; border-radius: 50%; }
+
+/* cena 1: mapa recortado + alfinete */
+.mapa { position: absolute; left: 110px; top: 1100px; width: 860px; height: 300px; }
+.mapa svg { width: 100%; height: 100%; display: block; }
+.up { position: absolute; right: 60px; top: 30px; font-size: 130px; color: var(--ouro); line-height: 1; }
+.alfinete { position: absolute; left: 500px; top: 1180px; width: 90px; height: 90px; }
+.alfinete b { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0 10%, #ffbb00 35%, #b37a00 100%); box-shadow: 4px 12px 10px rgba(0,0,0,.45); }
+
+/* cena 2: gráfico de papel */
+.graf { position: absolute; left: 90px; top: 300px; width: 900px; height: 460px; background: var(--papel); padding: 20px; }
+.graf path:first-child { stroke: #d9d4c8; }
+
+/* cena 3: barras de papel */
+#barras3 { position: absolute; inset: 0; }
+.col { position: absolute; top: 560px; width: 280px; height: 700px; }
+.barra { position: absolute; left: 0; bottom: 70px; width: 100%; height: 630px; transform-origin: bottom center;
+  clip-path: polygon(0 2%,15% 0,35% 3%,55% 0,75% 2%,100% 0,100% 100%,0 100%); }
+.barra.ouro { background: var(--ouro); } .barra.cinza { background: #d8d5cd; }
+.col span { position: absolute; bottom: 0; left: -30px; right: -30px; text-align: center; font-family: "Space Mono"; font-weight: 700; font-size: 34px;
+  background: var(--papel); padding: 6px 0; }
+.media { position: absolute; left: 130px; width: 820px; top: 860px; border-top: 12px dashed var(--vermelho); transform-origin: left center; }
+.media span { position: absolute; right: 0; top: -84px; font-family: "Archivo Black"; font-size: 44px; background: var(--papel); padding: 4px 18px; }
+
+/* cena 4: prédios de papelão */
+.predio { position: absolute; top: 540px; width: 340px; height: 800px; padding: 50px 34px;
+  background: repeating-linear-gradient(90deg, #8f663f 0 6px, #a97b50 6px 14px); border: 10px solid #c99a68; }
+.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 22px; }
+.grade i { display: block; height: 90px; background: #f2ecd6; }
+#pa .grade i { background: #5b4430; }
+.tira { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 40px; background: var(--papel); font-family: "Archivo Black"; font-size: 84px; }
+.carimbo { position: absolute; left: 0; right: 0; margin: 0 auto; top: 1080px; width: max-content; padding: 16px 40px; border: 12px solid var(--vermelho);
+  color: var(--vermelho); font-family: "Archivo Black"; font-size: 72px; line-height: 1.05; text-align: center; background: rgba(244,241,234,.9); border-radius: 10px; }
+
+/* cena 5 */
+.linha-b { position: absolute; left: 90px; right: 90px; height: 140px; background: var(--papel); padding: 12px 20px; }
+.linha-b span { font-family: "Space Mono"; font-weight: 700; font-size: 34px; }
+.trilho { position: absolute; left: 20px; right: 220px; top: 62px; height: 56px; background: #d8d5cd; overflow: hidden; }
+.enche { height: 100%; background: var(--marinho); transform-origin: left center; }
+.enche.cinza { background: #8e8b85; }
+.linha-b b { position: absolute; right: 20px; top: 34px; font-family: "Archivo Black"; font-size: 72px; line-height: 1; }
+.dn { position: absolute; left: 110px; right: 110px; top: 720px; height: 440px; background: #9fb7cf; overflow: hidden; }
+.astro { position: absolute; left: 320px; top: 60px; width: 210px; height: 210px; border-radius: 50%; background: var(--ouro); }
+.astro.lua { background: #efe9d6; box-shadow: inset -40px -10px 0 #c9c1a8; }
+.dn-txt { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-family: "Archivo Black"; font-size: 60px; }
+.dn-txt span { position: absolute; left: 0; right: 0; bottom: 0; }
+#g5b .num { position: absolute; left: 230px; right: 230px; top: 320px; text-align: center; font-family: "Archivo Black"; font-size: 260px; line-height: 1.1;
+  background: var(--papel); border-radius: 50%; }
+#g5b .num em { background: none; color: #1d1d1d; padding: 0; }
+#g5b .sub { position: absolute; left: 150px; right: 150px; top: 740px; text-align: center; font-family: "Archivo Black"; font-size: 54px; line-height: 1.15;
+  background: var(--ouro); padding: 18px; }
+.card { position: absolute; width: 410px; height: 200px; background: var(--papel);
+  display: flex; align-items: center; justify-content: center; font-family: "Archivo Black"; font-size: 44px; }
+#k1, #k3 { background: var(--ouro); }
+
+/* cena 6 */
+.opcao { position: absolute; left: 160px; right: 160px; height: 140px; display: flex; align-items: center; justify-content: center;
+  font-family: "Archivo Black"; font-size: 80px; background: var(--papel); }
+.lista { position: absolute; left: 150px; top: 800px; font-family: "Archivo Black"; font-size: 50px; }
+.lista p { background: var(--papel); padding: 6px 26px; margin-bottom: 18px; width: max-content; }
+.painel { position: absolute; inset: 0; background:
+  radial-gradient(circle at 20% 30%, rgba(255,255,255,.05) 0 2px, transparent 3px) 0 0 / 23px 31px, var(--marinho); }
+.painel-fixo::before, .painel-fixo::after { display: none; }
+#s7 { background:
+  radial-gradient(circle at 20% 30%, rgba(255,255,255,.05) 0 2px, transparent 3px) 0 0 / 23px 31px, var(--marinho); }
+.logo { position: absolute; left: 340px; top: 220px; width: 400px; }
+
+/* legenda: tira de papel branco colada, baixa (~79%), chave em dourado */
+.leg { position: absolute; left: 0; right: 0; top: 1470px; text-align: center; opacity: 0; white-space: nowrap; }
+.leg span { display: inline-block; background: var(--papel); color: #161616; font-weight: 800; font-size: 54px; line-height: 1.15;
+  padding: 10px 26px; box-shadow: 2px 5px 0 rgba(0,0,0,.18), 3px 9px 14px rgba(0,0,0,.25);
+  clip-path: polygon(0 3%,100% 0,99% 50%,100% 97%,1% 100%,0 50%); }
+.leg em { padding: 0 8px; }
+#legendas { position: absolute; inset: 0; z-index: 30; }
+#palco { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#f-vin::before, #f-vin::after { display: none; }
+
+/* ---- São Francisco: casas, mapa, orla ---- */
+.casa { position: absolute; height: 380px; filter: drop-shadow(2px 5px 0 rgba(0,0,0,.16)) drop-shadow(3px 9px 10px rgba(0,0,0,.22)); }
+.casa .telhado { height: 34%; background: #c62a1f; clip-path: polygon(50% 0, 100% 100%, 0 100%) !important; }
+.casa .corpo { position: relative; height: 66%; margin: 0 6%; }
+.casa .jan { position: absolute; left: 12%; top: 16%; width: 26%; height: 30%; background: #9fb7cf; border: 6px solid #fff; }
+.casa .jan.d { left: auto; right: 12%; }
+.casa .porta { position: absolute; left: 40%; bottom: 0; width: 20%; height: 52%; background: var(--marinho); }
+.placa { position: absolute; width: 280px; padding: 12px 0; text-align: center; background: var(--papel); font-family: "Archivo Black"; font-size: 40px; z-index: 2;
+  border: 5px solid #1d1d1d; filter: drop-shadow(3px 9px 8px rgba(0,0,0,.3)); }
+.placa.ouro { background: var(--ouro); }
+.agua { position: absolute; left: 60px; right: 60px; top: 260px; height: 230px; background: #6f93b8; color: #e8f1ff; font-family: "Space Mono"; font-weight: 700;
+  font-size: 34px; letter-spacing: .25em; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; }
+.bairro { position: absolute; height: 220px; background: var(--papel); display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: "Archivo Black"; font-size: 46px; line-height: 1.05; filter: drop-shadow(2px 5px 0 rgba(0,0,0,.16)) drop-shadow(3px 9px 10px rgba(0,0,0,.22)); }
+.bairro.ouro { background: var(--ouro); font-size: 54px; z-index: 2; }
+.tunel { position: absolute; left: 520px; top: 800px; width: 40px; height: 260px; background: repeating-linear-gradient(180deg, #1d1d1d 0 22px, transparent 22px 40px); }
+.tunel span { position: absolute; left: 60px; top: 100px; font-family: "Space Mono"; font-weight: 700; font-size: 34px; background: var(--papel); padding: 4px 14px; }
+.boneco { position: absolute; width: 50px; height: 90px; background: var(--marinho); border-radius: 25px 25px 6px 6px; }
+.boneco::before { content: ""; position: absolute; left: 7px; top: -40px; width: 36px; height: 36px; border-radius: 50%; background: var(--marinho); }
+#s4 .predio { left: 100px; top: 330px; width: 380px; height: 640px; }
+#s4 .grade { grid-template-columns: repeat(4, 1fr); gap: 22px 18px; }
+#s4 .grade i { height: 76px; background: #f2ecd6; }
+.sala { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; font-family: "Space Mono"; font-size: 32px; background: var(--papel); padding: 6px; }
+.garagem { position: absolute; left: 560px; top: 870px; width: 420px; height: 150px; background: #8e8b85; display: flex; justify-content: space-around; align-items: center; font-size: 70px; }
+.garagem i { font-style: normal; }
+.orla { position: absolute; left: 0; right: 0; bottom: 120px; height: 120px; background: #2b2b2b; }
+.lz { position: absolute; top: 24px; width: 60px; height: 60px; background: var(--ouro); opacity: 0; box-shadow: 0 0 30px var(--ouro); }
+#s5 .astro { left: 380px; }
+.zoom { position: absolute; inset: 0; transform-origin: 50% 40%; }
+.garagem { gap: 14px; }
+.carro { width: 80px; height: 44px; background: var(--vermelho); border-radius: 14px 14px 6px 6px; position: relative; }
+.carro:nth-child(2n) { background: var(--marinho); }
+.carro::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -12px; height: 20px;
+  background: radial-gradient(circle at 15px 10px, #1d1d1d 9px, transparent 10px), radial-gradient(circle at calc(100% - 15px) 10px, #1d1d1d 9px, transparent 10px); }
+/* balão de comentário de papel */
+.balao { position: absolute; left: 110px; right: 110px; top: 1010px; height: 190px; background: var(--papel); border-radius: 26px;
+  filter: drop-shadow(2px 5px 0 rgba(0,0,0,.16)) drop-shadow(3px 9px 10px rgba(0,0,0,.25)); }
+.balao::after { content: ""; position: absolute; left: 90px; bottom: -34px; border: 20px solid transparent; border-top: 22px solid var(--papel); border-left: 26px solid var(--papel); }
+.avatar { position: absolute; left: 30px; top: 45px; width: 100px; height: 100px; border-radius: 50%; background: var(--ouro); }
+.bt { position: absolute; left: 160px; top: 52px; font-family: "Archivo Black"; font-size: 70px; color: var(--marinho); white-space: nowrap; }
+.coracao { position: absolute; right: 34px; top: 52px; font-size: 70px; line-height: 1; color: #b9b3a6; }
+
+.rotulo { left: 0; right: 0; margin: 0 auto; width: max-content; padding: 14px 34px; white-space: nowrap; z-index: 3; }
+.tunel span { left: -170px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="66.36" data-width="1080" data-height="1920">
+
+  <div id="s1" class="cena" style="opacity:1"><div class="zoom">
+    <div class="big" style="top:200px"><span id="n0" class="letra" style="font-family:EB Garamond;background:#d7d4cc;color:#1a1a1a;font-size:71px;rotate:1.9deg">S</span><span id="n1" class="letra" style="font-family:Playfair Display;background:#e9e6df;color:#1a1a1a;font-size:79px;rotate:-5.5deg">Ã</span><span id="n2" class="letra" style="font-family:Archivo Black;background:#2b2b2b;color:#ecebe6;font-size:81px;rotate:0.5deg">O</span><span class="esp"></span><span id="n4" class="letra" style="font-family:Space Mono;background:#ffbb00;color:#1a1a1a;font-size:69px;rotate:5.2deg">F</span><span id="n5" class="letra" style="font-family:Playfair Display;background:#ffbb00;color:#1a1a1a;font-size:83px;rotate:6.4deg">R</span><span id="n6" class="letra" style="font-family:EB Garamond;background:#ffbb00;color:#1a1a1a;font-size:72px;rotate:4.9deg">A</span><span id="n7" class="letra" style="font-family:EB Garamond;background:#ffbb00;color:#1a1a1a;font-size:79px;rotate:-2.6deg">N</span><span id="n8" class="letra" style="font-family:Montserrat;background:#ffbb00;color:#1a1a1a;font-size:76px;rotate:-3.3deg">C</span><span id="n9" class="letra" style="font-family:Playfair Display;background:#ffbb00;color:#1a1a1a;font-size:80px;rotate:-4.1deg">I</span><span id="n10" class="letra" style="font-family:Oswald;background:#ffbb00;color:#1a1a1a;font-size:72px;rotate:0.6deg">S</span><span id="n11" class="letra" style="font-family:Space Mono;background:#ffbb00;color:#1a1a1a;font-size:75px;rotate:2.0deg">C</span><span id="n12" class="letra" style="font-family:Oswald;background:#ffbb00;color:#1a1a1a;font-size:80px;rotate:5.7deg">O</span></div>
+    <div id="h0" class="casa" style="left:70px;top:620px;width:280px"><div class="telhado"></div><div class="corpo" style="background:#f4f1ea;clip-path:polygon(0.00% 0.00%,4.17% 0.00%,8.33% 0.00%,12.50% 0.00%,16.67% 0.00%,20.83% 0.00%,25.00% 0.00%,29.17% 0.00%,33.33% 0.00%,37.50% 0.00%,41.67% 0.00%,45.83% 0.00%,50.00% 0.00%,54.17% 0.00%,58.33% 0.00%,62.50% 0.00%,66.67% 0.00%,70.83% 0.00%,75.00% 0.00%,79.17% 0.00%,83.33% 0.00%,87.50% 0.00%,91.67% 0.00%,95.83% 0.00%,100.00% 0.00%,99.57% 4.17%,99.73% 8.33%,99.35% 12.50%,99.40% 16.67%,99.24% 20.83%,99.26% 25.00%,99.05% 29.17%,99.09% 33.33%,99.77% 37.50%,99.71% 41.67%,99.52% 45.83%,99.04% 50.00%,99.76% 54.17%,99.41% 58.33%,99.12% 62.50%,98.81% 66.67%,99.05% 70.83%,99.43% 75.00%,99.77% 79.17%,99.27% 83.33%,99.59% 87.50%,99.03% 91.67%,99.13% 95.83%,99.58% 100.00%,95.83% 98.83%,91.67% 99.90%,87.50% 99.88%,83.33% 99.44%,79.17% 99.59%,75.00% 99.42%,70.83% 98.82%,66.67% 99.27%,62.50% 100.00%,58.33% 98.91%,54.17% 99.59%,50.00% 99.23%,45.83% 99.00%,41.67% 99.86%,37.50% 99.53%,33.33% 99.15%,29.17% 99.76%,25.00% 98.93%,20.83% 99.48%,16.67% 99.24%,12.50% 99.90%,8.33% 98.86%,4.17% 99.13%,0.00% 99.44%,0.89% 95.83%,0.10% 91.67%,0.19% 87.50%,1.19% 83.33%,0.03% 79.17%,0.71% 75.00%,0.56% 70.83%,0.79% 66.67%,0.73% 62.50%,0.72% 58.33%,0.57% 54.17%,1.12% 50.00%,0.19% 45.83%,0.66% 41.67%,0.03% 37.50%,0.96% 33.33%,0.87% 29.17%,0.12% 25.00%,0.90% 20.83%,0.17% 16.67%,1.18% 12.50%,0.23% 8.33%,1.05% 4.17%)"><i class="jan"></i><i class="jan d"></i><i class="porta"></i></div></div><div id="h1" class="casa" style="left:400px;top:620px;width:280px"><div class="telhado"></div><div class="corpo" style="background:#ffe7a3;clip-path:polygon(0.00% 0.00%,4.17% 0.00%,8.33% 0.00%,12.50% 0.00%,16.67% 0.00%,20.83% 0.00%,25.00% 0.00%,29.17% 0.00%,33.33% 0.00%,37.50% 0.00%,41.67% 0.00%,45.83% 0.00%,50.00% 0.00%,54.17% 0.00%,58.33% 0.00%,62.50% 0.00%,66.67% 0.00%,70.83% 0.00%,75.00% 0.00%,79.17% 0.00%,83.33% 0.00%,87.50% 0.00%,91.67% 0.00%,95.83% 0.00%,100.00% 0.00%,99.97% 4.17%,99.74% 8.33%,99.40% 12.50%,99.08% 16.67%,99.61% 20.83%,99.35% 25.00%,99.00% 29.17%,99.93% 33.33%,99.11% 37.50%,98.92% 41.67%,99.21% 45.83%,99.02% 50.00%,99.38% 54.17%,99.01% 58.33%,98.95% 62.50%,99.84% 66.67%,99.82% 70.83%,99.39% 75.00%,98.95% 79.17%,99.07% 83.33%,99.27% 87.50%,99.07% 91.67%,99.82% 95.83%,99.83% 100.00%,95.83% 99.26%,91.67% 99.86%,87.50% 99.93%,83.33% 99.18%,79.17% 99.36%,75.00% 99.42%,70.83% 99.07%,66.67% 98.94%,62.50% 99.93%,58.33% 99.77%,54.17% 99.95%,50.00% 99.88%,45.83% 99.46%,41.67% 99.97%,37.50% 98.93%,33.33% 99.92%,29.17% 99.61%,25.00% 98.83%,20.83% 99.27%,16.67% 99.76%,12.50% 99.67%,8.33% 99.39%,4.17% 99.03%,0.00% 99.39%,0.30% 95.83%,0.63% 91.67%,1.05% 87.50%,1.11% 83.33%,1.11% 79.17%,1.07% 75.00%,0.24% 70.83%,0.54% 66.67%,0.50% 62.50%,0.47% 58.33%,0.38% 54.17%,0.81% 50.00%,0.51% 45.83%,0.26% 41.67%,0.36% 37.50%,0.15% 33.33%,0.93% 29.17%,1.13% 25.00%,0.77% 20.83%,0.44% 16.67%,0.30% 12.50%,0.16% 8.33%,0.56% 4.17%)"><i class="jan"></i><i class="jan d"></i><i class="porta"></i></div></div><div id="h2" class="casa" style="left:730px;top:620px;width:280px"><div class="telhado"></div><div class="corpo" style="background:#f4f1ea;clip-path:polygon(0.00% 0.00%,4.17% 0.00%,8.33% 0.00%,12.50% 0.00%,16.67% 0.00%,20.83% 0.00%,25.00% 0.00%,29.17% 0.00%,33.33% 0.00%,37.50% 0.00%,41.67% 0.00%,45.83% 0.00%,50.00% 0.00%,54.17% 0.00%,58.33% 0.00%,62.50% 0.00%,66.67% 0.00%,70.83% 0.00%,75.00% 0.00%,79.17% 0.00%,83.33% 0.00%,87.50% 0.00%,91.67% 0.00%,95.83% 0.00%,100.00% 0.00%,99.10% 4.17%,99.89% 8.33%,98.94% 12.50%,99.80% 16.67%,99.20% 20.83%,99.73% 25.00%,99.15% 29.17%,98.81% 33.33%,99.52% 37.50%,99.49% 41.67%,99.57% 45.83%,99.89% 50.00%,99.56% 54.17%,99.59% 58.33%,99.45% 62.50%,99.16% 66.67%,99.54% 70.83%,99.38% 75.00%,99.65% 79.17%,98.85% 83.33%,99.86% 87.50%,98.90% 91.67%,99.73% 95.83%,98.95% 100.00%,95.83% 99.90%,91.67% 99.67%,87.50% 98.91%,83.33% 99.78%,79.17% 99.09%,75.00% 99.02%,70.83% 98.98%,66.67% 99.19%,62.50% 98.86%,58.33% 99.51%,54.17% 99.36%,50.00% 99.38%,45.83% 99.41%,41.67% 99.61%,37.50% 99.67%,33.33% 99.04%,29.17% 99.78%,25.00% 98.93%,20.83% 99.68%,16.67% 99.98%,12.50% 99.89%,8.33% 99.69%,4.17% 99.27%,0.00% 99.73%,0.32% 95.83%,0.15% 91.67%,0.01% 87.50%,1.19% 83.33%,0.50% 79.17%,1.10% 75.00%,0.75% 70.83%,0.05% 66.67%,0.85% 62.50%,1.13% 58.33%,1.16% 54.17%,0.31% 50.00%,0.22% 45.83%,1.12% 41.67%,0.75% 37.50%,0.64% 33.33%,0.25% 29.17%,0.53% 25.00%,0.81% 20.83%,0.32% 16.67%,0.96% 12.50%,1.19% 8.33%,0.04% 4.17%)"><i class="jan"></i><i class="jan d"></i><i class="porta"></i></div></div>
+    <div id="p0" class="placa" style="left:70px;top:560px">CLÍNICA</div>
+    <div id="p1" class="placa ouro" style="left:395px;top:560px;font-size:28px">RESTAURANTE</div>
+    <div id="p2" class="placa" style="left:730px;top:560px;font-size:36px">ESCRITÓRIO</div>
+    <div id="q1" class="q" style="top:1110px;right:auto;left:430px">?</div>
+  </div></div>
+
+  <div id="s2" class="cena"><div class="zoom">
+    <div id="k0" class="card" style="left:110px;top:230px">CONSULTÓRIO</div>
+    <div id="k1" class="card" style="left:560px;top:230px">ESTÚDIO</div>
+    <div id="k2" class="card" style="left:110px;top:480px">RESTAURANTE</div>
+    <div id="k3" class="card" style="left:560px;top:480px">ESCRITÓRIO</div>
+    <div id="rot2" class="tira" style="top:740px;font-size:58px">EM <em>CASA</em> DE RUA</div>
+    <div id="jg" class="chip" style="left:150px;top:900px;background:#7fae6a">JARDIM</div>
+    <div id="gr" class="chip" style="left:600px;top:900px">GARAGEM</div>
+    <div id="acaso" class="carimbo" style="top:1090px">NÃO É<br>POR ACASO</div>
+  </div></div>
+
+  <div id="s3" class="cena"><div class="zoom">
+    <div class="rotulo" style="top:160px">NITERÓI · ZONA SUL</div>
+    <div class="agua" style="clip-path:polygon(0.00% 0.04%,4.17% 1.01%,8.33% 1.96%,12.50% 1.03%,16.67% 0.49%,20.83% 0.89%,25.00% 1.32%,29.17% 1.30%,33.33% 1.31%,37.50% 1.09%,41.67% 1.78%,45.83% 1.94%,50.00% 0.62%,54.17% 0.43%,58.33% 0.46%,62.50% 0.40%,66.67% 1.76%,70.83% 1.46%,75.00% 0.28%,79.17% 1.98%,83.33% 1.96%,87.50% 1.67%,91.67% 0.03%,95.83% 1.25%,100.00% 1.76%,99.14% 4.17%,99.89% 8.33%,98.67% 12.50%,99.24% 16.67%,98.99% 20.83%,98.06% 25.00%,98.80% 29.17%,98.61% 33.33%,99.91% 37.50%,99.63% 41.67%,99.46% 45.83%,99.99% 50.00%,99.27% 54.17%,99.34% 58.33%,98.03% 62.50%,99.35% 66.67%,99.93% 70.83%,98.24% 75.00%,99.56% 79.17%,99.63% 83.33%,99.33% 87.50%,99.83% 91.67%,99.44% 95.83%,98.69% 100.00%,95.83% 99.50%,91.67% 98.45%,87.50% 99.82%,83.33% 98.37%,79.17% 99.71%,75.00% 98.83%,70.83% 99.21%,66.67% 99.40%,62.50% 98.74%,58.33% 99.83%,54.17% 98.08%,50.00% 98.29%,45.83% 99.69%,41.67% 98.21%,37.50% 98.43%,33.33% 98.81%,29.17% 98.47%,25.00% 98.56%,20.83% 99.01%,16.67% 99.43%,12.50% 98.76%,8.33% 99.71%,4.17% 98.35%,0.00% 98.57%,1.03% 95.83%,0.86% 91.67%,1.40% 87.50%,1.01% 83.33%,1.82% 79.17%,1.51% 75.00%,1.14% 70.83%,1.63% 66.67%,0.03% 62.50%,1.37% 58.33%,1.60% 54.17%,1.42% 50.00%,1.91% 45.83%,1.29% 41.67%,0.17% 37.50%,0.08% 33.33%,1.27% 29.17%,1.92% 25.00%,0.75% 20.83%,0.90% 16.67%,0.10% 12.50%,0.04% 8.33%,1.06% 4.17%)">BAÍA DE GUANABARA</div>
+    <div id="m-ic" class="bairro" style="left:80px;top:560px;width:270px;clip-path:polygon(0.00% 0.73%,4.17% 0.79%,8.33% 1.37%,12.50% 0.21%,16.67% 2.80%,20.83% 2.69%,25.00% 0.28%,29.17% 1.58%,33.33% 2.24%,37.50% 1.42%,41.67% 2.43%,45.83% 2.54%,50.00% 0.70%,54.17% 2.27%,58.33% 0.69%,62.50% 1.95%,66.67% 1.38%,70.83% 2.54%,75.00% 0.23%,79.17% 2.73%,83.33% 0.86%,87.50% 0.14%,91.67% 1.90%,95.83% 0.59%,100.00% 1.80%,99.00% 4.17%,98.05% 8.33%,97.92% 12.50%,98.14% 16.67%,99.60% 20.83%,98.55% 25.00%,98.54% 29.17%,97.08% 33.33%,99.70% 37.50%,99.35% 41.67%,98.53% 45.83%,97.87% 50.00%,99.14% 54.17%,98.60% 58.33%,97.70% 62.50%,97.02% 66.67%,98.35% 70.83%,99.06% 75.00%,99.74% 79.17%,98.58% 83.33%,99.13% 87.50%,99.77% 91.67%,98.48% 95.83%,97.02% 100.00%,95.83% 97.02%,91.67% 98.84%,87.50% 97.25%,83.33% 97.21%,79.17% 99.78%,75.00% 99.73%,70.83% 97.76%,66.67% 99.21%,62.50% 98.92%,58.33% 98.19%,54.17% 98.10%,50.00% 99.16%,45.83% 99.66%,41.67% 98.90%,37.50% 98.51%,33.33% 97.37%,29.17% 98.82%,25.00% 99.52%,20.83% 97.15%,16.67% 97.96%,12.50% 98.78%,8.33% 97.82%,4.17% 98.75%,0.00% 98.87%,0.36% 95.83%,0.99% 91.67%,0.97% 87.50%,1.01% 83.33%,1.19% 79.17%,2.82% 75.00%,0.59% 70.83%,0.04% 66.67%,2.22% 62.50%,0.76% 58.33%,0.19% 54.17%,1.17% 50.00%,2.61% 45.83%,0.23% 41.67%,2.78% 37.50%,2.27% 33.33%,2.56% 29.17%,0.84% 25.00%,0.15% 20.83%,1.99% 16.67%,1.90% 12.50%,0.45% 8.33%,2.91% 4.17%)">ICARAÍ</div>
+    <div id="m-sf" class="bairro ouro" style="left:370px;top:540px;width:340px;height:260px;clip-path:polygon(0.00% 1.31%,4.17% 0.95%,8.33% 2.32%,12.50% 2.36%,16.67% 1.28%,20.83% 0.09%,25.00% 2.28%,29.17% 1.20%,33.33% 2.63%,37.50% 1.66%,41.67% 0.61%,45.83% 0.24%,50.00% 2.80%,54.17% 1.23%,58.33% 1.84%,62.50% 0.42%,66.67% 2.61%,70.83% 1.46%,75.00% 2.74%,79.17% 1.65%,83.33% 0.51%,87.50% 1.24%,91.67% 0.85%,95.83% 0.77%,100.00% 2.22%,98.04% 4.17%,98.78% 8.33%,99.28% 12.50%,98.55% 16.67%,97.99% 20.83%,99.64% 25.00%,98.07% 29.17%,99.77% 33.33%,98.50% 37.50%,97.56% 41.67%,98.35% 45.83%,98.64% 50.00%,99.00% 54.17%,97.72% 58.33%,98.72% 62.50%,98.36% 66.67%,99.27% 70.83%,99.48% 75.00%,98.33% 79.17%,99.04% 83.33%,98.90% 87.50%,97.57% 91.67%,99.39% 95.83%,99.94% 100.00%,95.83% 97.39%,91.67% 98.85%,87.50% 97.76%,83.33% 99.37%,79.17% 99.19%,75.00% 97.74%,70.83% 98.51%,66.67% 98.28%,62.50% 98.92%,58.33% 97.94%,54.17% 98.41%,50.00% 97.63%,45.83% 97.45%,41.67% 99.72%,37.50% 97.31%,33.33% 98.85%,29.17% 98.06%,25.00% 98.70%,20.83% 99.06%,16.67% 97.56%,12.50% 97.10%,8.33% 99.62%,4.17% 98.72%,0.00% 97.71%,2.41% 95.83%,2.90% 91.67%,1.47% 87.50%,0.22% 83.33%,2.79% 79.17%,2.78% 75.00%,1.58% 70.83%,1.40% 66.67%,1.35% 62.50%,2.35% 58.33%,0.67% 54.17%,0.46% 50.00%,2.92% 45.83%,0.33% 41.67%,2.48% 37.50%,2.10% 33.33%,2.54% 29.17%,2.68% 25.00%,0.26% 20.83%,2.33% 16.67%,0.00% 12.50%,0.38% 8.33%,1.71% 4.17%)">SÃO<br>FRANCISCO</div>
+    <div id="m-ch" class="bairro" style="left:730px;top:560px;width:270px;clip-path:polygon(0.00% 0.11%,4.17% 2.15%,8.33% 2.89%,12.50% 1.88%,16.67% 1.58%,20.83% 1.31%,25.00% 2.29%,29.17% 0.30%,33.33% 0.90%,37.50% 2.83%,41.67% 0.58%,45.83% 0.78%,50.00% 2.37%,54.17% 0.00%,58.33% 1.61%,62.50% 2.99%,66.67% 0.84%,70.83% 0.95%,75.00% 2.52%,79.17% 0.73%,83.33% 1.58%,87.50% 1.64%,91.67% 0.09%,95.83% 1.24%,100.00% 1.95%,99.83% 4.17%,99.42% 8.33%,97.35% 12.50%,98.06% 16.67%,99.76% 20.83%,99.32% 25.00%,98.73% 29.17%,98.89% 33.33%,98.52% 37.50%,97.91% 41.67%,97.85% 45.83%,98.91% 50.00%,98.81% 54.17%,99.98% 58.33%,99.12% 62.50%,97.46% 66.67%,99.80% 70.83%,98.51% 75.00%,99.40% 79.17%,97.70% 83.33%,99.42% 87.50%,98.60% 91.67%,99.20% 95.83%,97.33% 100.00%,95.83% 99.67%,91.67% 98.13%,87.50% 98.17%,83.33% 97.31%,79.17% 98.54%,75.00% 97.27%,70.83% 99.83%,66.67% 98.22%,62.50% 97.23%,58.33% 99.84%,54.17% 99.93%,50.00% 98.21%,45.83% 98.75%,41.67% 97.87%,37.50% 99.45%,33.33% 98.65%,29.17% 97.86%,25.00% 99.06%,20.83% 99.66%,16.67% 99.76%,12.50% 99.50%,8.33% 99.43%,4.17% 98.04%,0.00% 98.43%,1.40% 95.83%,0.94% 91.67%,2.18% 87.50%,2.52% 83.33%,2.95% 79.17%,1.33% 75.00%,0.33% 70.83%,0.23% 66.67%,0.24% 62.50%,1.26% 58.33%,2.66% 54.17%,1.68% 50.00%,2.28% 45.83%,1.14% 41.67%,2.31% 37.50%,0.93% 33.33%,2.41% 29.17%,0.26% 25.00%,2.12% 20.83%,0.59% 16.67%,1.62% 12.50%,1.34% 8.33%,0.97% 4.17%)">CHARITAS</div>
+    <div id="tun" class="tunel"><span>TÚNEL</span></div>
+    <div id="m-ro" class="bairro" style="left:300px;top:1060px;width:480px;clip-path:polygon(0.00% 2.21%,4.17% 1.42%,8.33% 1.89%,12.50% 0.74%,16.67% 1.88%,20.83% 1.21%,25.00% 1.13%,29.17% 1.39%,33.33% 2.41%,37.50% 0.19%,41.67% 0.58%,45.83% 0.19%,50.00% 1.82%,54.17% 1.09%,58.33% 1.00%,62.50% 2.86%,66.67% 0.13%,70.83% 2.24%,75.00% 2.07%,79.17% 2.77%,83.33% 0.89%,87.50% 2.16%,91.67% 1.79%,95.83% 2.42%,100.00% 2.84%,99.80% 4.17%,97.52% 8.33%,99.68% 12.50%,97.85% 16.67%,98.60% 20.83%,97.67% 25.00%,97.63% 29.17%,97.26% 33.33%,97.56% 37.50%,99.60% 41.67%,98.51% 45.83%,99.97% 50.00%,97.21% 54.17%,99.09% 58.33%,97.92% 62.50%,99.55% 66.67%,99.29% 70.83%,97.42% 75.00%,98.62% 79.17%,97.65% 83.33%,98.21% 87.50%,98.46% 91.67%,98.82% 95.83%,99.52% 100.00%,95.83% 98.78%,91.67% 98.05%,87.50% 98.55%,83.33% 98.37%,79.17% 99.52%,75.00% 98.72%,70.83% 99.68%,66.67% 99.78%,62.50% 98.13%,58.33% 99.37%,54.17% 98.74%,50.00% 97.03%,45.83% 97.08%,41.67% 99.48%,37.50% 99.60%,33.33% 98.62%,29.17% 97.33%,25.00% 99.30%,20.83% 98.38%,16.67% 97.68%,12.50% 97.72%,8.33% 97.66%,4.17% 99.12%,0.00% 99.16%,0.80% 95.83%,0.76% 91.67%,0.78% 87.50%,1.32% 83.33%,0.56% 79.17%,0.71% 75.00%,0.84% 70.83%,2.72% 66.67%,0.56% 62.50%,0.19% 58.33%,0.75% 54.17%,0.74% 50.00%,1.58% 45.83%,1.95% 41.67%,0.30% 37.50%,1.39% 33.33%,0.11% 29.17%,0.01% 25.00%,2.65% 20.83%,0.69% 16.67%,1.34% 12.50%,1.12% 8.33%,2.63% 4.17%)">REGIÃO OCEÂNICA</div>
+    <div id="renda" class="chip ouro" style="left:270px;top:400px">RENDA ALTA EM VOLTA</div>
+    <div id="bqs"><i id="bq0" class="boneco" style="left:160px;top:870px"></i><i id="bq1" class="boneco" style="left:860px;top:870px"></i><i id="bq2" class="boneco" style="left:250px;top:1000px"></i><i id="bq3" class="boneco" style="left:790px;top:1000px"></i><i id="bq4" class="boneco" style="left:250px;top:880px"></i></div>
+    <div id="min" class="carimbo" style="top:1270px;font-size:60px">A POUCOS MINUTOS</div>
+  </div></div>
+
+  <div id="s4" class="cena"><div class="zoom">
+    <div id="pr4" class="predio"><div class="grade"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="sala">SALA 1208</b></div>
+    <div id="sv" class="chip" style="left:80px;top:1010px;background:#d8d5cd;color:#c62a1f">SEM VAGA</div>
+    <div id="cs4"><div id="c4h" class="casa" style="left:570px;top:460px;width:400px"><div class="telhado"></div><div class="corpo" style="background:#f4f1ea;clip-path:polygon(0.00% 0.00%,4.17% 0.00%,8.33% 0.00%,12.50% 0.00%,16.67% 0.00%,20.83% 0.00%,25.00% 0.00%,29.17% 0.00%,33.33% 0.00%,37.50% 0.00%,41.67% 0.00%,45.83% 0.00%,50.00% 0.00%,54.17% 0.00%,58.33% 0.00%,62.50% 0.00%,66.67% 0.00%,70.83% 0.00%,75.00% 0.00%,79.17% 0.00%,83.33% 0.00%,87.50% 0.00%,91.67% 0.00%,95.83% 0.00%,100.00% 0.00%,99.72% 4.17%,99.94% 8.33%,99.28% 12.50%,99.01% 16.67%,99.77% 20.83%,99.91% 25.00%,99.38% 29.17%,99.79% 33.33%,99.28% 37.50%,99.07% 41.67%,99.20% 45.83%,99.99% 50.00%,99.24% 54.17%,99.15% 58.33%,99.58% 62.50%,99.96% 66.67%,99.59% 70.83%,99.95% 75.00%,98.80% 79.17%,99.95% 83.33%,99.12% 87.50%,98.90% 91.67%,99.02% 95.83%,99.02% 100.00%,95.83% 99.51%,91.67% 99.55%,87.50% 99.25%,83.33% 99.91%,79.17% 99.96%,75.00% 99.41%,70.83% 99.42%,66.67% 99.51%,62.50% 99.04%,58.33% 99.20%,54.17% 99.81%,50.00% 99.36%,45.83% 99.22%,41.67% 99.52%,37.50% 99.67%,33.33% 98.81%,29.17% 99.20%,25.00% 99.50%,20.83% 99.94%,16.67% 99.11%,12.50% 98.94%,8.33% 99.50%,4.17% 99.98%,0.00% 99.08%,0.96% 95.83%,0.77% 91.67%,0.47% 87.50%,0.49% 83.33%,1.13% 79.17%,0.52% 75.00%,0.19% 70.83%,0.14% 66.67%,0.11% 62.50%,0.69% 58.33%,0.44% 54.17%,0.93% 50.00%,0.16% 45.83%,0.06% 41.67%,0.17% 37.50%,0.97% 33.33%,0.48% 29.17%,0.69% 25.00%,1.11% 20.83%,0.88% 16.67%,0.21% 12.50%,0.42% 8.33%,0.19% 4.17%)"><i class="jan"></i><i class="jan d"></i><i class="porta"></i></div></div><div class="garagem"><i id="v0" class="carro"></i><i id="v1" class="carro"></i><i id="v2" class="carro"></i><i id="v3" class="carro"></i></div></div>
+    <div id="g4a" class="lista" style="left:560px;top:1060px">
+      <p id="ck0">✓ ESTACIONAMENTO</p><p id="ck1">✓ FACHADA PRÓPRIA</p><p id="ck2">✓ ESPAÇO</p>
+    </div>
+    <div id="r0" class="tira" style="top:1130px;font-size:56px">CLÍNICA → <em>CONFORTO</em></div>
+    <div id="r1" class="tira" style="top:1270px;font-size:56px">RESTAURANTE → <em>VOLTA</em></div>
+  </div></div>
+
+  <div id="s5" class="cena"><div class="zoom">
+    <div class="rotulo" style="top:160px">A ORLA E A RUA</div>
+    <div id="dn" class="dn" style="background:#1f2d4a;top:280px;height:600px">
+      <div id="sol5" class="astro"></div><div id="lua5" class="astro lua"></div>
+      <div class="orla"><i id="lz0" class="lz" style="left:40px"></i><i id="lz1" class="lz" style="left:140px"></i><i id="lz2" class="lz" style="left:240px"></i><i id="lz3" class="lz" style="left:340px"></i><i id="lz4" class="lz" style="left:440px"></i><i id="lz5" class="lz" style="left:540px"></i><i id="lz6" class="lz" style="left:640px"></i><i id="lz7" class="lz" style="left:740px"></i></div>
+      <div class="dn-txt" style="color:#f4f1ea"><span id="dn-a">À NOITE: ORLA CHEIA</span><span id="dn-b" style="opacity:0;color:#1d1d1d">DE DIA: RUA DE BAIRRO</span></div>
+    </div>
+    <div id="o0" class="chip" style="left:100px;top:930px">CASA</div>
+    <div id="o1" class="chip" style="left:390px;top:930px;background:#7fae6a">ÁRVORE</div>
+    <div id="o2" class="chip" style="left:700px;top:930px">SILÊNCIO</div>
+    <div id="mov" class="tira" style="top:1090px;font-size:60px">MOVIMENTO + <em>SOSSEGO</em></div>
+    <div id="fam" class="chip ouro" style="left:300px;top:1260px">FAMÍLIAS TAMBÉM</div>
+  </div></div>
+
+  <div id="s6" class="cena"><div class="zoom">
+    <div id="a6" class="tira" style="top:220px;font-size:54px">NEGÓCIO → <em>ENDEREÇO</em></div>
+    <div id="b6" class="tira" style="top:360px;font-size:54px">FAMÍLIA → <em>ESPAÇO</em></div>
+    <div id="o3" class="opcao" style="top:560px;font-size:64px">UM ANDAR A MAIS<b id="rx" class="risca"></b></div>
+    <div id="casa6"><div id="h6" class="casa" style="left:330px;top:780px;width:420px"><div class="telhado"></div><div class="corpo" style="background:#ffe7a3;clip-path:polygon(0.00% 0.00%,4.17% 0.00%,8.33% 0.00%,12.50% 0.00%,16.67% 0.00%,20.83% 0.00%,25.00% 0.00%,29.17% 0.00%,33.33% 0.00%,37.50% 0.00%,41.67% 0.00%,45.83% 0.00%,50.00% 0.00%,54.17% 0.00%,58.33% 0.00%,62.50% 0.00%,66.67% 0.00%,70.83% 0.00%,75.00% 0.00%,79.17% 0.00%,83.33% 0.00%,87.50% 0.00%,91.67% 0.00%,95.83% 0.00%,100.00% 0.00%,99.79% 4.17%,99.92% 8.33%,99.54% 12.50%,99.10% 16.67%,99.05% 20.83%,99.03% 25.00%,99.64% 29.17%,99.00% 33.33%,99.95% 37.50%,98.90% 41.67%,99.62% 45.83%,99.27% 50.00%,99.24% 54.17%,99.90% 58.33%,99.15% 62.50%,99.17% 66.67%,98.93% 70.83%,99.23% 75.00%,98.97% 79.17%,99.25% 83.33%,99.26% 87.50%,99.76% 91.67%,99.43% 95.83%,99.32% 100.00%,95.83% 99.95%,91.67% 98.87%,87.50% 99.81%,83.33% 99.57%,79.17% 99.82%,75.00% 98.84%,70.83% 99.02%,66.67% 99.77%,62.50% 98.94%,58.33% 98.99%,54.17% 99.19%,50.00% 99.20%,45.83% 99.61%,41.67% 99.53%,37.50% 99.45%,33.33% 98.98%,29.17% 99.07%,25.00% 99.22%,20.83% 99.63%,16.67% 99.70%,12.50% 99.53%,8.33% 99.56%,4.17% 99.40%,0.00% 99.79%,0.00% 95.83%,1.18% 91.67%,0.56% 87.50%,0.54% 83.33%,0.74% 79.17%,0.98% 75.00%,1.00% 70.83%,0.97% 66.67%,0.48% 62.50%,0.08% 58.33%,0.43% 54.17%,0.44% 50.00%,0.96% 45.83%,0.61% 41.67%,0.79% 37.50%,0.05% 33.33%,0.16% 29.17%,1.11% 25.00%,0.38% 20.83%,0.86% 16.67%,0.10% 12.50%,0.90% 8.33%,1.07% 4.17%)"><i class="jan"></i><i class="jan d"></i><i class="porta"></i></div></div><div class="tira" style="top:1190px;font-size:48px">UMA CASA EM <em>SÃO FRANCISCO</em></div></div>
+    <div id="pin6" class="alfinete" style="left:495px;top:760px"><b></b></div>
+  </div></div>
+
+  <div id="s7" class="cena painel-fixo"><div class="zoom">
+    <img id="logo7" src="assets/logo-pinciara.svg" class="logo" alt="Pinciara">
+    <div id="cta-a" class="mid claro" style="top:470px;font-size:54px">A GENTE CONHECE<br>ESSAS RUAS UMA A UMA</div>
+    <div id="cta-q" class="chip ouro" style="left:300px;top:720px;font-size:56px">QUER SABER MAIS?</div>
+    <div id="cta-b" class="tira" style="top:860px;font-size:58px">ESCREVE AQUI EMBAIXO</div>
+    <div id="balao" class="balao"><i class="avatar"></i><div class="bt"><span id="dg0" style="opacity:0">S</span><span id="dg1" style="opacity:0">ã</span><span id="dg2" style="opacity:0">o</span><span id="dg3" style="opacity:0"> </span><span id="dg4" style="opacity:0">F</span><span id="dg5" style="opacity:0">r</span><span id="dg6" style="opacity:0">a</span><span id="dg7" style="opacity:0">n</span><span id="dg8" style="opacity:0">c</span><span id="dg9" style="opacity:0">i</span><span id="dg10" style="opacity:0">s</span><span id="dg11" style="opacity:0">c</span><span id="dg12" style="opacity:0">o</span></div><b id="coracao" class="coracao">♥</b></div>
+    <div id="cta-c" class="chip" style="left:290px;top:1250px;font-size:52px">NOS COMENTÁRIOS ↓</div>
+  </div></div>
+
+  <div id="wipe" style="clip-path:polygon(0.00% 0.00%,4.17% 0.00%,8.33% 0.00%,12.50% 0.00%,16.67% 0.00%,20.83% 0.00%,25.00% 0.00%,29.17% 0.00%,33.33% 0.00%,37.50% 0.00%,41.67% 0.00%,45.83% 0.00%,50.00% 0.00%,54.17% 0.00%,58.33% 0.00%,62.50% 0.00%,66.67% 0.00%,70.83% 0.00%,75.00% 0.00%,79.17% 0.00%,83.33% 0.00%,87.50% 0.00%,91.67% 0.00%,95.83% 0.00%,100.00% 0.00%,100.00% 4.17%,100.00% 8.33%,100.00% 12.50%,100.00% 16.67%,100.00% 20.83%,100.00% 25.00%,100.00% 29.17%,100.00% 33.33%,100.00% 37.50%,100.00% 41.67%,100.00% 45.83%,100.00% 50.00%,100.00% 54.17%,100.00% 58.33%,100.00% 62.50%,100.00% 66.67%,100.00% 70.83%,100.00% 75.00%,100.00% 79.17%,100.00% 83.33%,100.00% 87.50%,100.00% 91.67%,100.00% 95.83%,100.00% 100.00%,95.83% 100.00%,91.67% 100.00%,87.50% 100.00%,83.33% 100.00%,79.17% 100.00%,75.00% 100.00%,70.83% 100.00%,66.67% 100.00%,62.50% 100.00%,58.33% 100.00%,54.17% 100.00%,50.00% 100.00%,45.83% 100.00%,41.67% 100.00%,37.50% 100.00%,33.33% 100.00%,29.17% 100.00%,25.00% 100.00%,20.83% 100.00%,16.67% 100.00%,12.50% 100.00%,8.33% 100.00%,4.17% 100.00%,0.00% 100.00%,1.44% 95.83%,1.73% 91.67%,0.06% 87.50%,0.15% 83.33%,1.35% 79.17%,1.52% 75.00%,0.24% 70.83%,0.29% 66.67%,1.95% 62.50%,0.63% 58.33%,1.78% 54.17%,1.75% 50.00%,1.51% 45.83%,1.59% 41.67%,0.49% 37.50%,1.83% 33.33%,1.34% 29.17%,0.55% 25.00%,0.71% 20.83%,1.35% 16.67%,1.99% 12.50%,1.00% 8.33%,0.56% 4.17%)"><div class="fita" style="left:-40px;top:300px;rotate:-30deg"></div><div class="fita" style="left:-40px;top:1500px;rotate:25deg"></div></div>
+  <div id="legendas" class="clip" data-start="0" data-duration="66.36" data-track-index="3" data-track-kind="captions">
+    <p id="leg0" class="leg"><span>Já reparou quanta</span></p>
+    <p id="leg1" class="leg"><span><em>casa</em> em São</span></p>
+    <p id="leg2" class="leg"><span>Francisco</span></p>
+    <p id="leg3" class="leg"><span>não é mais</span></p>
+    <p id="leg4" class="leg"><span><em>casa?</em></span></p>
+    <p id="leg5" class="leg"><span>Consultório,</span></p>
+    <p id="leg6" class="leg"><span>restaurante, escritório…</span></p>
+    <p id="leg7" class="leg"><span>restaurante, escritório…</span></p>
+    <p id="leg8" class="leg"><span>Tudo funcionando em</span></p>
+    <p id="leg9" class="leg"><span><em>casa</em> de rua,</span></p>
+    <p id="leg10" class="leg"><span>com jardim e</span></p>
+    <p id="leg11" class="leg"><span>garagem.</span></p>
+    <p id="leg12" class="leg"><span>E isso não</span></p>
+    <p id="leg13" class="leg"><span>é por <em>acaso.</em></span></p>
+    <p id="leg14" class="leg"><span>São Francisco fica</span></p>
+    <p id="leg15" class="leg"><span>no meio de</span></p>
+    <p id="leg16" class="leg"><span>alguns dos bairros</span></p>
+    <p id="leg17" class="leg"><span>com maior <em>renda</em></span></p>
+    <p id="leg18" class="leg"><span>de Niterói.</span></p>
+    <p id="leg19" class="leg"><span>Icaraí de um</span></p>
+    <p id="leg20" class="leg"><span>lado,</span></p>
+    <p id="leg21" class="leg"><span>Charitas do outro,</span></p>
+    <p id="leg22" class="leg"><span>e a Região</span></p>
+    <p id="leg23" class="leg"><span>Oceânica a um</span></p>
+    <p id="leg24" class="leg"><span><em>túnel</em> de distância.</span></p>
+    <p id="leg25" class="leg"><span>O cliente que</span></p>
+    <p id="leg26" class="leg"><span>todo negócio quer</span></p>
+    <p id="leg27" class="leg"><span>mora a poucos</span></p>
+    <p id="leg28" class="leg"><span><em>minutos.</em></span></p>
+    <p id="leg29" class="leg"><span>E tem o</span></p>
+    <p id="leg30" class="leg"><span>que sala comercial</span></p>
+    <p id="leg31" class="leg"><span>em <em>prédio</em> quase</span></p>
+    <p id="leg32" class="leg"><span>nunca tem:</span></p>
+    <p id="leg33" class="leg"><span><em>estacionamento,</em></span></p>
+    <p id="leg34" class="leg"><span><em>fachada</em> própria e</span></p>
+    <p id="leg35" class="leg"><span><em>espaço.</em></span></p>
+    <p id="leg36" class="leg"><span>Pra uma clínica,</span></p>
+    <p id="leg37" class="leg"><span>isso é <em>conforto</em></span></p>
+    <p id="leg38" class="leg"><span>pro paciente.</span></p>
+    <p id="leg39" class="leg"><span>Pra um restaurante,</span></p>
+    <p id="leg40" class="leg"><span>é cliente que</span></p>
+    <p id="leg41" class="leg"><span><em>volta.</em></span></p>
+    <p id="leg42" class="leg"><span>À noite,</span></p>
+    <p id="leg43" class="leg"><span>a orla enche</span></p>
+    <p id="leg44" class="leg"><span>de bar e</span></p>
+    <p id="leg45" class="leg"><span>restaurante.</span></p>
+    <p id="leg46" class="leg"><span>De dia,</span></p>
+    <p id="leg47" class="leg"><span>a rua é</span></p>
+    <p id="leg48" class="leg"><span>de bairro:</span></p>
+    <p id="leg49" class="leg"><span>árvore, silêncio.</span></p>
+    <p id="leg50" class="leg"><span>árvore, silêncio.</span></p>
+    <p id="leg51" class="leg"><span>É raro um</span></p>
+    <p id="leg52" class="leg"><span>lugar ter movimento</span></p>
+    <p id="leg53" class="leg"><span>sem perder o</span></p>
+    <p id="leg54" class="leg"><span><em>sossego.</em></span></p>
+    <p id="leg55" class="leg"><span>Por isso tanta</span></p>
+    <p id="leg56" class="leg"><span><em>família</em> também escolhe</span></p>
+    <p id="leg57" class="leg"><span>morar aqui.</span></p>
+    <p id="leg58" class="leg"><span>Então se você</span></p>
+    <p id="leg59" class="leg"><span>tem um negócio</span></p>
+    <p id="leg60" class="leg"><span>procurando <em>endereço,</em></span></p>
+    <p id="leg61" class="leg"><span>ou uma <em>família</em></span></p>
+    <p id="leg62" class="leg"><span>procurando <em>espaço,</em></span></p>
+    <p id="leg63" class="leg"><span>talvez a resposta</span></p>
+    <p id="leg64" class="leg"><span>não seja um</span></p>
+    <p id="leg65" class="leg"><span>andar a mais</span></p>
+    <p id="leg66" class="leg"><span>num <em>prédio.</em></span></p>
+    <p id="leg67" class="leg"><span>Talvez seja uma</span></p>
+    <p id="leg68" class="leg"><span><em>casa</em> em São</span></p>
+    <p id="leg69" class="leg"><span>Francisco.</span></p>
+    <p id="leg70" class="leg"><span>A gente está</span></p>
+    <p id="leg71" class="leg"><span>no bairro e</span></p>
+    <p id="leg72" class="leg"><span>conhece essas ruas</span></p>
+    <p id="leg73" class="leg"><span>uma a uma.</span></p>
+    <p id="leg74" class="leg"><span>Quer saber mais?</span></p>
+    <p id="leg75" class="leg"><span>Escreve "São Francisco"</span></p>
+    <p id="leg76" class="leg"><span>aqui nos <em>comentários.</em></span></p>
+  </div>
+<audio id="voz-c1-0" src="assets/voz/c1_0.mp3" data-start="0.350" data-duration="1.911" data-track-index="4"></audio>
+<audio id="voz-c1-1" src="assets/voz/c1_1.mp3" data-start="2.361" data-duration="1.208" data-track-index="5"></audio>
+<audio id="voz-c2-0" src="assets/voz/c2_0.mp3" data-start="4.419" data-duration="2.457" data-track-index="4"></audio>
+<audio id="voz-c2-1" src="assets/voz/c2_1.mp3" data-start="7.176" data-duration="2.732" data-track-index="5"></audio>
+<audio id="voz-c2-2" src="assets/voz/c2_2.mp3" data-start="10.208" data-duration="1.619" data-track-index="4"></audio>
+<audio id="voz-c3-0" src="assets/voz/c3_0.mp3" data-start="12.677" data-duration="3.664" data-track-index="5"></audio>
+<audio id="voz-c3-1" src="assets/voz/c3_1.mp3" data-start="16.641" data-duration="1.673" data-track-index="4"></audio>
+<audio id="voz-c3-2" src="assets/voz/c3_2.mp3" data-start="18.414" data-duration="2.022" data-track-index="5"></audio>
+<audio id="voz-c3-3" src="assets/voz/c3_3.mp3" data-start="20.736" data-duration="1.838" data-track-index="4"></audio>
+<audio id="voz-c3-4" src="assets/voz/c3_4.mp3" data-start="22.673" data-duration="1.357" data-track-index="5"></audio>
+<audio id="voz-c4-0" src="assets/voz/c4_0.mp3" data-start="24.880" data-duration="2.681" data-track-index="4"></audio>
+<audio id="voz-c4-1" src="assets/voz/c4_1.mp3" data-start="27.861" data-duration="2.218" data-track-index="5"></audio>
+<audio id="voz-c4-2" src="assets/voz/c4_2.mp3" data-start="30.379" data-duration="2.421" data-track-index="4"></audio>
+<audio id="voz-c4-3" src="assets/voz/c4_3.mp3" data-start="33.100" data-duration="2.015" data-track-index="5"></audio>
+<audio id="voz-c5-0" src="assets/voz/c5_0.mp3" data-start="35.965" data-duration="2.086" data-track-index="4"></audio>
+<audio id="voz-c5-1" src="assets/voz/c5_1.mp3" data-start="38.351" data-duration="2.432" data-track-index="5"></audio>
+<audio id="voz-c5-2" src="assets/voz/c5_2.mp3" data-start="41.083" data-duration="2.546" data-track-index="4"></audio>
+<audio id="voz-c5-3" src="assets/voz/c5_3.mp3" data-start="43.929" data-duration="2.541" data-track-index="5"></audio>
+<audio id="voz-c6-0" src="assets/voz/c6_0.mp3" data-start="47.319" data-duration="2.553" data-track-index="4"></audio>
+<audio id="voz-c6-1" src="assets/voz/c6_1.mp3" data-start="49.972" data-duration="1.490" data-track-index="5"></audio>
+<audio id="voz-c6-2" src="assets/voz/c6_2.mp3" data-start="51.563" data-duration="2.440" data-track-index="4"></audio>
+<audio id="voz-c6-3" src="assets/voz/c6_3.mp3" data-start="54.302" data-duration="1.908" data-track-index="5"></audio>
+<audio id="voz-c7-0" src="assets/voz/c7_0.mp3" data-start="57.060" data-duration="2.703" data-track-index="4"></audio>
+<audio id="voz-c7-1" src="assets/voz/c7_1.mp3" data-start="60.063" data-duration="1.111" data-track-index="5"></audio>
+<audio id="voz-c7-2" src="assets/voz/c7_2.mp3" data-start="61.474" data-duration="2.285" data-track-index="4"></audio>
+<audio id="trilha" src="assets/trilha.mp3" data-start="0" data-duration="66.36" data-track-index="6" data-volume="0.3"></audio>
+<audio id="sfx0" src="assets/sfx/tap.wav" data-start="0.05" data-duration="0.06" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx1" src="assets/sfx/fita.wav" data-start="0.83" data-duration="0.45" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx2" src="assets/sfx/tap.wav" data-start="2.53" data-duration="0.06" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx3" src="assets/sfx/tap.wav" data-start="2.80" data-duration="0.06" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx4" src="assets/sfx/tap.wav" data-start="3.06" data-duration="0.06" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx5" src="assets/sfx/pop.wav" data-start="3.14" data-duration="0.12" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx6" src="assets/sfx/desliza.wav" data-start="3.79" data-duration="0.50" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx7" src="assets/sfx/pop.wav" data-start="4.34" data-duration="0.12" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx8" src="assets/sfx/pop.wav" data-start="5.02" data-duration="0.12" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx9" src="assets/sfx/pop.wav" data-start="5.49" data-duration="0.12" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx10" src="assets/sfx/pop.wav" data-start="6.17" data-duration="0.12" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx11" src="assets/sfx/fita.wav" data-start="8.17" data-duration="0.45" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx12" src="assets/sfx/fita.wav" data-start="9.01" data-duration="0.45" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx13" src="assets/sfx/fita.wav" data-start="9.46" data-duration="0.45" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx14" src="assets/sfx/carimbo.wav" data-start="11.45" data-duration="0.18" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx15" src="assets/sfx/desliza.wav" data-start="12.05" data-duration="0.50" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx16" src="assets/sfx/fita.wav" data-start="12.68" data-duration="0.45" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx17" src="assets/sfx/pop.wav" data-start="15.48" data-duration="0.12" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx18" src="assets/sfx/fita.wav" data-start="16.64" data-duration="0.45" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx19" src="assets/sfx/fita.wav" data-start="18.31" data-duration="0.45" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx20" src="assets/sfx/fita.wav" data-start="18.59" data-duration="0.45" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx21" src="assets/sfx/tap.wav" data-start="19.54" data-duration="0.06" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx22" src="assets/sfx/pop.wav" data-start="20.74" data-duration="0.12" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx23" src="assets/sfx/carimbo.wav" data-start="23.19" data-duration="0.18" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx24" src="assets/sfx/desliza.wav" data-start="24.26" data-duration="0.50" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx25" src="assets/sfx/desliza.wav" data-start="24.88" data-duration="0.50" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx26" src="assets/sfx/pop.wav" data-start="27.01" data-duration="0.12" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx27" src="assets/sfx/tap.wav" data-start="27.86" data-duration="0.06" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx28" src="assets/sfx/tap.wav" data-start="28.71" data-duration="0.06" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx29" src="assets/sfx/tap.wav" data-start="29.66" data-duration="0.06" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx30" src="assets/sfx/desliza.wav" data-start="30.38" data-duration="0.50" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx31" src="assets/sfx/desliza.wav" data-start="33.10" data-duration="0.50" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx32" src="assets/sfx/desliza.wav" data-start="35.34" data-duration="0.50" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx33" src="assets/sfx/pop.wav" data-start="38.05" data-duration="0.12" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx34" src="assets/sfx/pop.wav" data-start="39.64" data-duration="0.12" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx35" src="assets/sfx/pop.wav" data-start="39.92" data-duration="0.12" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx36" src="assets/sfx/pop.wav" data-start="40.31" data-duration="0.12" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx37" src="assets/sfx/desliza.wav" data-start="42.06" data-duration="0.50" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx38" src="assets/sfx/pop.wav" data-start="44.69" data-duration="0.12" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx39" src="assets/sfx/desliza.wav" data-start="46.69" data-duration="0.50" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx40" src="assets/sfx/fita.wav" data-start="47.32" data-duration="0.45" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx41" src="assets/sfx/fita.wav" data-start="49.97" data-duration="0.45" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx42" src="assets/sfx/caneta.wav" data-start="53.57" data-duration="0.35" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx43" src="assets/sfx/carimbo.wav" data-start="54.78" data-duration="0.18" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx44" src="assets/sfx/alfinete.wav" data-start="55.92" data-duration="0.15" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx45" src="assets/sfx/desliza.wav" data-start="56.44" data-duration="0.50" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx46" src="assets/sfx/pop.wav" data-start="60.06" data-duration="0.12" data-track-index="9" data-volume="0.55"></audio>
+<audio id="sfx47" src="assets/sfx/desliza.wav" data-start="61.47" data-duration="0.50" data-track-index="10" data-volume="0.55"></audio>
+<audio id="sfx48" src="assets/sfx/pop.wav" data-start="61.87" data-duration="0.12" data-track-index="7" data-volume="0.55"></audio>
+<audio id="sfx49" src="assets/sfx/tap.wav" data-start="63.11" data-duration="0.06" data-track-index="8" data-volume="0.55"></audio>
+<audio id="sfx50" src="assets/sfx/pop.wav" data-start="64.26" data-duration="0.12" data-track-index="9" data-volume="0.55"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set("#wipe",{x:1200},0.00);
+tl.set("#h0",{rotation:-0.88},0.00);
+tl.set("#h1",{rotation:-1.75},0.00);
+tl.set("#h2",{rotation:0.75},0.00);
+tl.set("#p0",{rotation:-2.14},0.00);
+tl.set("#p1",{rotation:0.18},0.00);
+tl.set("#p2",{rotation:-0.67},0.00);
+tl.set("#q1",{rotation:-2.21},0.00);
+tl.set("#k0",{rotation:0.04},0.00);
+tl.set("#k1",{rotation:-2.31},0.00);
+tl.set("#k2",{rotation:-0.33},0.00);
+tl.set("#k3",{rotation:-2.15},0.00);
+tl.set("#rot2",{rotation:-2.05},0.00);
+tl.set("#jg",{rotation:-0.38},0.00);
+tl.set("#gr",{rotation:1.63},0.00);
+tl.set("#acaso",{rotation:-1.88},0.00);
+tl.set("#renda",{rotation:-1.38},0.00);
+tl.set("#m-ic",{rotation:0.64},0.00);
+tl.set("#m-ch",{rotation:2.24},0.00);
+tl.set("#m-ro",{rotation:0.39},0.00);
+tl.set("#tun",{rotation:-0.52},0.00);
+tl.set("#min",{rotation:2.38},0.00);
+tl.set("#pr4",{rotation:-2.27},0.00);
+tl.set("#cs4",{rotation:1.79},0.00);
+tl.set("#sv",{rotation:-1.05},0.00);
+tl.set("#ck0",{rotation:-1.78},0.00);
+tl.set("#ck1",{rotation:-1.91},0.00);
+tl.set("#ck2",{rotation:-0.96},0.00);
+tl.set("#r0",{rotation:1.58},0.00);
+tl.set("#r1",{rotation:-1.6},0.00);
+tl.set("#dn",{rotation:0.41},0.00);
+tl.set("#mov",{rotation:0.69},0.00);
+tl.set("#fam",{rotation:-0.64},0.00);
+tl.set("#o0",{rotation:0.24},0.00);
+tl.set("#o1",{rotation:-2.19},0.00);
+tl.set("#o2",{rotation:-2.2},0.00);
+tl.set("#o3",{rotation:-1.47},0.00);
+tl.set("#a6",{rotation:0.9},0.00);
+tl.set("#b6",{rotation:-0.36},0.00);
+tl.set("#cta-a",{rotation:-0.93},0.00);
+tl.set("#cta-q",{rotation:0.43},0.00);
+tl.set("#cta-b",{rotation:-0.23},0.00);
+tl.set("#cta-c",{rotation:-1.0},0.00);
+tl.set("#balao",{rotation:1.47},0.00);
+tl.set("#acaso, #min",{rotation:-6},0.00);
+tl.set("#leg0 span",{rotation:0.6},0.00);
+tl.set("#leg1 span",{rotation:-0.77},0.00);
+tl.set("#leg2 span",{rotation:0.22},0.00);
+tl.set("#leg3 span",{rotation:0.08},0.00);
+tl.set("#leg4 span",{rotation:1.13},0.00);
+tl.set("#leg5 span",{rotation:0.69},0.00);
+tl.set("#leg6 span",{rotation:-0.64},0.00);
+tl.set("#leg7 span",{rotation:1.44},0.00);
+tl.set("#leg8 span",{rotation:-1.15},0.00);
+tl.set("#leg9 span",{rotation:-0.25},0.00);
+tl.set("#leg10 span",{rotation:0.77},0.00);
+tl.set("#leg11 span",{rotation:-1.04},0.00);
+tl.set("#leg12 span",{rotation:-0.03},0.00);
+tl.set("#leg13 span",{rotation:-1.38},0.00);
+tl.set("#leg14 span",{rotation:0.5},0.00);
+tl.set("#leg15 span",{rotation:0.79},0.00);
+tl.set("#leg16 span",{rotation:0.22},0.00);
+tl.set("#leg17 span",{rotation:1.13},0.00);
+tl.set("#leg18 span",{rotation:-0.56},0.00);
+tl.set("#leg19 span",{rotation:0.59},0.00);
+tl.set("#leg20 span",{rotation:0.28},0.00);
+tl.set("#leg21 span",{rotation:0.24},0.00);
+tl.set("#leg22 span",{rotation:-0.13},0.00);
+tl.set("#leg23 span",{rotation:1.02},0.00);
+tl.set("#leg24 span",{rotation:1.33},0.00);
+tl.set("#leg25 span",{rotation:-0.08},0.00);
+tl.set("#leg26 span",{rotation:0.49},0.00);
+tl.set("#leg27 span",{rotation:-1.32},0.00);
+tl.set("#leg28 span",{rotation:0.6},0.00);
+tl.set("#leg29 span",{rotation:0.44},0.00);
+tl.set("#leg30 span",{rotation:1.48},0.00);
+tl.set("#leg31 span",{rotation:0.97},0.00);
+tl.set("#leg32 span",{rotation:-0.65},0.00);
+tl.set("#leg33 span",{rotation:-0.34},0.00);
+tl.set("#leg34 span",{rotation:0.51},0.00);
+tl.set("#leg35 span",{rotation:-1.43},0.00);
+tl.set("#leg36 span",{rotation:-0.11},0.00);
+tl.set("#leg37 span",{rotation:-1.0},0.00);
+tl.set("#leg38 span",{rotation:-1.15},0.00);
+tl.set("#leg39 span",{rotation:-1.32},0.00);
+tl.set("#leg40 span",{rotation:0.8},0.00);
+tl.set("#leg41 span",{rotation:-1.11},0.00);
+tl.set("#leg42 span",{rotation:-0.76},0.00);
+tl.set("#leg43 span",{rotation:-0.33},0.00);
+tl.set("#leg44 span",{rotation:1.11},0.00);
+tl.set("#leg45 span",{rotation:-1.26},0.00);
+tl.set("#leg46 span",{rotation:-0.15},0.00);
+tl.set("#leg47 span",{rotation:0.15},0.00);
+tl.set("#leg48 span",{rotation:1.15},0.00);
+tl.set("#leg49 span",{rotation:0.96},0.00);
+tl.set("#leg50 span",{rotation:1.09},0.00);
+tl.set("#leg51 span",{rotation:-0.66},0.00);
+tl.set("#leg52 span",{rotation:-0.25},0.00);
+tl.set("#leg53 span",{rotation:-0.42},0.00);
+tl.set("#leg54 span",{rotation:1.15},0.00);
+tl.set("#leg55 span",{rotation:1.37},0.00);
+tl.set("#leg56 span",{rotation:-1.05},0.00);
+tl.set("#leg57 span",{rotation:-0.97},0.00);
+tl.set("#leg58 span",{rotation:-0.8},0.00);
+tl.set("#leg59 span",{rotation:-0.8},0.00);
+tl.set("#leg60 span",{rotation:-0.05},0.00);
+tl.set("#leg61 span",{rotation:0.27},0.00);
+tl.set("#leg62 span",{rotation:-0.71},0.00);
+tl.set("#leg63 span",{rotation:-1.49},0.00);
+tl.set("#leg64 span",{rotation:-0.24},0.00);
+tl.set("#leg65 span",{rotation:-0.39},0.00);
+tl.set("#leg66 span",{rotation:0.2},0.00);
+tl.set("#leg67 span",{rotation:1.36},0.00);
+tl.set("#leg68 span",{rotation:0.57},0.00);
+tl.set("#leg69 span",{rotation:0.05},0.00);
+tl.set("#leg70 span",{rotation:0.35},0.00);
+tl.set("#leg71 span",{rotation:0.53},0.00);
+tl.set("#leg72 span",{rotation:-1.34},0.00);
+tl.set("#leg73 span",{rotation:1.2},0.00);
+tl.set("#leg74 span",{rotation:0.84},0.00);
+tl.set("#leg75 span",{rotation:1.12},0.00);
+tl.set("#leg76 span",{rotation:0.89},0.00);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"steps(9)"},3.79);
+tl.set("#s1",{opacity:0},4.14);
+tl.set("#s2",{opacity:1},4.14);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"steps(9)"},12.05);
+tl.set("#s2",{opacity:0},12.40);
+tl.set("#s3",{opacity:1},12.40);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"steps(9)"},24.26);
+tl.set("#s3",{opacity:0},24.61);
+tl.set("#s4",{opacity:1},24.61);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"steps(9)"},35.34);
+tl.set("#s4",{opacity:0},35.69);
+tl.set("#s5",{opacity:1},35.69);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"steps(9)"},46.69);
+tl.set("#s5",{opacity:0},47.04);
+tl.set("#s6",{opacity:1},47.04);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"steps(9)"},56.44);
+tl.set("#s6",{opacity:0},56.79);
+tl.set("#s7",{opacity:1},56.79);
+tl.fromTo("#s1 .zoom",{scale:1},{scale:1.025,duration:4.14,ease:"none"},0.00);
+tl.fromTo("#s2 .zoom",{scale:1},{scale:1.025,duration:8.26,ease:"none"},4.14);
+tl.fromTo("#s3 .zoom",{scale:1},{scale:1.025,duration:12.20,ease:"none"},12.40);
+tl.fromTo("#s4 .zoom",{scale:1},{scale:1.025,duration:11.08,ease:"none"},24.61);
+tl.fromTo("#s5 .zoom",{scale:1},{scale:1.025,duration:11.35,ease:"none"},35.69);
+tl.fromTo("#s6 .zoom",{scale:1},{scale:1.025,duration:9.74,ease:"none"},47.04);
+tl.fromTo("#s7 .zoom",{scale:1},{scale:1.025,duration:9.57,ease:"none"},56.79);
+tl.from("#n0",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.05);
+tl.from("#n1",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.09);
+tl.from("#n2",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.12);
+tl.from("#n4",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.19);
+tl.from("#n5",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.23);
+tl.from("#n6",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.26);
+tl.from("#n7",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.30);
+tl.from("#n8",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.33);
+tl.from("#n9",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.37);
+tl.from("#n10",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.40);
+tl.from("#n11",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.43);
+tl.from("#n12",{scale:2,opacity:0,duration:0.25,ease:"steps(3)"},0.47);
+tl.from("#h0",{y:500,opacity:0,duration:0.4,ease:"steps(5)"},0.83);
+tl.from("#h1",{y:500,opacity:0,duration:0.4,ease:"steps(5)"},0.95);
+tl.from("#h2",{y:500,opacity:0,duration:0.4,ease:"steps(5)"},1.07);
+tl.from("#p0",{y:-700,opacity:0,duration:0.3,ease:"steps(4)"},2.28);
+tl.from("#p1",{y:-700,opacity:0,duration:0.3,ease:"steps(4)"},2.55);
+tl.from("#p2",{y:-700,opacity:0,duration:0.3,ease:"steps(4)"},2.81);
+tl.from("#q1",{scale:0.3,opacity:0,rotation:-14,duration:0.35,ease:"steps(4)"},3.14);
+tl.from("#k0",{scale:0.3,opacity:0,rotation:-14,duration:0.3,ease:"steps(4)"},4.34);
+tl.from("#k1",{scale:0.3,opacity:0,rotation:-14,duration:0.3,ease:"steps(4)"},5.02);
+tl.from("#k2",{scale:0.3,opacity:0,rotation:-14,duration:0.3,ease:"steps(4)"},5.49);
+tl.from("#k3",{scale:0.3,opacity:0,rotation:-14,duration:0.3,ease:"steps(4)"},6.17);
+tl.from("#rot2",{y:-200,opacity:0,duration:0.4,ease:"steps(5)"},8.09);
+tl.from("#jg",{x:-600,opacity:0,duration:0.3,ease:"steps(4)"},8.93);
+tl.from("#gr",{x:600,opacity:0,duration:0.3,ease:"steps(4)"},9.38);
+tl.from("#acaso",{scale:2.5,opacity:0,duration:0.3,ease:"steps(4)"},11.27);
+tl.from("#m-sf",{scale:0.4,opacity:0,duration:0.4,ease:"steps(5)"},12.68);
+tl.from("#renda",{scale:0.3,opacity:0,rotation:-14,duration:0.35,ease:"steps(4)"},15.40);
+tl.from("#m-ic",{y:300,opacity:0,duration:0.35,ease:"steps(4)"},16.56);
+tl.from("#m-ch",{y:300,opacity:0,duration:0.35,ease:"steps(4)"},18.23);
+tl.from("#m-ro",{y:300,opacity:0,duration:0.35,ease:"steps(4)"},18.51);
+tl.from("#tun",{scaleY:0,transformOrigin:"top center",duration:0.35,ease:"steps(4)"},19.46);
+tl.from("#bq0",{scale:0,opacity:0,duration:0.3,ease:"steps(4)"},20.74);
+tl.from("#bq1",{scale:0,opacity:0,duration:0.3,ease:"steps(4)"},20.86);
+tl.from("#bq2",{scale:0,opacity:0,duration:0.3,ease:"steps(4)"},20.98);
+tl.from("#bq3",{scale:0,opacity:0,duration:0.3,ease:"steps(4)"},21.10);
+tl.from("#bq4",{scale:0,opacity:0,duration:0.3,ease:"steps(4)"},21.22);
+tl.to("#bqs",{y:-60,duration:0.6,ease:"steps(7)"},22.67);
+tl.from("#min",{scale:2.5,opacity:0,duration:0.3,ease:"steps(4)"},23.01);
+tl.from("#pr4",{y:600,opacity:0,duration:0.4,ease:"steps(5)"},24.88);
+tl.from("#sv",{scale:0.3,opacity:0,rotation:-14,duration:0.3,ease:"steps(4)"},26.93);
+tl.from("#cs4",{y:600,opacity:0,duration:0.4,ease:"steps(5)"},27.16);
+tl.from("#v0",{x:-200,opacity:0,duration:0.25,ease:"steps(3)"},27.86);
+tl.from("#v1",{x:-200,opacity:0,duration:0.25,ease:"steps(3)"},27.96);
+tl.from("#v2",{x:-200,opacity:0,duration:0.25,ease:"steps(3)"},28.06);
+tl.from("#v3",{x:-200,opacity:0,duration:0.25,ease:"steps(3)"},28.16);
+tl.from("#ck0",{x:-300,opacity:0,duration:0.3,ease:"steps(4)"},27.78);
+tl.from("#ck1",{x:-300,opacity:0,duration:0.3,ease:"steps(4)"},28.63);
+tl.from("#ck2",{x:-300,opacity:0,duration:0.3,ease:"steps(4)"},29.58);
+tl.to("#g4a, #sv",{opacity:0,duration:0.25,ease:"steps(3)"},30.13);
+tl.from("#r0",{x:700,duration:0.35,ease:"steps(4)"},30.30);
+tl.to("#r0 em",{scale:1.12,duration:0.2,ease:"steps(2)"},31.62);
+tl.from("#r1",{x:-700,duration:0.35,ease:"steps(4)"},33.02);
+tl.to("#r1 em",{scale:1.12,duration:0.2,ease:"steps(2)"},35.11);
+tl.from("#dn",{y:300,opacity:0,duration:0.4,ease:"steps(5)"},35.96);
+tl.set("#lz0",{opacity:1},38.05);
+tl.set("#lz1",{opacity:1},38.05);
+tl.set("#lz2",{opacity:1},38.05);
+tl.set("#lz3",{opacity:1},38.05);
+tl.set("#lz4",{opacity:1},38.05);
+tl.set("#lz5",{opacity:1},38.05);
+tl.set("#lz6",{opacity:1},38.05);
+tl.set("#lz7",{opacity:1},38.05);
+tl.to("#dn",{backgroundColor:"#9fb7cf",duration:0.5,ease:"steps(6)"},38.27);
+tl.to("#lua5",{y:-300,opacity:0,duration:0.5,ease:"steps(6)"},38.27);
+tl.from("#sol5",{y:300,opacity:0,duration:0.5,ease:"steps(6)"},38.27);
+tl.to(".lz",{opacity:0,duration:0.3,ease:"steps(4)"},38.27);
+tl.to(".orla",{backgroundColor:"#6d8a5a",duration:0.4,ease:"steps(5)"},38.27);
+tl.set("#dn-a",{opacity:0},38.27).set("#dn-b",{opacity:1},38.27);
+tl.from("#o0",{scale:0.3,opacity:0,rotation:-14,duration:0.3,ease:"steps(4)"},39.56);
+tl.from("#o1",{scale:0.3,opacity:0,rotation:-14,duration:0.3,ease:"steps(4)"},39.84);
+tl.from("#o2",{scale:0.3,opacity:0,rotation:-14,duration:0.3,ease:"steps(4)"},40.23);
+tl.from("#mov",{x:-1100,duration:0.4,ease:"steps(5)"},41.98);
+tl.to("#mov em",{scale:1.12,duration:0.2,ease:"steps(2)"},43.19);
+tl.from("#fam",{scale:0.3,opacity:0,rotation:-14,duration:0.35,ease:"steps(4)"},44.61);
+tl.from("#a6",{x:-700,duration:0.35,ease:"steps(4)"},47.32);
+tl.from("#b6",{x:700,duration:0.35,ease:"steps(4)"},49.89);
+tl.from("#o3",{y:200,opacity:0,duration:0.35,ease:"steps(4)"},52.81);
+tl.from("#rx",{scaleX:0,duration:0.3,ease:"steps(4)"},53.57);
+tl.from("#casa6",{y:-700,opacity:0,duration:0.45,ease:"steps(5)"},54.22);
+tl.from("#pin6",{y:-500,opacity:0,duration:0.35,ease:"steps(4)"},55.59);
+tl.from("#logo7",{y:-60,opacity:0,duration:0.5,ease:"steps(6)"},57.06);
+tl.from("#cta-a",{y:60,opacity:0,duration:0.4,ease:"steps(5)"},57.16);
+tl.from("#cta-q",{scale:0.3,opacity:0,rotation:-14,duration:0.35,ease:"steps(4)"},59.98);
+tl.from("#cta-b",{x:-700,duration:0.35,ease:"steps(4)"},61.39);
+tl.from("#balao",{scale:0.3,opacity:0,rotation:-14,duration:0.35,ease:"steps(4)"},61.79);
+tl.set("#dg0",{opacity:1},62.02);
+tl.set("#dg1",{opacity:1},62.08);
+tl.set("#dg2",{opacity:1},62.14);
+tl.set("#dg3",{opacity:1},62.20);
+tl.set("#dg4",{opacity:1},62.27);
+tl.set("#dg5",{opacity:1},62.33);
+tl.set("#dg6",{opacity:1},62.39);
+tl.set("#dg7",{opacity:1},62.45);
+tl.set("#dg8",{opacity:1},62.51);
+tl.set("#dg9",{opacity:1},62.57);
+tl.set("#dg10",{opacity:1},62.64);
+tl.set("#dg11",{opacity:1},62.70);
+tl.set("#dg12",{opacity:1},62.76);
+tl.from("#cta-c",{scale:0.3,opacity:0,rotation:-14,duration:0.35,ease:"steps(4)"},63.03);
+tl.to("#coracao",{scale:1.3,color:"#c62a1f",duration:0.3,ease:"steps(4)"},64.26);
+tl.to("#coracao",{scale:1,duration:0.2,ease:"steps(2)"},64.56);
+tl.set("#leg0",{opacity:1},0.35).set("#leg0",{opacity:0},1.21);
+tl.set("#leg1",{opacity:1},1.21).set("#leg1",{opacity:0},1.78);
+tl.set("#leg2",{opacity:1},1.78).set("#leg2",{opacity:0},2.36);
+tl.set("#leg3",{opacity:1},2.36).set("#leg3",{opacity:0},3.14);
+tl.set("#leg4",{opacity:1},3.14).set("#leg4",{opacity:0},3.57);
+tl.set("#leg5",{opacity:1},4.42).set("#leg5",{opacity:0},4.93);
+tl.set("#leg6",{opacity:1},4.93).set("#leg6",{opacity:0},5.90);
+tl.set("#leg7",{opacity:1},5.90).set("#leg7",{opacity:0},7.18);
+tl.set("#leg8",{opacity:1},7.18).set("#leg8",{opacity:0},8.17);
+tl.set("#leg9",{opacity:1},8.17).set("#leg9",{opacity:0},8.82);
+tl.set("#leg10",{opacity:1},8.82).set("#leg10",{opacity:0},9.46);
+tl.set("#leg11",{opacity:1},9.46).set("#leg11",{opacity:0},10.21);
+tl.set("#leg12",{opacity:1},10.21).set("#leg12",{opacity:0},10.95);
+tl.set("#leg13",{opacity:1},10.95).set("#leg13",{opacity:0},11.83);
+tl.set("#leg14",{opacity:1},12.68).set("#leg14",{opacity:0},13.58);
+tl.set("#leg15",{opacity:1},13.58).set("#leg15",{opacity:0},14.10);
+tl.set("#leg16",{opacity:1},14.10).set("#leg16",{opacity:0},15.01);
+tl.set("#leg17",{opacity:1},15.01).set("#leg17",{opacity:0},15.77);
+tl.set("#leg18",{opacity:1},15.77).set("#leg18",{opacity:0},16.64);
+tl.set("#leg19",{opacity:1},16.64).set("#leg19",{opacity:0},17.21);
+tl.set("#leg20",{opacity:1},17.21).set("#leg20",{opacity:0},17.48);
+tl.set("#leg21",{opacity:1},17.48).set("#leg21",{opacity:0},18.41);
+tl.set("#leg22",{opacity:1},18.41).set("#leg22",{opacity:0},18.91);
+tl.set("#leg23",{opacity:1},18.91).set("#leg23",{opacity:0},19.54);
+tl.set("#leg24",{opacity:1},19.54).set("#leg24",{opacity:0},20.74);
+tl.set("#leg25",{opacity:1},20.74).set("#leg25",{opacity:0},21.54);
+tl.set("#leg26",{opacity:1},21.54).set("#leg26",{opacity:0},22.67);
+tl.set("#leg27",{opacity:1},22.67).set("#leg27",{opacity:0},23.50);
+tl.set("#leg28",{opacity:1},23.50).set("#leg28",{opacity:0},24.03);
+tl.set("#leg29",{opacity:1},24.88).set("#leg29",{opacity:0},25.28);
+tl.set("#leg30",{opacity:1},25.28).set("#leg30",{opacity:0},26.22);
+tl.set("#leg31",{opacity:1},26.22).set("#leg31",{opacity:0},27.01);
+tl.set("#leg32",{opacity:1},27.01).set("#leg32",{opacity:0},27.86);
+tl.set("#leg33",{opacity:1},27.86).set("#leg33",{opacity:0},28.71);
+tl.set("#leg34",{opacity:1},28.71).set("#leg34",{opacity:0},29.66);
+tl.set("#leg35",{opacity:1},29.66).set("#leg35",{opacity:0},30.38);
+tl.set("#leg36",{opacity:1},30.38).set("#leg36",{opacity:0},31.25);
+tl.set("#leg37",{opacity:1},31.25).set("#leg37",{opacity:0},32.08);
+tl.set("#leg38",{opacity:1},32.08).set("#leg38",{opacity:0},33.10);
+tl.set("#leg39",{opacity:1},33.10).set("#leg39",{opacity:0},34.08);
+tl.set("#leg40",{opacity:1},34.08).set("#leg40",{opacity:0},34.77);
+tl.set("#leg41",{opacity:1},34.77).set("#leg41",{opacity:0},35.11);
+tl.set("#leg42",{opacity:1},35.96).set("#leg42",{opacity:0},36.39);
+tl.set("#leg43",{opacity:1},36.39).set("#leg43",{opacity:0},37.01);
+tl.set("#leg44",{opacity:1},37.01).set("#leg44",{opacity:0},37.43);
+tl.set("#leg45",{opacity:1},37.43).set("#leg45",{opacity:0},38.35);
+tl.set("#leg46",{opacity:1},38.35).set("#leg46",{opacity:0},38.66);
+tl.set("#leg47",{opacity:1},38.66).set("#leg47",{opacity:0},38.97);
+tl.set("#leg48",{opacity:1},38.97).set("#leg48",{opacity:0},39.39);
+tl.set("#leg49",{opacity:1},39.39).set("#leg49",{opacity:0},40.09);
+tl.set("#leg50",{opacity:1},40.09).set("#leg50",{opacity:0},41.08);
+tl.set("#leg51",{opacity:1},41.08).set("#leg51",{opacity:0},41.57);
+tl.set("#leg52",{opacity:1},41.57).set("#leg52",{opacity:0},42.55);
+tl.set("#leg53",{opacity:1},42.55).set("#leg53",{opacity:0},43.19);
+tl.set("#leg54",{opacity:1},43.19).set("#leg54",{opacity:0},43.93);
+tl.set("#leg55",{opacity:1},43.93).set("#leg55",{opacity:0},44.69);
+tl.set("#leg56",{opacity:1},44.69).set("#leg56",{opacity:0},45.86);
+tl.set("#leg57",{opacity:1},45.86).set("#leg57",{opacity:0},46.47);
+tl.set("#leg58",{opacity:1},47.32).set("#leg58",{opacity:0},48.03);
+tl.set("#leg59",{opacity:1},48.03).set("#leg59",{opacity:0},48.80);
+tl.set("#leg60",{opacity:1},48.80).set("#leg60",{opacity:0},49.97);
+tl.set("#leg61",{opacity:1},49.97).set("#leg61",{opacity:0},50.63);
+tl.set("#leg62",{opacity:1},50.63).set("#leg62",{opacity:0},51.56);
+tl.set("#leg63",{opacity:1},51.56).set("#leg63",{opacity:0},52.36);
+tl.set("#leg64",{opacity:1},52.36).set("#leg64",{opacity:0},52.89);
+tl.set("#leg65",{opacity:1},52.89).set("#leg65",{opacity:0},53.47);
+tl.set("#leg66",{opacity:1},53.47).set("#leg66",{opacity:0},54.30);
+tl.set("#leg67",{opacity:1},54.30).set("#leg67",{opacity:0},55.09);
+tl.set("#leg68",{opacity:1},55.09).set("#leg68",{opacity:0},55.67);
+tl.set("#leg69",{opacity:1},55.67).set("#leg69",{opacity:0},56.21);
+tl.set("#leg70",{opacity:1},57.06).set("#leg70",{opacity:0},57.70);
+tl.set("#leg71",{opacity:1},57.70).set("#leg71",{opacity:0},58.29);
+tl.set("#leg72",{opacity:1},58.29).set("#leg72",{opacity:0},59.22);
+tl.set("#leg73",{opacity:1},59.22).set("#leg73",{opacity:0},60.06);
+tl.set("#leg74",{opacity:1},60.06).set("#leg74",{opacity:0},61.47);
+tl.set("#leg75",{opacity:1},61.47).set("#leg75",{opacity:0},62.67);
+tl.set("#leg76",{opacity:1},62.67).set("#leg76",{opacity:0},66.16);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

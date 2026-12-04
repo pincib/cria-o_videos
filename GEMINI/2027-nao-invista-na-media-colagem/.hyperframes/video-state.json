@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "historyId": "33707cc2-8fcb-443e-912a-758db3075ea3",
+  "currentRevision": "c780535e-7cea-4f93-b839-f516afdd512c",
+  "pendingChanges": false,
+  "files": {
+    "assets/Logotipo.svg": {
+      "hash": "7d9f9faa2c6aa1e3e1f72c774636a2f1f2bd7da37f54fcf7055b646aca3ff941",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\7d\\7d9f9faa2c6aa1e3e1f72c774636a2f1f2bd7da37f54fcf7055b646aca3ff941"
+    },
+    "assets/_tmp_tts/b1_hook.mp3": {
+      "hash": "42a1e62ef54f9d685b1ba9a75bf0c1d6e81bd0ee14c5ab5251f07a68196f7b54",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\42\\42a1e62ef54f9d685b1ba9a75bf0c1d6e81bd0ee14c5ab5251f07a68196f7b54"
+    },
+    "assets/_tmp_tts/b2_pessimism.mp3": {
+      "hash": "511b9aff26212055208651a6b37d6bdda3f8041b82d4aefd85e4b6b96606bcce",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\51\\511b9aff26212055208651a6b37d6bdda3f8041b82d4aefd85e4b6b96606bcce"
+    },
+    "assets/_tmp_tts/b3_sp.mp3": {
+      "hash": "900c0dc6365a214f300c46c4ac35769b7c04d3791583ac7df73ad4caf9065051",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\90\\900c0dc6365a214f300c46c4ac35769b7c04d3791583ac7df73ad4caf9065051"
+    },
+    "assets/_tmp_tts/b4_bridge.mp3": {
+      "hash": "2e52c81dcec10ecadc441f5022f8b70dca99f636b572b1ecfa96f3b08d58348f",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\2e\\2e52c81dcec10ecadc441f5022f8b70dca99f636b572b1ecfa96f3b08d58348f"
+    },
+    "assets/_tmp_tts/b5_niteroi_today.mp3": {
+      "hash": "71e7da4335647d4622c7d90eaab93476b528d79ce2345a3864615de5169f2fe4",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\71\\71e7da4335647d4622c7d90eaab93476b528d79ce2345a3864615de5169f2fe4"
+    },
+    "assets/_tmp_tts/b6_niteroi_turn.mp3": {
+      "hash": "0a77b6be853a107522a0d0113d3aa591c1db2fee0f01df055a58f92150162252",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\0a\\0a77b6be853a107522a0d0113d3aa591c1db2fee0f01df055a58f92150162252"
+    },
+    "assets/_tmp_tts/b7_resolution.mp3": {
+      "hash": "157fd1bc2c3a477f3a8661a13b2f7a595d39b88b0883f64ee8c6c694317dbc3c",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\15\\157fd1bc2c3a477f3a8661a13b2f7a595d39b88b0883f64ee8c6c694317dbc3c"
+    },
+    "assets/_tmp_tts/b8_cta.mp3": {
+      "hash": "e75e69ab92e74635d0a3ba10aa651dd1e6f4f668dde63d68db3ecf2ff1225f94",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\e7\\e75e69ab92e74635d0a3ba10aa651dd1e6f4f668dde63d68db3ecf2ff1225f94"
+    },
+    "assets/_tmp_tts/concat.txt": {
+      "hash": "88b462050b19112b807841b1f9c30e24ecf949b16b01009409cd9832a495514f",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\88\\88b462050b19112b807841b1f9c30e24ecf949b16b01009409cd9832a495514f"
+    },
+    "assets/_tmp_tts/sil_0.mp3": {
+      "hash": "d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\d6\\d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9"
+    },
+    "assets/_tmp_tts/sil_1.mp3": {
+      "hash": "d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\d6\\d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9"
+    },
+    "assets/_tmp_tts/sil_2.mp3": {
+      "hash": "d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\d6\\d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9"
+    },
+    "assets/_tmp_tts/sil_3.mp3": {
+      "hash": "d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\d6\\d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9"
+    },
+    "assets/_tmp_tts/sil_4.mp3": {
+      "hash": "d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\d6\\d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9"
+    },
+    "assets/_tmp_tts/sil_5.mp3": {
+      "hash": "d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\d6\\d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9"
+    },
+    "assets/_tmp_tts/sil_6.mp3": {
+      "hash": "d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\d6\\d617e66481e2a6f1391a2f9aedcb7601dd81075790560247508b2b5d08e979a9"
+    },
+    "assets/narration.srt": {
+      "hash": "fac6a1d5296f36cc2d797db2826b9fd1c60133a68278614ccd9e3312c0bf3fb7",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\fa\\fac6a1d5296f36cc2d797db2826b9fd1c60133a68278614ccd9e3312c0bf3fb7"
+    },
+    "assets/narration_words.json": {
+      "hash": "22a693fda64bef2c7fe942e88a331c499925b44102a2f1d60a1e00fe3843dd11",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\22\\22a693fda64bef2c7fe942e88a331c499925b44102a2f1d60a1e00fe3843dd11"
+    },
+    "build_captions.py": {
+      "hash": "cd98804d49dc2ffb08354e2d0767694c79d7e7045b73a0d64a3c4f27706e84b4",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\cd\\cd98804d49dc2ffb08354e2d0767694c79d7e7045b73a0d64a3c4f27706e84b4"
+    },
+    "compositions/captions.html": {
+      "hash": "0e3bb3aec32b5c4a2e080fbb933889dd83d1ac921fb228db3bcfc1162b6c99b7",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\0e\\0e3bb3aec32b5c4a2e080fbb933889dd83d1ac921fb228db3bcfc1162b6c99b7"
+    },
+    "compositions/collage-stage.html": {
+      "hash": "81348b2f4b5a9bb8ccb5033452329e9438c6cfd37d45ca3770e61ed9c1293a18",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\81\\81348b2f4b5a9bb8ccb5033452329e9438c6cfd37d45ca3770e61ed9c1293a18"
+    },
+    "compositions/hud-overlay.html": {
+      "hash": "58fcd918593bdbb8b7d7406abc212566dddd132ac5dfc9e34d940a5849ae945f",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\58\\58fcd918593bdbb8b7d7406abc212566dddd132ac5dfc9e34d940a5849ae945f"
+    },
+    "generate_audio.py": {
+      "hash": "d5c80164b86739e1fca5f3b9ee52e828a6014954dbc1ffa5c4c451e5a3f9abe0",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\d5\\d5c80164b86739e1fca5f3b9ee52e828a6014954dbc1ffa5c4c451e5a3f9abe0"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "71b81f800ce8962d5f2cc14f7457cfe18a7c046d1ba3c03e582547beb883ddf5",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\71\\71b81f800ce8962d5f2cc14f7457cfe18a7c046d1ba3c03e582547beb883ddf5"
+    },
+    "package.json": {
+      "hash": "467c1c04f32ef8d42769243d10b29c16d601738c9852f84d5c787b74184a279d",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\46\\467c1c04f32ef8d42769243d10b29c16d601738c9852f84d5c787b74184a279d"
+    },
+    "assets/_tmp_tts/music_bed.wav": {
+      "hash": "4319cdfe8d6e8b0af28ed20253ddabe9f8bf0df7b2fbf31eaedd428ba5747ae6",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\43\\4319cdfe8d6e8b0af28ed20253ddabe9f8bf0df7b2fbf31eaedd428ba5747ae6"
+    },
+    "assets/_tmp_tts/sfx_collage.wav": {
+      "hash": "000b3a5c7ca232adbcf2155796a7eaf175b04b824c057f7229259f92673b19d8",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\00\\000b3a5c7ca232adbcf2155796a7eaf175b04b824c057f7229259f92673b19d8"
+    },
+    "assets/music_bed.mp3": {
+      "hash": "aae2224edf226226c0f50acaacafe5acbd5cbfb49d1503c4ecc63c8483e7e5ce",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\aa\\aae2224edf226226c0f50acaacafe5acbd5cbfb49d1503c4ecc63c8483e7e5ce"
+    },
+    "assets/narration.mp3": {
+      "hash": "f55daadc075a2fc54576136ba9da0d9d1f5938eb03d01156ae29e4f558c08378",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\f5\\f55daadc075a2fc54576136ba9da0d9d1f5938eb03d01156ae29e4f558c08378"
+    },
+    "assets/sfx_collage.mp3": {
+      "hash": "eb35b1e183631796aa5f7c86ffd31252d2c31b5461bfd6c64d9cd2a3e96200d7",
+      "content": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\eb\\eb35b1e183631796aa5f7c86ffd31252d2c31b5461bfd6c64d9cd2a3e96200d7"
+    }
+  },
+  "revisions": {
+    "c780535e-7cea-4f93-b839-f516afdd512c": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796240291744,
+      "endedAt": 1796240302224,
+      "files": {
+        "compositions/collage-stage.html": {
+          "before": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\2b\\2bc0ca204ce412651e4f95c95890bbb1c97bbe00fb6fc452f8652887dca82094",
+          "after": "C:\\Users\\berna\\.cache\\hyperframes\\history\\33707cc2-8fcb-443e-912a-758db3075ea3\\blobs\\81\\81348b2f4b5a9bb8ccb5033452329e9438c6cfd37d45ca3770e61ed9c1293a18"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "a8144513-4fbc-44f4-bb29-18bfc3b1f32e"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "a8144513-4fbc-44f4-bb29-18bfc3b1f32e",
+        "scope": "project",
+        "report": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\checks\\a8144513-4fbc-44f4-bb29-18bfc3b1f32e.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796240180362,
+        "contentHash": "f2eba1182c6e539ce434ec461e943d532a3f85ee687339c4b8e98c6b13c247e0",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-12"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-0",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-00-at-0.2s.png",
+        "time": 0.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233041,
+        "contentHash": "6a31fc9e651531b996046a3b3d9bc3031f4e4c12f63932789afb4d426de8881d",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-1",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-01-at-8.8s.png",
+        "time": 8.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233041,
+        "contentHash": "126aa624f4202f59705468e273452a46e7c32adb53a394861ff626ef208cd004",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-2",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-02-at-18s.png",
+        "time": 18,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233042,
+        "contentHash": "76cd4e7ab4a4ff964fce18ed8848e7bc1aac00921cbb831b8ee3de0c7ea02ae4",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-3",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-03-at-46s.png",
+        "time": 46,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233042,
+        "contentHash": "615b204dc82ab73a4c83d94059396e6153c034c58db11be811d7598219d8ad55",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-4",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-04-at-58.5s.png",
+        "time": 58.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233043,
+        "contentHash": "40ee517956f9785ce01dc7c38ce5a4c83b0e27b4b8e49e9713b98f1cbc5d5ad4",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-5",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-05-at-67s.png",
+        "time": 67,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233046,
+        "contentHash": "4f558a1c2b91ca293133cd0651f567c52d620889f41922b1d29949c39556d5b8",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-6",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-06-at-73.5s.png",
+        "time": 73.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233046,
+        "contentHash": "80ddfdcffebb3970ae4afc726a81f77ed7aa1f26969af8bb7cbcc7bdea88be25",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-7",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-07-at-83s.png",
+        "time": 83,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233051,
+        "contentHash": "a93f4cde431b832a55f5fc63a64bb8a3697895da195930959a37be5bbfee96cc",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-8",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-08-at-98s.png",
+        "time": 98,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233052,
+        "contentHash": "0a832dce96c648c55f713843903b1df502c3fe3673ebfc1e9a29a7529e3cd6ec",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-9",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-09-at-117.5s.png",
+        "time": 117.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233053,
+        "contentHash": "f6bb10adb9ef008aa8451edd957b2e40884547d127a0c051d8e7321f2437de7e",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-10",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-10-at-123s.png",
+        "time": 123,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233054,
+        "contentHash": "e75c8a621a9a52fa59b0d852785cf091e92b75cc0762c1e5805c7fe7c88ab6d7",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-11",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-11-at-131s.png",
+        "time": 131,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233059,
+        "contentHash": "90a7683ebcbe97f8c5910e189e4d561d49fdd995693a4cd19387e722cc1ff417",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "beb314e1-f3ae-4af0-bc1e-ce6de8e9801c-12",
+        "image": "C:\\Users\\berna\\Desktop\\ideias_video-imobiliária\\GEMINI\\2027-nao-invista-na-media-colagem\\.hyperframes\\artifacts\\snapshots\\fae4966c-dc31-482d-ac2e-3d6d1d269da3\\frame-12-at-132.25s.png",
+        "time": 132.25,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796240233060,
+        "contentHash": "249316681a2677489fe5b1ed5f49ae3083437e888c00e02681ac256f94afe741",
+        "revision": null,
+        "inputFingerprint": "324282dedd987d34d31e71b0bfb056e485d96bd05e3a56dbe96e4d8385871953",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}

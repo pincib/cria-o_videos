@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- GERADO por build.py: edite build.py / estilo.css e rode python build.py -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #b8875a; }
+#root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Montserrat", sans-serif; }
+:root { --ouro: #ffbb00; --marinho: #1f2d4a; --papel: #f4f1ea; }
+em { font-style: normal; }
+
+/* Papelão kraft com a borda ondulada (miolo corrugado) à mostra */
+#mesa, .kraft {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.07) 0 2px, transparent 3px) 0 0 / 23px 31px,
+    radial-gradient(circle at 70% 60%, rgba(60,30,0,.08) 0 1.5px, transparent 2.5px) 0 0 / 17px 19px,
+    linear-gradient(160deg, #c99a68, #b7875a 60%, #a97b50);
+}
+#mesa { position: absolute; inset: 0; }
+#mesa::before, #mesa::after { content: ""; position: absolute; top: 0; bottom: 0; width: 34px;
+  background: repeating-linear-gradient(180deg, #8f663f 0 9px, #d4a978 9px 18px); }
+#mesa::before { left: 0; } #mesa::after { right: 0; }
+
+.folha { position: absolute; inset: 0; filter: drop-shadow(-10px 0 14px rgba(0,0,0,.35)); }
+.mapa { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pecas { position: absolute; inset: 0; }
+
+/* sombra curta de recorte colado */
+.papel, .etiqueta, .tira, .balao, .letra, .predio, .selo, .recorte-j, .recorte-m, .casinha, .boneco, .graf i, .seta {
+  box-shadow: 2px 5px 0 rgba(0,0,0,.16), 3px 9px 14px rgba(0,0,0,.22);
+}
+
+/* Jornal (a média) */
+.jornal-meia { position: absolute; left: 70px; top: 220px; width: 940px; height: 1200px; }
+.jornal-fundo { position: absolute; inset: 0; background:
+  repeating-linear-gradient(180deg, transparent 0 18px, rgba(40,40,40,.22) 18px 26px) 30px 560px / 400px 600px no-repeat,
+  repeating-linear-gradient(180deg, transparent 0 18px, rgba(40,40,40,.22) 18px 26px) 500px 560px / 410px 600px no-repeat,
+  #d8d5cd; box-shadow: 4px 10px 20px rgba(0,0,0,.35); }
+.cabeca { position: absolute; left: 70px; top: 240px; width: 940px; text-align: center; color: #2a2a2a;
+  border-bottom: 4px double #2a2a2a; padding-bottom: 10px; }
+.cabeca span { font-family: "Playfair Display"; font-weight: 700; font-size: 66px; display: block; }
+.cabeca small { font-family: "Space Mono"; font-size: 24px; letter-spacing: .2em; }
+.manchete { position: absolute; left: 70px; top: 410px; width: 940px; text-align: center; }
+.linha { margin: 14px 0; }
+.letra { display: inline-block; padding: 2px 10px; margin: 0 3px; line-height: 1.05; font-weight: 700; }
+.esp { display: inline-block; width: 36px; }
+
+.buraco { position: absolute; left: 610px; top: 980px; width: 220px; height: 220px; }
+.buraco svg, .recorte-m svg { width: 100%; height: 100%; display: block; }
+.alfinete { position: absolute; left: 702px; top: 1060px; width: 60px; height: 60px; }
+.alfinete b { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0 10%, #ffbb00 35%, #b37a00 100%);
+  box-shadow: 4px 10px 8px rgba(0,0,0,.4); }
+.fita { position: absolute; width: 300px; height: 70px; background: rgba(236,222,170,.88);
+  clip-path: polygon(2% 8%,98% 0,100% 30%,97% 60%,100% 100%,3% 94%,0 60%,3% 30%); }
+
+.boneco { position: absolute; width: 120px; transform-origin: 50% 100%; box-shadow: none; filter: drop-shadow(3px 7px 4px rgba(0,0,0,.3)); }
+.boneco svg { width: 100%; fill: var(--papel); display: block; }
+.boneco.mini { width: 56px; }
+.balao { position: absolute; background: var(--papel); color: #222; font-weight: 800; font-size: 46px; padding: 22px 30px;
+  border-radius: 40px; transform: rotate(-3deg); }
+.balao::after { content: ""; position: absolute; left: 90px; bottom: -36px; border: 22px solid transparent; border-top: 30px solid var(--papel); }
+.graf { position: absolute; display: flex; align-items: flex-end; gap: 18px; height: 280px; }
+.graf i { display: block; width: 62px; background: #8e8b85; transform-origin: 50% 100%; }
+.mao { position: absolute; left: 700px; top: 1150px; width: 300px; filter: drop-shadow(4px 10px 8px rgba(0,0,0,.35)); }
+.mao svg { width: 100%; display: block; }
+
+/* Etiquetas, tiras, carimbo */
+.etiqueta { position: absolute; background: var(--papel); color: #1d1d1d; font-weight: 800; font-size: 40px; padding: 14px 26px; letter-spacing: .02em; white-space: nowrap; }
+.etiqueta.ouro { background: var(--ouro); }
+.etiqueta.grande { font-size: 62px; }
+.etiqueta.gigante { font-size: 92px; line-height: 1.05; padding: 26px 40px; text-align: center; }
+.etiqueta em { background: var(--ouro); padding: 0 10px; }
+.etiqueta.ouro em { background: none; }
+.tira { position: absolute; left: 110px; right: 110px; text-align: center; background: var(--papel); color: #1d1d1d;
+  font-family: "Archivo Black"; font-size: 70px; padding: 10px 0;
+  clip-path: polygon(0 4%,100% 0,99% 50%,100% 100%,1% 96%,0 50%); }
+.tira em { background: var(--ouro); padding: 0 12px; }
+.carimbo { position: absolute; left: 150px; top: 880px; width: 780px; text-align: center; color: #c62a1f; font-family: "Archivo Black";
+  font-size: 96px; line-height: 1.02; border: 12px solid #c62a1f; padding: 16px; transform: rotate(-9deg);
+  mix-blend-mode: multiply; opacity: .92; }
+
+/* SP: prédios pop-up */
+.predio { position: absolute; background: linear-gradient(90deg, #c49465 0 78%, #a0703f 78%); transform-origin: 50% 100%; }
+.predio .faces { position: absolute; inset: 30px 90px 30px 30px; background: repeating-linear-gradient(180deg, #e9c98f 0 26px, transparent 26px 50px); }
+.grade { position: absolute; inset: 40px 90px 40px 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.jan { position: relative; background: #ffe28a; display: block; }
+.jan b { position: absolute; inset: 0; background: #151515; display: block; }
+.seta-up { position: absolute; left: 470px; top: 760px; width: 90px; height: 260px; background: var(--ouro);
+  clip-path: polygon(50% 0,100% 30%,68% 30%,68% 100%,32% 100%,32% 30%,0 30%); filter: drop-shadow(3px 6px 0 rgba(0,0,0,.2)); }
+.selo { position: absolute; left: 445px; top: 1120px; width: 190px; height: 190px; border-radius: 50%; background: var(--papel);
+  color: #1d1d1d; font-family: "Archivo Black"; font-size: 64px; display: flex; align-items: center; justify-content: center; border: 8px solid var(--ouro); }
+
+/* Niterói */
+.noite { position: absolute; inset: 0; background: rgba(10,18,40,.62); }
+.astro { position: absolute; left: 790px; top: 330px; width: 170px; height: 170px; border-radius: 50%; box-shadow: 3px 8px 10px rgba(0,0,0,.25); }
+.casinha { position: absolute; width: 84px; filter: drop-shadow(3px 6px 4px rgba(0,0,0,.35)); box-shadow: none; }
+.casinha svg { display: block; width: 100%; }
+.grua { position: absolute; width: 170px; height: 330px; transform-origin: 50% 100%; background: #8a5e35;
+  clip-path: polygon(40% 100%,40% 12%,0 12%,0 6%,40% 6%,40% 0,52% 0,52% 6%,100% 6%,100% 12%,52% 12%,52% 100%,96% 100%,96% 40%,100% 40%,100% 52%,99% 52%,99% 100%); }
+.predio-n { position: absolute; width: 62px; background: linear-gradient(90deg, #d7b384 0 75%, #a77b4b 75%); }
+.calcada { position: absolute; left: 0; right: 0; top: 1050px; height: 0; }
+.vaga { position: absolute; left: 820px; top: 70px; width: 140px; height: 110px; border: 6px dashed #f4f1ea; }
+.toldo { position: absolute; left: 800px; top: -10px; width: 180px; height: 70px;
+  background: repeating-linear-gradient(90deg, #c62a1f 0 30px, #f4f1ea 30px 60px);
+  clip-path: polygon(0 0,100% 0,100% 70%,92% 100%,83% 70%,75% 100%,67% 70%,58% 100%,50% 70%,42% 100%,33% 70%,25% 100%,17% 70%,8% 100%,0 70%);
+  filter: drop-shadow(3px 6px 3px rgba(0,0,0,.3)); }
+
+/* Cena 6 */
+.recorte-j { position: absolute; left: 70px; top: 520px; width: 470px; padding: 40px 20px; background: #d8d5cd; text-align: center; }
+.recorte-j .letra { padding: 0 6px; margin: 0 2px; }
+.recorte-j .esp { width: 16px; }
+.recorte-m { position: absolute; left: 570px; top: 470px; width: 430px; height: 300px; filter: drop-shadow(3px 7px 6px rgba(0,0,0,.3)); box-shadow: none; }
+.seta { position: absolute; background: var(--papel); color: #1d1d1d; font-family: "Archivo Black"; font-size: 64px; padding: 14px 80px; }
+.risco { position: absolute; height: 14px; background: #c62a1f; border-radius: 8px; opacity: .9; }
+
+/* Legenda: tira de papel branco colada, ~79% da altura */
+.leg { position: absolute; left: 0; right: 0; bottom: 400px; text-align: center; opacity: 0; white-space: nowrap; }
+.leg span { display: inline-block; background: var(--papel); color: #161616; font-weight: 800; font-size: 54px; line-height: 1.15;
+  padding: 10px 26px; box-shadow: 2px 5px 0 rgba(0,0,0,.18), 3px 9px 14px rgba(0,0,0,.25);
+  clip-path: polygon(0 3%,100% 0,99% 50%,100% 97%,1% 100%,0 50%); }
+.leg em { background: var(--ouro); padding: 0 8px; }
+
+#palco { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="56.91" data-width="1080" data-height="1920">
+
+  <div id="mesa"></div>
+
+  <!-- Folha 1 (cenas 1–4): o mapa de SP fica por baixo do jornal -->
+  <div id="f-sp" class="folha" style="z-index:1">
+    <svg class="mapa" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#1f2d4a"/>
+      <path d="M-20 1500 C 300 1380, 500 1600, 1100 1350" stroke="#3d5a8a" stroke-width="46" fill="none"/>
+      <line x1="507" y1="1308" x2="-22" y2="1387" stroke="#34476e" stroke-width="10"/><line x1="640" y1="1344" x2="470" y2="1419" stroke="#34476e" stroke-width="10"/><line x1="344" y1="1894" x2="355" y2="1195" stroke="#34476e" stroke-width="6"/><line x1="-25" y1="1529" x2="66" y2="425" stroke="#34476e" stroke-width="6"/><line x1="1074" y1="953" x2="113" y2="751" stroke="#34476e" stroke-width="6"/><line x1="1031" y1="1637" x2="1006" y2="490" stroke="#34476e" stroke-width="6"/><line x1="1163" y1="1347" x2="387" y2="389" stroke="#34476e" stroke-width="4"/><line x1="126" y1="392" x2="199" y2="928" stroke="#34476e" stroke-width="10"/><line x1="133" y1="498" x2="86" y2="1033" stroke="#34476e" stroke-width="10"/><line x1="625" y1="1921" x2="784" y2="993" stroke="#34476e" stroke-width="10"/><line x1="738" y1="1468" x2="485" y2="1746" stroke="#34476e" stroke-width="10"/><line x1="921" y1="732" x2="411" y2="119" stroke="#34476e" stroke-width="10"/><line x1="413" y1="304" x2="1160" y2="834" stroke="#34476e" stroke-width="4"/><line x1="335" y1="11" x2="-100" y2="221" stroke="#34476e" stroke-width="4"/><line x1="1115" y1="1201" x2="-10" y2="341" stroke="#34476e" stroke-width="6"/><line x1="90" y1="435" x2="345" y2="672" stroke="#34476e" stroke-width="4"/><line x1="48" y1="935" x2="1152" y2="918" stroke="#34476e" stroke-width="6"/><line x1="10" y1="117" x2="339" y2="461" stroke="#34476e" stroke-width="10"/><line x1="107" y1="-51" x2="1117" y2="1020" stroke="#34476e" stroke-width="4"/><line x1="783" y1="1838" x2="870" y2="532" stroke="#34476e" stroke-width="10"/><line x1="1005" y1="1376" x2="234" y2="677" stroke="#34476e" stroke-width="4"/><line x1="355" y1="372" x2="593" y2="966" stroke="#34476e" stroke-width="10"/><line x1="185" y1="1620" x2="1161" y2="1708" stroke="#34476e" stroke-width="4"/><line x1="947" y1="1469" x2="190" y2="997" stroke="#34476e" stroke-width="6"/><line x1="836" y1="1998" x2="911" y2="901" stroke="#34476e" stroke-width="4"/><line x1="786" y1="1928" x2="472" y2="1886" stroke="#34476e" stroke-width="6"/></svg>
+    <div id="sp-tag" class="etiqueta" style="left:90px;top:300px;transform:rotate(-3deg)">SÃO PAULO</div>
+    <div id="pr-a" class="predio" style="left:150px;top:760px;width:300px;height:500px"><div class="faces"></div></div>
+    <div id="pr-a-tag" class="etiqueta ouro" style="left:110px;top:680px;transform:rotate(-4deg)">ALUGUEL RECORDE</div>
+    <div id="pr-a-seta" class="seta-up"></div>
+    <div id="pr-b" class="predio" style="left:640px;top:760px;width:300px;height:500px"><div class="grade"><i id="jan0" class="jan"><b id="janp0"></b></i><i id="jan1" class="jan"><b id="janp1"></b></i><i id="jan2" class="jan"><b id="janp2"></b></i><i id="jan3" class="jan"><b id="janp3"></b></i><i id="jan4" class="jan"><b id="janp4"></b></i><i id="jan5" class="jan"><b id="janp5"></b></i><i id="jan6" class="jan"><b id="janp6"></b></i><i id="jan7" class="jan"><b id="janp7"></b></i><i id="jan8" class="jan"><b id="janp8"></b></i><i id="jan9" class="jan"><b id="janp9"></b></i><i id="jan10" class="jan"><b id="janp10"></b></i><i id="jan11" class="jan"><b id="janp11"></b></i></div></div>
+    <div id="pr-b-tag" class="etiqueta" style="left:640px;top:680px;transform:rotate(3deg)">ESVAZIANDO</div>
+    <div id="selo" class="selo">13%</div>
+    <div id="tira1" class="tira" style="top:330px;transform:rotate(-2deg)">MESMA CIDADE.</div>
+    <div id="tira2" class="tira" style="top:440px;transform:rotate(1.5deg)">MESMO ANO.</div>
+    <div id="tira3" class="tira" style="top:550px;transform:rotate(-1deg)">MESMOS JUROS.</div>
+    <div id="carimbo" class="carimbo">RESULTADOS<br>OPOSTOS.</div>
+  </div>
+
+  <div id="jornal" class="pecas" style="z-index:2">
+    <div id="jn-esq" class="jornal-meia" style="clip-path:polygon(0% 0%,48.59% 0.00%,47.21% 3.33%,51.21% 6.67%,46.58% 10.00%,50.29% 13.33%,48.93% 16.67%,46.46% 20.00%,50.06% 23.33%,46.30% 26.67%,49.47% 30.00%,46.56% 33.33%,46.73% 36.67%,49.40% 40.00%,52.61% 43.33%,46.99% 46.67%,47.79% 50.00%,51.02% 53.33%,53.58% 56.67%,50.62% 60.00%,49.17% 63.33%,53.81% 66.67%,46.37% 70.00%,52.87% 73.33%,48.32% 76.67%,47.15% 80.00%,46.94% 83.33%,48.47% 86.67%,52.53% 90.00%,47.45% 93.33%,50.65% 96.67%,51.11% 100.00%,0% 100%)">
+      <div class="jornal-fundo"></div>
+      <div id="boneco" class="boneco" style="left:170px;top:930px;width:150px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div>
+      <div id="balao" class="balao" style="left:30px;top:740px;font-size:38px">SEGURA, ESPERA?</div>
+    </div>
+    <div id="jn-dir" class="jornal-meia" style="clip-path:polygon(48.59% 0.00%,47.21% 3.33%,51.21% 6.67%,46.58% 10.00%,50.29% 13.33%,48.93% 16.67%,46.46% 20.00%,50.06% 23.33%,46.30% 26.67%,49.47% 30.00%,46.56% 33.33%,46.73% 36.67%,49.40% 40.00%,52.61% 43.33%,46.99% 46.67%,47.79% 50.00%,51.02% 53.33%,53.58% 56.67%,50.62% 60.00%,49.17% 63.33%,53.81% 66.67%,46.37% 70.00%,52.87% 73.33%,48.32% 76.67%,47.15% 80.00%,46.94% 83.33%,48.47% 86.67%,52.53% 90.00%,47.45% 93.33%,50.65% 96.67%,51.11% 100.00%,100% 100%,100% 0%)">
+      <div class="jornal-fundo"></div>
+      <div id="graf" class="graf" style="left:600px;top:880px">
+        <i id="g0" style="height:260px"></i><i id="g1" style="height:200px"></i><i id="g2" style="height:140px"></i><i id="g3" style="height:80px"></i>
+      </div>
+    </div>
+    <div class="cabeca"><span>GAZETA DA MÉDIA</span><small>EDIÇÃO 2027 · PREVISÕES</small></div>
+    <div id="manchete" class="manchete">
+      <div class="linha"><span id="la0" class="letra" style="font-family:'Oswald';background:#e9e6df;color:#1a1a1a;font-size:104px;transform:rotate(-3.6deg)">J</span><span id="la1" class="letra" style="font-family:'Playfair Display';background:#f2f0ea;color:#1a1a1a;font-size:123px;transform:rotate(-0.2deg)">U</span><span id="la2" class="letra" style="font-family:'Montserrat';background:#f2f0ea;color:#1a1a1a;font-size:99px;transform:rotate(1.9deg)">R</span><span id="la3" class="letra" style="font-family:'EB Garamond';background:#2b2b2b;color:#ecebe6;font-size:111px;transform:rotate(-3.9deg)">O</span><span id="la4" class="letra" style="font-family:'Montserrat';background:#f2f0ea;color:#1a1a1a;font-size:109px;transform:rotate(-1.2deg)">S</span><span class="esp"></span><span id="la6" class="letra" style="font-family:'Archivo Black';background:#2b2b2b;color:#ecebe6;font-size:127px;transform:rotate(-5.7deg)">1</span><span id="la7" class="letra" style="font-family:'Space Mono';background:#3c3c3c;color:#ecebe6;font-size:101px;transform:rotate(3.9deg)">3</span><span id="la8" class="letra" style="font-family:'EB Garamond';background:#555;color:#ecebe6;font-size:102px;transform:rotate(0.6deg)">%</span></div>
+      <div class="linha"><span id="lb0" class="letra" style="font-family:'Archivo Black';background:#f2f0ea;color:#1a1a1a;font-size:117px;transform:rotate(0.3deg)">P</span><span id="lb1" class="letra" style="font-family:'Playfair Display';background:#e9e6df;color:#1a1a1a;font-size:122px;transform:rotate(-3.5deg)">I</span><span id="lb2" class="letra" style="font-family:'Oswald';background:#f2f0ea;color:#1a1a1a;font-size:104px;transform:rotate(1.0deg)">B</span><span class="esp"></span><span id="lb4" class="letra" style="font-family:'Oswald';background:#e9e6df;color:#1a1a1a;font-size:99px;transform:rotate(2.9deg)"><</span><span class="esp"></span><span id="lb6" class="letra" style="font-family:'EB Garamond';background:#3c3c3c;color:#ecebe6;font-size:110px;transform:rotate(5.0deg)">1</span><span id="lb7" class="letra" style="font-family:'Space Mono';background:#e9e6df;color:#1a1a1a;font-size:113px;transform:rotate(-5.8deg)">%</span></div>
+      <div class="linha"><span id="lc0" class="letra" style="font-family:'EB Garamond';background:#3c3c3c;color:#ecebe6;font-size:123px;transform:rotate(3.6deg)">2</span><span id="lc1" class="letra" style="font-family:'Playfair Display';background:#f2f0ea;color:#1a1a1a;font-size:151px;transform:rotate(0.7deg)">0</span><span id="lc2" class="letra" style="font-family:'Oswald';background:#3c3c3c;color:#ecebe6;font-size:145px;transform:rotate(3.4deg)">2</span><span id="lc3" class="letra" style="font-family:'Archivo Black';background:#2b2b2b;color:#ecebe6;font-size:133px;transform:rotate(-2.7deg)">7</span></div>
+    </div>
+    <div id="buraco" class="buraco" style="clip-path:polygon(0.00% 6.95%,7.14% 4.57%,14.29% 5.06%,21.43% 6.84%,28.57% 8.21%,35.71% 3.99%,42.86% 5.51%,50.00% 4.55%,57.14% 4.61%,64.29% 6.23%,71.43% 4.07%,78.57% 4.80%,85.71% 4.30%,92.86% 8.47%,100.00% 6.29%,92.11% 7.14%,91.52% 14.29%,97.66% 21.43%,94.96% 28.57%,91.51% 35.71%,92.44% 42.86%,98.77% 50.00%,98.91% 57.14%,96.02% 64.29%,99.35% 71.43%,97.83% 78.57%,99.34% 85.71%,93.97% 92.86%,92.94% 100.00%,92.86% 91.93%,85.71% 98.61%,78.57% 93.55%,71.43% 94.06%,64.29% 98.71%,57.14% 92.05%,50.00% 91.29%,42.86% 98.02%,35.71% 91.43%,28.57% 96.42%,21.43% 95.61%,14.29% 91.09%,7.14% 92.51%,0.00% 98.55%,3.88% 92.86%,4.64% 85.71%,3.05% 78.57%,1.76% 71.43%,2.87% 64.29%,6.50% 57.14%,0.18% 50.00%,4.99% 42.86%,3.96% 35.71%,0.16% 28.57%,2.98% 21.43%,5.62% 14.29%,4.61% 7.14%)"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1f2d4a"/><line x1="0" y1="60" x2="200" y2="140" stroke="#3d5a8a" stroke-width="12"/><line x1="70" y1="0" x2="120" y2="200" stroke="#34476e" stroke-width="6"/></svg></div>
+    <div id="fita" class="fita" style="left:560px;top:1020px;transform:rotate(-24deg)"></div>
+    <div id="mao" class="mao"><svg viewBox="0 0 300 420"><path d="M70 420 L60 250 Q20 200 30 150 L40 60 Q55 40 70 60 L80 150 L95 30 Q112 10 128 32 L130 150 L150 20 Q168 0 184 22 L180 155 L205 50 Q222 32 236 52 L222 190 Q260 160 285 175 Q295 190 270 215 L220 300 L230 420 Z" fill="#7a5532"/></svg></div>
+  </div>
+  <div id="alfinete" class="alfinete" style="z-index:3"><b></b></div>
+
+  <!-- Folha 2 (cena 5): Niterói, o Centro em azul-marinho -->
+  <div id="f-nit" class="folha" style="z-index:4;clip-path:polygon(0.00% 0.00%,3.57% 0.00%,7.14% 0.00%,10.71% 0.00%,14.29% 0.00%,17.86% 0.00%,21.43% 0.00%,25.00% 0.00%,28.57% 0.00%,32.14% 0.00%,35.71% 0.00%,39.29% 0.00%,42.86% 0.00%,46.43% 0.00%,50.00% 0.00%,53.57% 0.00%,57.14% 0.00%,60.71% 0.00%,64.29% 0.00%,67.86% 0.00%,71.43% 0.00%,75.00% 0.00%,78.57% 0.00%,82.14% 0.00%,85.71% 0.00%,89.29% 0.00%,92.86% 0.00%,96.43% 0.00%,100.00% 0.00%,100.00% 3.57%,100.00% 7.14%,100.00% 10.71%,100.00% 14.29%,100.00% 17.86%,100.00% 21.43%,100.00% 25.00%,100.00% 28.57%,100.00% 32.14%,100.00% 35.71%,100.00% 39.29%,100.00% 42.86%,100.00% 46.43%,100.00% 50.00%,100.00% 53.57%,100.00% 57.14%,100.00% 60.71%,100.00% 64.29%,100.00% 67.86%,100.00% 71.43%,100.00% 75.00%,100.00% 78.57%,100.00% 82.14%,100.00% 85.71%,100.00% 89.29%,100.00% 92.86%,100.00% 96.43%,100.00% 100.00%,96.43% 100.00%,92.86% 100.00%,89.29% 100.00%,85.71% 100.00%,82.14% 100.00%,78.57% 100.00%,75.00% 100.00%,71.43% 100.00%,67.86% 100.00%,64.29% 100.00%,60.71% 100.00%,57.14% 100.00%,53.57% 100.00%,50.00% 100.00%,46.43% 100.00%,42.86% 100.00%,39.29% 100.00%,35.71% 100.00%,32.14% 100.00%,28.57% 100.00%,25.00% 100.00%,21.43% 100.00%,17.86% 100.00%,14.29% 100.00%,10.71% 100.00%,7.14% 100.00%,3.57% 100.00%,0.00% 100.00%,0.14% 96.43%,2.17% 92.86%,1.73% 89.29%,2.14% 85.71%,0.23% 82.14%,0.58% 78.57%,0.09% 75.00%,1.71% 71.43%,0.59% 67.86%,0.29% 64.29%,0.93% 60.71%,2.01% 57.14%,1.80% 53.57%,0.57% 50.00%,0.33% 46.43%,2.02% 42.86%,1.26% 39.29%,1.54% 35.71%,0.20% 32.14%,0.13% 28.57%,1.51% 25.00%,0.94% 21.43%,0.16% 17.86%,2.06% 14.29%,1.40% 10.71%,1.76% 7.14%,0.18% 3.57%)">
+    <svg class="mapa" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#ebe5d6"/>
+      <line x1="996" y1="41" x2="1004" y2="862" stroke="#cfc6b2" stroke-width="8"/><line x1="1173" y1="786" x2="1072" y2="1218" stroke="#cfc6b2" stroke-width="5"/><line x1="574" y1="405" x2="40" y2="242" stroke="#cfc6b2" stroke-width="5"/><line x1="132" y1="1876" x2="705" y2="1026" stroke="#cfc6b2" stroke-width="5"/><line x1="271" y1="960" x2="128" y2="636" stroke="#cfc6b2" stroke-width="5"/><line x1="1173" y1="-22" x2="-76" y2="972" stroke="#cfc6b2" stroke-width="5"/><line x1="558" y1="421" x2="472" y2="1296" stroke="#cfc6b2" stroke-width="12"/><line x1="453" y1="949" x2="968" y2="733" stroke="#cfc6b2" stroke-width="12"/><line x1="294" y1="356" x2="194" y2="321" stroke="#cfc6b2" stroke-width="12"/><line x1="833" y1="196" x2="1166" y2="1982" stroke="#cfc6b2" stroke-width="5"/><line x1="-82" y1="1226" x2="1026" y2="813" stroke="#cfc6b2" stroke-width="5"/><line x1="8" y1="1683" x2="1014" y2="1322" stroke="#cfc6b2" stroke-width="8"/><line x1="666" y1="1368" x2="-42" y2="293" stroke="#cfc6b2" stroke-width="8"/><line x1="471" y1="458" x2="1131" y2="1962" stroke="#cfc6b2" stroke-width="12"/><line x1="314" y1="-27" x2="1029" y2="362" stroke="#cfc6b2" stroke-width="5"/><line x1="-99" y1="709" x2="508" y2="966" stroke="#cfc6b2" stroke-width="5"/><line x1="218" y1="1546" x2="16" y2="1632" stroke="#cfc6b2" stroke-width="5"/><line x1="411" y1="-12" x2="-71" y2="545" stroke="#cfc6b2" stroke-width="5"/><line x1="8" y1="1930" x2="992" y2="229" stroke="#cfc6b2" stroke-width="12"/><line x1="904" y1="1165" x2="878" y2="1428" stroke="#cfc6b2" stroke-width="8"/><line x1="91" y1="1435" x2="723" y2="-7" stroke="#cfc6b2" stroke-width="12"/><line x1="1042" y1="1230" x2="839" y2="1622" stroke="#cfc6b2" stroke-width="5"/>
+      <path d="M1080 0 L1080 700 C 980 760, 900 640, 820 600 L 860 0 Z" fill="#9fb7cf"/>
+      <path id="centro" d="M230 650 L870 610 L900 1220 L250 1260 Z" fill="#1f2d4a"/></svg>
+    <div id="nit-tag" class="etiqueta" style="left:90px;top:300px;transform:rotate(2deg)">NITERÓI · CENTRO</div>
+    <div id="noite" class="noite"></div>
+    <div id="sol" class="astro" style="background:#ffcf3f"></div>
+    <div id="lua" class="astro" style="background:#efe9d6;box-shadow:inset -30px -8px 0 #c9c1a8"></div>
+    <div id="povo0" class="boneco mini" style="left:276px;top:721px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo1" class="boneco mini" style="left:368px;top:708px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo2" class="boneco mini" style="left:472px;top:725px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo3" class="boneco mini" style="left:578px;top:715px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo4" class="boneco mini" style="left:682px;top:719px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo5" class="boneco mini" style="left:274px;top:878px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo6" class="boneco mini" style="left:386px;top:863px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo7" class="boneco mini" style="left:482px;top:871px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo8" class="boneco mini" style="left:591px;top:876px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo9" class="boneco mini" style="left:674px;top:883px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo10" class="boneco mini" style="left:269px;top:1018px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo11" class="boneco mini" style="left:387px;top:1010px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo12" class="boneco mini" style="left:480px;top:1007px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo13" class="boneco mini" style="left:585px;top:1027px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div><div id="povo14" class="boneco mini" style="left:682px;top:1031px"><svg viewBox="0 0 40 80"><circle cx="20" cy="12" r="10"/><path d="M6 30 Q20 20 34 30 L32 78 L8 78 Z"/></svg></div>
+    <div id="grua1" class="grua" style="left:330px;top:640px"></div>
+    <div id="grua2" class="grua" style="left:640px;top:680px;transform:scaleX(-1)"></div>
+    <div id="pn0" class="predio-n" style="left:300px;top:960px;height:150px;transform:rotate(-0.75deg)"></div><div id="pn1" class="predio-n" style="left:378px;top:920px;height:190px;transform:rotate(0.78deg)"></div><div id="pn2" class="predio-n" style="left:456px;top:880px;height:230px;transform:rotate(0.38deg)"></div><div id="pn3" class="predio-n" style="left:534px;top:960px;height:150px;transform:rotate(0.32deg)"></div><div id="pn4" class="predio-n" style="left:612px;top:920px;height:190px;transform:rotate(-0.18deg)"></div><div id="pn5" class="predio-n" style="left:690px;top:880px;height:230px;transform:rotate(1.36deg)"></div><div id="pn6" class="predio-n" style="left:768px;top:960px;height:150px;transform:rotate(1.78deg)"></div>
+    <div id="casa0" class="casinha" style="left:260px;top:1130px"><svg viewBox="0 0 80 80"><path d="M6 38 L40 8 L74 38 L74 78 L6 78 Z" fill="#f3efe6"/><rect x="30" y="44" width="20" height="18" fill="#ffd34d"/></svg></div><div id="casa1" class="casinha" style="left:352px;top:1148px"><svg viewBox="0 0 80 80"><path d="M6 38 L40 8 L74 38 L74 78 L6 78 Z" fill="#f3efe6"/><rect x="30" y="44" width="20" height="18" fill="#ffd34d"/></svg></div><div id="casa2" class="casinha" style="left:444px;top:1130px"><svg viewBox="0 0 80 80"><path d="M6 38 L40 8 L74 38 L74 78 L6 78 Z" fill="#f3efe6"/><rect x="30" y="44" width="20" height="18" fill="#ffd34d"/></svg></div><div id="casa3" class="casinha" style="left:536px;top:1148px"><svg viewBox="0 0 80 80"><path d="M6 38 L40 8 L74 38 L74 78 L6 78 Z" fill="#f3efe6"/><rect x="30" y="44" width="20" height="18" fill="#ffd34d"/></svg></div><div id="casa4" class="casinha" style="left:628px;top:1130px"><svg viewBox="0 0 80 80"><path d="M6 38 L40 8 L74 38 L74 78 L6 78 Z" fill="#f3efe6"/><rect x="30" y="44" width="20" height="18" fill="#ffd34d"/></svg></div><div id="casa5" class="casinha" style="left:720px;top:1148px"><svg viewBox="0 0 80 80"><path d="M6 38 L40 8 L74 38 L74 78 L6 78 Z" fill="#f3efe6"/><rect x="30" y="44" width="20" height="18" fill="#ffd34d"/></svg></div>
+    <div id="calcada" class="calcada"><div id="vaga" class="vaga"></div><div id="toldo" class="toldo"></div></div>
+    <div id="t41" class="etiqueta grande" style="left:120px;top:1290px;transform:rotate(-2deg)"><em>41%</em> DOS EMPREGOS</div>
+    <div id="t5" class="etiqueta grande" style="left:150px;top:1290px;transform:rotate(2deg)"><em>5%</em> DOS MORADORES</div>
+    <div id="t35" class="etiqueta grande" style="left:120px;top:1290px;transform:rotate(-1.5deg)"><em id="cont">0%</em> DOS LANÇAMENTOS</div>
+    <div id="tx2" class="etiqueta grande" style="left:160px;top:1290px;transform:rotate(1.5deg)">MORADORES <em>×2</em></div>
+  </div>
+
+  <!-- Folha 3 (cena 6): escolher -->
+  <div id="f-fim" class="folha kraft" style="z-index:5;clip-path:polygon(0.00% 0.00%,3.57% 0.00%,7.14% 0.00%,10.71% 0.00%,14.29% 0.00%,17.86% 0.00%,21.43% 0.00%,25.00% 0.00%,28.57% 0.00%,32.14% 0.00%,35.71% 0.00%,39.29% 0.00%,42.86% 0.00%,46.43% 0.00%,50.00% 0.00%,53.57% 0.00%,57.14% 0.00%,60.71% 0.00%,64.29% 0.00%,67.86% 0.00%,71.43% 0.00%,75.00% 0.00%,78.57% 0.00%,82.14% 0.00%,85.71% 0.00%,89.29% 0.00%,92.86% 0.00%,96.43% 0.00%,100.00% 0.00%,100.00% 3.57%,100.00% 7.14%,100.00% 10.71%,100.00% 14.29%,100.00% 17.86%,100.00% 21.43%,100.00% 25.00%,100.00% 28.57%,100.00% 32.14%,100.00% 35.71%,100.00% 39.29%,100.00% 42.86%,100.00% 46.43%,100.00% 50.00%,100.00% 53.57%,100.00% 57.14%,100.00% 60.71%,100.00% 64.29%,100.00% 67.86%,100.00% 71.43%,100.00% 75.00%,100.00% 78.57%,100.00% 82.14%,100.00% 85.71%,100.00% 89.29%,100.00% 92.86%,100.00% 96.43%,100.00% 100.00%,96.43% 100.00%,92.86% 100.00%,89.29% 100.00%,85.71% 100.00%,82.14% 100.00%,78.57% 100.00%,75.00% 100.00%,71.43% 100.00%,67.86% 100.00%,64.29% 100.00%,60.71% 100.00%,57.14% 100.00%,53.57% 100.00%,50.00% 100.00%,46.43% 100.00%,42.86% 100.00%,39.29% 100.00%,35.71% 100.00%,32.14% 100.00%,28.57% 100.00%,25.00% 100.00%,21.43% 100.00%,17.86% 100.00%,14.29% 100.00%,10.71% 100.00%,7.14% 100.00%,3.57% 100.00%,0.00% 100.00%,2.00% 96.43%,1.66% 92.86%,1.25% 89.29%,1.79% 85.71%,0.04% 82.14%,1.51% 78.57%,1.76% 75.00%,1.56% 71.43%,2.10% 67.86%,1.41% 64.29%,0.19% 60.71%,0.09% 57.14%,1.40% 53.57%,2.11% 50.00%,0.83% 46.43%,0.99% 42.86%,0.11% 39.29%,0.04% 35.71%,1.17% 32.14%,0.54% 28.57%,0.58% 25.00%,1.01% 21.43%,0.15% 17.86%,2.05% 14.29%,1.98% 10.71%,0.20% 7.14%,1.16% 3.57%)">
+    <div id="recorte-j" class="recorte-j" style="transform:rotate(-4deg)"><span id="ld0" class="letra" style="font-family:'Montserrat';background:#555;color:#ecebe6;font-size:64px;transform:rotate(4.2deg)">J</span><span id="ld1" class="letra" style="font-family:'Playfair Display';background:#2b2b2b;color:#ecebe6;font-size:55px;transform:rotate(1.8deg)">U</span><span id="ld2" class="letra" style="font-family:'EB Garamond';background:#d7d4cc;color:#1a1a1a;font-size:52px;transform:rotate(4.9deg)">R</span><span id="ld3" class="letra" style="font-family:'Oswald';background:#3c3c3c;color:#ecebe6;font-size:61px;transform:rotate(-3.6deg)">O</span><span id="ld4" class="letra" style="font-family:'Space Mono';background:#d7d4cc;color:#1a1a1a;font-size:61px;transform:rotate(2.3deg)">S</span><span class="esp"></span><span id="ld6" class="letra" style="font-family:'Space Mono';background:#2b2b2b;color:#ecebe6;font-size:59px;transform:rotate(-0.2deg)">1</span><span id="ld7" class="letra" style="font-family:'Montserrat';background:#e9e6df;color:#1a1a1a;font-size:62px;transform:rotate(-2.5deg)">3</span><span id="ld8" class="letra" style="font-family:'Space Mono';background:#d7d4cc;color:#1a1a1a;font-size:58px;transform:rotate(-4.6deg)">%</span></div>
+    <div id="recorte-m" class="recorte-m" style="clip-path:polygon(0.00% 2.68%,6.25% 0.60%,12.50% 2.93%,18.75% 2.81%,25.00% 0.05%,31.25% 1.38%,37.50% 2.46%,43.75% 2.90%,50.00% 1.35%,56.25% 0.81%,62.50% 0.63%,68.75% 2.84%,75.00% 0.63%,81.25% 1.74%,87.50% 0.43%,93.75% 1.57%,100.00% 2.86%,99.60% 6.25%,97.54% 12.50%,98.47% 18.75%,97.34% 25.00%,97.89% 31.25%,99.31% 37.50%,97.31% 43.75%,98.54% 50.00%,99.93% 56.25%,99.99% 62.50%,98.52% 68.75%,98.65% 75.00%,99.09% 81.25%,99.58% 87.50%,98.97% 93.75%,99.05% 100.00%,93.75% 97.48%,87.50% 99.99%,81.25% 97.75%,75.00% 97.48%,68.75% 99.64%,62.50% 97.22%,56.25% 97.86%,50.00% 97.30%,43.75% 99.13%,37.50% 98.88%,31.25% 98.82%,25.00% 97.00%,18.75% 98.23%,12.50% 98.92%,6.25% 98.72%,0.00% 99.17%,0.14% 93.75%,0.31% 87.50%,2.50% 81.25%,0.86% 75.00%,2.81% 68.75%,0.75% 62.50%,0.80% 56.25%,1.53% 50.00%,0.57% 43.75%,1.12% 37.50%,2.87% 31.25%,2.65% 25.00%,2.44% 18.75%,1.89% 12.50%,2.74% 6.25%)"><svg viewBox="0 0 430 430"><rect width="430" height="430" fill="#1f2d4a"/><line x1="1104" y1="1064" x2="821" y2="5" stroke="#34476e" stroke-width="7"/><line x1="477" y1="1496" x2="725" y2="507" stroke="#34476e" stroke-width="4"/><line x1="1067" y1="1066" x2="119" y2="780" stroke="#34476e" stroke-width="7"/><line x1="281" y1="1467" x2="1150" y2="452" stroke="#34476e" stroke-width="4"/><line x1="285" y1="1082" x2="405" y2="255" stroke="#34476e" stroke-width="4"/><line x1="-4" y1="961" x2="939" y2="1067" stroke="#34476e" stroke-width="7"/><line x1="1060" y1="2013" x2="476" y2="196" stroke="#34476e" stroke-width="4"/><line x1="212" y1="270" x2="612" y2="577" stroke="#34476e" stroke-width="7"/><line x1="231" y1="1108" x2="1036" y2="1489" stroke="#34476e" stroke-width="7"/></svg></div>
+    <div id="alf2" class="alfinete" style="left:770px;top:520px"><b></b></div>
+    <div id="s-esp" class="seta papel" style="left:120px;top:880px;transform:rotate(-3deg);clip-path:polygon(18% 0,100% 0,100% 100%,18% 100%,0 50%)">ESPERAR</div>
+    <div id="s-cor" class="seta papel" style="left:460px;top:1020px;transform:rotate(2deg);clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%)">CORRER</div>
+    <div id="risco1" class="risco" style="left:110px;top:930px;width:430px;transform:rotate(-6deg)"></div>
+    <div id="risco2" class="risco" style="left:450px;top:1068px;width:480px;transform:rotate(5deg)"></div>
+    <div id="escolher" class="etiqueta ouro gigante" style="left:220px;top:1180px;transform:rotate(-2deg)">ESCOLHER</div>
+    <div id="frase-fim" class="tira" style="top:330px;transform:rotate(-1.5deg)">INVISTA NO <em>ENDEREÇO</em></div>
+  </div>
+
+  <!-- Folha 4 (cena 7): CTA -->
+  <div id="f-cta" class="folha kraft" style="z-index:6;clip-path:polygon(0.00% 0.00%,3.57% 0.00%,7.14% 0.00%,10.71% 0.00%,14.29% 0.00%,17.86% 0.00%,21.43% 0.00%,25.00% 0.00%,28.57% 0.00%,32.14% 0.00%,35.71% 0.00%,39.29% 0.00%,42.86% 0.00%,46.43% 0.00%,50.00% 0.00%,53.57% 0.00%,57.14% 0.00%,60.71% 0.00%,64.29% 0.00%,67.86% 0.00%,71.43% 0.00%,75.00% 0.00%,78.57% 0.00%,82.14% 0.00%,85.71% 0.00%,89.29% 0.00%,92.86% 0.00%,96.43% 0.00%,100.00% 0.00%,100.00% 3.57%,100.00% 7.14%,100.00% 10.71%,100.00% 14.29%,100.00% 17.86%,100.00% 21.43%,100.00% 25.00%,100.00% 28.57%,100.00% 32.14%,100.00% 35.71%,100.00% 39.29%,100.00% 42.86%,100.00% 46.43%,100.00% 50.00%,100.00% 53.57%,100.00% 57.14%,100.00% 60.71%,100.00% 64.29%,100.00% 67.86%,100.00% 71.43%,100.00% 75.00%,100.00% 78.57%,100.00% 82.14%,100.00% 85.71%,100.00% 89.29%,100.00% 92.86%,100.00% 96.43%,100.00% 100.00%,96.43% 100.00%,92.86% 100.00%,89.29% 100.00%,85.71% 100.00%,82.14% 100.00%,78.57% 100.00%,75.00% 100.00%,71.43% 100.00%,67.86% 100.00%,64.29% 100.00%,60.71% 100.00%,57.14% 100.00%,53.57% 100.00%,50.00% 100.00%,46.43% 100.00%,42.86% 100.00%,39.29% 100.00%,35.71% 100.00%,32.14% 100.00%,28.57% 100.00%,25.00% 100.00%,21.43% 100.00%,17.86% 100.00%,14.29% 100.00%,10.71% 100.00%,7.14% 100.00%,3.57% 100.00%,0.00% 100.00%,0.84% 96.43%,1.64% 92.86%,0.46% 89.29%,0.59% 85.71%,1.65% 82.14%,1.10% 78.57%,1.26% 75.00%,0.79% 71.43%,1.51% 67.86%,1.16% 64.29%,1.74% 60.71%,1.87% 57.14%,0.20% 53.57%,1.97% 50.00%,0.85% 46.43%,1.42% 42.86%,0.95% 39.29%,0.69% 35.71%,1.79% 32.14%,2.13% 28.57%,0.28% 25.00%,0.94% 21.43%,1.68% 17.86%,1.77% 14.29%,2.13% 10.71%,1.08% 7.14%,0.16% 3.57%)">
+    <div id="cta1" class="etiqueta gigante" style="left:110px;top:760px;transform:rotate(-2deg)">MANDE <em>“2027”</em><br>NO DIRECT</div>
+    <div id="cta2" class="etiqueta ouro" style="left:250px;top:1030px;font-size:58px;transform:rotate(1.5deg)">@pinciaraimoveis</div>
+    <div id="fita2" class="fita" style="left:40px;top:700px;width:200px;transform:rotate(-38deg)"></div>
+    <div id="fita3" class="fita" style="left:760px;top:1020px;transform:rotate(30deg)"></div>
+  </div>
+
+  <!-- Vinheta 3D (recorte final que cobre tudo) -->
+  <div id="f-vin" class="folha" style="z-index:7;background:#050505;clip-path:polygon(0.00% 0.00%,3.57% 0.00%,7.14% 0.00%,10.71% 0.00%,14.29% 0.00%,17.86% 0.00%,21.43% 0.00%,25.00% 0.00%,28.57% 0.00%,32.14% 0.00%,35.71% 0.00%,39.29% 0.00%,42.86% 0.00%,46.43% 0.00%,50.00% 0.00%,53.57% 0.00%,57.14% 0.00%,60.71% 0.00%,64.29% 0.00%,67.86% 0.00%,71.43% 0.00%,75.00% 0.00%,78.57% 0.00%,82.14% 0.00%,85.71% 0.00%,89.29% 0.00%,92.86% 0.00%,96.43% 0.00%,100.00% 0.00%,100.00% 3.57%,100.00% 7.14%,100.00% 10.71%,100.00% 14.29%,100.00% 17.86%,100.00% 21.43%,100.00% 25.00%,100.00% 28.57%,100.00% 32.14%,100.00% 35.71%,100.00% 39.29%,100.00% 42.86%,100.00% 46.43%,100.00% 50.00%,100.00% 53.57%,100.00% 57.14%,100.00% 60.71%,100.00% 64.29%,100.00% 67.86%,100.00% 71.43%,100.00% 75.00%,100.00% 78.57%,100.00% 82.14%,100.00% 85.71%,100.00% 89.29%,100.00% 92.86%,100.00% 96.43%,100.00% 100.00%,96.43% 100.00%,92.86% 100.00%,89.29% 100.00%,85.71% 100.00%,82.14% 100.00%,78.57% 100.00%,75.00% 100.00%,71.43% 100.00%,67.86% 100.00%,64.29% 100.00%,60.71% 100.00%,57.14% 100.00%,53.57% 100.00%,50.00% 100.00%,46.43% 100.00%,42.86% 100.00%,39.29% 100.00%,35.71% 100.00%,32.14% 100.00%,28.57% 100.00%,25.00% 100.00%,21.43% 100.00%,17.86% 100.00%,14.29% 100.00%,10.71% 100.00%,7.14% 100.00%,3.57% 100.00%,0.00% 100.00%,2.05% 96.43%,2.04% 92.86%,1.16% 89.29%,1.03% 85.71%,0.99% 82.14%,1.72% 78.57%,0.49% 75.00%,0.33% 71.43%,2.14% 67.86%,0.24% 64.29%,1.82% 60.71%,1.54% 57.14%,1.86% 53.57%,1.97% 50.00%,0.19% 46.43%,1.71% 42.86%,0.00% 39.29%,0.28% 35.71%,1.25% 32.14%,0.08% 28.57%,1.57% 25.00%,2.12% 21.43%,1.38% 17.86%,1.16% 14.29%,0.96% 10.71%,1.68% 7.14%,0.22% 3.57%)"><canvas id="palco" width="1080" height="1920"></canvas></div>
+  <div id="legendas" class="clip" data-start="0" data-duration="53.910250000000005" data-track-index="3" data-track-kind="captions" style="z-index:9">    <p id="leg0" class="leg"><span style="transform:rotate(-0.80deg)">Juros de <em>13%</em></span></p>    <p id="leg1" class="leg"><span style="transform:rotate(1.77deg)">e o país crescendo</span></p>    <p id="leg2" class="leg"><span style="transform:rotate(-1.23deg)">menos de <em>1%</em>.</span></p>    <p id="leg3" class="leg"><span style="transform:rotate(-0.96deg)">Essa é a previsão</span></p>    <p id="leg4" class="leg"><span style="transform:rotate(1.16deg)">pra <em>2027</em>.</span></p>    <p id="leg5" class="leg"><span style="transform:rotate(-2.00deg)">E mesmo assim,</span></p>    <p id="leg6" class="leg"><span style="transform:rotate(0.15deg)">tem endereço</span></p>    <p id="leg7" class="leg"><span style="transform:rotate(1.99deg)">que vai <em>disparar</em>.</span></p>    <p id="leg8" class="leg"><span style="transform:rotate(-0.89deg)">E aí a reação</span></p>    <p id="leg9" class="leg"><span style="transform:rotate(-0.73deg)">é natural:</span></p>    <p id="leg10" class="leg"><span style="transform:rotate(1.36deg)">segura, espera,</span></p>    <p id="leg11" class="leg"><span style="transform:rotate(-1.03deg)">deixa pra depois.</span></p>    <p id="leg12" class="leg"><span style="transform:rotate(0.11deg)">Olhando pro país,</span></p>    <p id="leg13" class="leg"><span style="transform:rotate(0.19deg)">faz sentido.</span></p>    <p id="leg14" class="leg"><span style="transform:rotate(-1.88deg)">A <em>média</em></span></p>    <p id="leg15" class="leg"><span style="transform:rotate(-0.35deg)">vai parecer ruim.</span></p>    <p id="leg16" class="leg"><span style="transform:rotate(0.60deg)">Só que ninguém</span></p>    <p id="leg17" class="leg"><span style="transform:rotate(-1.78deg)">compra imóvel</span></p>    <p id="leg18" class="leg"><span style="transform:rotate(-1.22deg)">na <em>média</em>.</span></p>    <p id="leg19" class="leg"><span style="transform:rotate(1.54deg)">Compra num <em>endereço</em>.</span></p>    <p id="leg20" class="leg"><span style="transform:rotate(0.59deg)">Olha São Paulo.</span></p>    <p id="leg21" class="leg"><span style="transform:rotate(-1.68deg)">Com os mesmos juros,</span></p>    <p id="leg22" class="leg"><span style="transform:rotate(-1.09deg)">tem escritório batendo</span></p>    <p id="leg23" class="leg"><span style="transform:rotate(-0.30deg)"><em>recorde</em> de aluguel…</span></p>    <p id="leg24" class="leg"><span style="transform:rotate(-0.52deg)">e tem prédio</span></p>    <p id="leg25" class="leg"><span style="transform:rotate(-0.03deg)"><em>esvaziando</em>,</span></p>    <p id="leg26" class="leg"><span style="transform:rotate(0.78deg)">a poucos quilômetros.</span></p>    <p id="leg27" class="leg"><span style="transform:rotate(0.87deg)">Mesma cidade.</span></p>    <p id="leg28" class="leg"><span style="transform:rotate(-0.55deg)">Mesmo ano.</span></p>    <p id="leg29" class="leg"><span style="transform:rotate(-0.41deg)">Mesmos juros.</span></p>    <p id="leg30" class="leg"><span style="transform:rotate(-1.97deg)">Resultados <em>opostos</em>.</span></p>    <p id="leg31" class="leg"><span style="transform:rotate(-0.83deg)">Agora traz isso</span></p>    <p id="leg32" class="leg"><span style="transform:rotate(1.38deg)">pra Niterói.</span></p>    <p id="leg33" class="leg"><span style="transform:rotate(-1.73deg)">O Centro tem</span></p>    <p id="leg34" class="leg"><span style="transform:rotate(-0.02deg)"><em>41%</em> dos empregos</span></p>    <p id="leg35" class="leg"><span style="transform:rotate(-1.20deg)">da cidade</span></p>    <p id="leg36" class="leg"><span style="transform:rotate(1.06deg)">e só <em>5%</em></span></p>    <p id="leg37" class="leg"><span style="transform:rotate(-1.22deg)">dos moradores.</span></p>    <p id="leg38" class="leg"><span style="transform:rotate(-0.14deg)">De dia, lotado.</span></p>    <p id="leg39" class="leg"><span style="transform:rotate(-0.94deg)">À noite, vazio.</span></p>    <p id="leg40" class="leg"><span style="transform:rotate(1.56deg)">Mas <em>35%</em></span></p>    <p id="leg41" class="leg"><span style="transform:rotate(-1.56deg)">dos lançamentos</span></p>    <p id="leg42" class="leg"><span style="transform:rotate(0.49deg)">residenciais</span></p>    <p id="leg43" class="leg"><span style="transform:rotate(0.44deg)">de 2025 foram ali.</span></p>    <p id="leg44" class="leg"><span style="transform:rotate(1.59deg)">E a prefeitura quer</span></p>    <p id="leg45" class="leg"><span style="transform:rotate(-0.06deg)">mais que <em>dobrar</em></span></p>    <p id="leg46" class="leg"><span style="transform:rotate(1.64deg)">o número de moradores.</span></p>    <p id="leg47" class="leg"><span style="transform:rotate(-1.77deg)">Pensa:</span></p>    <p id="leg48" class="leg"><span style="transform:rotate(0.38deg)">mais gente morando…</span></p>    <p id="leg49" class="leg"><span style="transform:rotate(1.69deg)">o que vem</span></p>    <p id="leg50" class="leg"><span style="transform:rotate(-1.78deg)">logo atrás?</span></p>    <p id="leg51" class="leg"><span style="transform:rotate(-1.91deg)">2027 não é</span></p>    <p id="leg52" class="leg"><span style="transform:rotate(0.38deg)">o ano de esperar.</span></p>    <p id="leg53" class="leg"><span style="transform:rotate(-0.34deg)">Nem de correr.</span></p>    <p id="leg54" class="leg"><span style="transform:rotate(0.84deg)">É o ano</span></p>    <p id="leg55" class="leg"><span style="transform:rotate(-1.26deg)">de <em>escolher</em>.</span></p>    <p id="leg56" class="leg"><span style="transform:rotate(-0.20deg)">Não invista</span></p>    <p id="leg57" class="leg"><span style="transform:rotate(0.85deg)">na média.</span></p>    <p id="leg58" class="leg"><span style="transform:rotate(-0.74deg)">Invista no <em>endereço</em>.</span></p>    <p id="leg59" class="leg"><span style="transform:rotate(-1.55deg)">Quer saber</span></p>    <p id="leg60" class="leg"><span style="transform:rotate(-1.68deg)">quais endereços olhar?</span></p>    <p id="leg61" class="leg"><span style="transform:rotate(-1.34deg)">Manda <em>2027</em> no</span></p>    <p id="leg62" class="leg"><span style="transform:rotate(-1.24deg)">direct do</span></p>    <p id="leg63" class="leg"><span style="transform:rotate(0.61deg)"><em>@pinciaraimoveis</em></span></p>  </div>
+<audio id="voz-c1" src="assets/voz/c1.mp3" data-start="0.00" data-duration="7.20" data-track-index="4"></audio>
+<audio id="voz-c2" src="assets/voz/c2.mp3" data-start="7.70" data-duration="5.19" data-track-index="4"></audio>
+<audio id="voz-c3" src="assets/voz/c3.mp3" data-start="13.39" data-duration="2.80" data-track-index="4"></audio>
+<audio id="voz-c4" src="assets/voz/c4.mp3" data-start="16.69" data-duration="8.66" data-track-index="4"></audio>
+<audio id="voz-c5" src="assets/voz/c5.mp3" data-start="25.85" data-duration="16.48" data-track-index="4"></audio>
+<audio id="voz-c6" src="assets/voz/c6.mp3" data-start="42.83" data-duration="5.64" data-track-index="4"></audio>
+<audio id="voz-c7" src="assets/voz/c7.mp3" data-start="48.97" data-duration="4.44" data-track-index="4"></audio>
+<audio id="trilha" src="assets/trilha.mp3" data-start="0" data-duration="56.91" data-track-index="5"></audio>
+<audio id="sfx0" src="assets/sfx/tap.wav" data-start="0.00" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx1" src="assets/sfx/tap.wav" data-start="0.16" data-duration="0.06" data-track-index="7"></audio>
+<audio id="sfx2" src="assets/sfx/tap.wav" data-start="0.32" data-duration="0.06" data-track-index="8"></audio>
+<audio id="sfx3" src="assets/sfx/tap.wav" data-start="0.48" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx4" src="assets/sfx/tap.wav" data-start="1.40" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx5" src="assets/sfx/tap.wav" data-start="1.56" data-duration="0.06" data-track-index="7"></audio>
+<audio id="sfx6" src="assets/sfx/tap.wav" data-start="1.72" data-duration="0.06" data-track-index="8"></audio>
+<audio id="sfx7" src="assets/sfx/tap.wav" data-start="4.81" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx8" src="assets/sfx/tap.wav" data-start="4.97" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx9" src="assets/sfx/alfinete.wav" data-start="6.06" data-duration="0.15" data-track-index="7"></audio>
+<audio id="sfx10" src="assets/sfx/rasgo.wav" data-start="6.16" data-duration="0.50" data-track-index="8"></audio>
+<audio id="sfx11" src="assets/sfx/fita.wav" data-start="7.75" data-duration="0.45" data-track-index="9"></audio>
+<audio id="sfx12" src="assets/sfx/tap.wav" data-start="8.80" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx13" src="assets/sfx/tap.wav" data-start="10.30" data-duration="0.06" data-track-index="7"></audio>
+<audio id="sfx14" src="assets/sfx/tap.wav" data-start="10.65" data-duration="0.06" data-track-index="8"></audio>
+<audio id="sfx15" src="assets/sfx/tap.wav" data-start="11.00" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx16" src="assets/sfx/tap.wav" data-start="11.35" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx17" src="assets/sfx/rasgo-longo.wav" data-start="13.69" data-duration="2.00" data-track-index="7"></audio>
+<audio id="sfx18" src="assets/sfx/fita.wav" data-start="17.67" data-duration="0.45" data-track-index="8"></audio>
+<audio id="sfx19" src="assets/sfx/pop.wav" data-start="18.25" data-duration="0.12" data-track-index="9"></audio>
+<audio id="sfx20" src="assets/sfx/tap.wav" data-start="19.13" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx21" src="assets/sfx/pop.wav" data-start="20.31" data-duration="0.12" data-track-index="7"></audio>
+<audio id="sfx22" src="assets/sfx/fita.wav" data-start="22.07" data-duration="0.45" data-track-index="8"></audio>
+<audio id="sfx23" src="assets/sfx/carimbo.wav" data-start="24.42" data-duration="0.18" data-track-index="9"></audio>
+<audio id="sfx24" src="assets/sfx/desliza.wav" data-start="25.40" data-duration="0.50" data-track-index="6"></audio>
+<audio id="sfx25" src="assets/sfx/tap.wav" data-start="28.39" data-duration="0.06" data-track-index="7"></audio>
+<audio id="sfx26" src="assets/sfx/pop.wav" data-start="30.01" data-duration="0.12" data-track-index="8"></audio>
+<audio id="sfx27" src="assets/sfx/tap.wav" data-start="30.19" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx28" src="assets/sfx/tap.wav" data-start="34.42" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx29" src="assets/sfx/tap.wav" data-start="34.74" data-duration="0.06" data-track-index="7"></audio>
+<audio id="sfx30" src="assets/sfx/tap.wav" data-start="35.06" data-duration="0.06" data-track-index="8"></audio>
+<audio id="sfx31" src="assets/sfx/tap.wav" data-start="35.38" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx32" src="assets/sfx/tap.wav" data-start="35.70" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx33" src="assets/sfx/tap.wav" data-start="36.02" data-duration="0.06" data-track-index="7"></audio>
+<audio id="sfx34" src="assets/sfx/tap.wav" data-start="36.34" data-duration="0.06" data-track-index="8"></audio>
+<audio id="sfx35" src="assets/sfx/pop.wav" data-start="38.95" data-duration="0.12" data-track-index="9"></audio>
+<audio id="sfx36" src="assets/sfx/pop.wav" data-start="39.17" data-duration="0.12" data-track-index="6"></audio>
+<audio id="sfx37" src="assets/sfx/pop.wav" data-start="39.39" data-duration="0.12" data-track-index="7"></audio>
+<audio id="sfx38" src="assets/sfx/pop.wav" data-start="39.61" data-duration="0.12" data-track-index="8"></audio>
+<audio id="sfx39" src="assets/sfx/pop.wav" data-start="39.83" data-duration="0.12" data-track-index="9"></audio>
+<audio id="sfx40" src="assets/sfx/desliza.wav" data-start="42.38" data-duration="0.50" data-track-index="6"></audio>
+<audio id="sfx41" src="assets/sfx/alfinete.wav" data-start="43.53" data-duration="0.15" data-track-index="7"></audio>
+<audio id="sfx42" src="assets/sfx/amassa.wav" data-start="43.99" data-duration="0.70" data-track-index="8"></audio>
+<audio id="sfx43" src="assets/sfx/caneta.wav" data-start="44.55" data-duration="0.35" data-track-index="9"></audio>
+<audio id="sfx44" src="assets/sfx/caneta.wav" data-start="45.30" data-duration="0.35" data-track-index="6"></audio>
+<audio id="sfx45" src="assets/sfx/carimbo.wav" data-start="45.93" data-duration="0.18" data-track-index="7"></audio>
+<audio id="sfx46" src="assets/sfx/fita.wav" data-start="47.45" data-duration="0.45" data-track-index="8"></audio>
+<audio id="sfx47" src="assets/sfx/desliza.wav" data-start="48.52" data-duration="0.50" data-track-index="9"></audio>
+<audio id="sfx48" src="assets/sfx/tap.wav" data-start="49.07" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx49" src="assets/sfx/fita.wav" data-start="49.32" data-duration="0.45" data-track-index="7"></audio>
+<audio id="sfx50" src="assets/sfx/tap.wav" data-start="52.09" data-duration="0.06" data-track-index="8"></audio>
+<audio id="sfx51" src="assets/sfx/desliza.wav" data-start="53.46" data-duration="0.50" data-track-index="9"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set("#leg0",{opacity:1},0.00).set("#leg0",{opacity:0},1.00);
+tl.set("#leg1",{opacity:1},1.00).set("#leg1",{opacity:0},1.86);
+tl.set("#leg2",{opacity:1},1.86).set("#leg2",{opacity:0},2.74);
+tl.set("#leg3",{opacity:1},2.74).set("#leg3",{opacity:0},4.56);
+tl.set("#leg4",{opacity:1},4.56).set("#leg4",{opacity:0},5.22);
+tl.set("#leg5",{opacity:1},5.22).set("#leg5",{opacity:0},5.86);
+tl.set("#leg6",{opacity:1},5.86).set("#leg6",{opacity:0},6.48);
+tl.set("#leg7",{opacity:1},6.48).set("#leg7",{opacity:0},7.44);
+tl.set("#leg8",{opacity:1},7.70).set("#leg8",{opacity:0},8.46);
+tl.set("#leg9",{opacity:1},8.46).set("#leg9",{opacity:0},8.80);
+tl.set("#leg10",{opacity:1},8.80).set("#leg10",{opacity:0},9.72);
+tl.set("#leg11",{opacity:1},9.72).set("#leg11",{opacity:0},10.30);
+tl.set("#leg12",{opacity:1},10.30).set("#leg12",{opacity:0},11.06);
+tl.set("#leg13",{opacity:1},11.06).set("#leg13",{opacity:0},11.70);
+tl.set("#leg14",{opacity:1},11.70).set("#leg14",{opacity:0},11.92);
+tl.set("#leg15",{opacity:1},11.92).set("#leg15",{opacity:0},13.02);
+tl.set("#leg16",{opacity:1},13.39).set("#leg16",{opacity:0},13.89);
+tl.set("#leg17",{opacity:1},13.89).set("#leg17",{opacity:0},14.57);
+tl.set("#leg18",{opacity:1},14.57).set("#leg18",{opacity:0},15.23);
+tl.set("#leg19",{opacity:1},15.23).set("#leg19",{opacity:0},16.41);
+tl.set("#leg20",{opacity:1},16.69).set("#leg20",{opacity:0},17.43);
+tl.set("#leg21",{opacity:1},17.43).set("#leg21",{opacity:0},18.11);
+tl.set("#leg22",{opacity:1},18.11).set("#leg22",{opacity:0},19.13);
+tl.set("#leg23",{opacity:1},19.13).set("#leg23",{opacity:0},20.13);
+tl.set("#leg24",{opacity:1},20.13).set("#leg24",{opacity:0},20.64);
+tl.set("#leg25",{opacity:1},20.64).set("#leg25",{opacity:0},21.24);
+tl.set("#leg26",{opacity:1},21.24).set("#leg26",{opacity:0},22.07);
+tl.set("#leg27",{opacity:1},22.07).set("#leg27",{opacity:0},22.89);
+tl.set("#leg28",{opacity:1},22.89).set("#leg28",{opacity:0},23.41);
+tl.set("#leg29",{opacity:1},23.41).set("#leg29",{opacity:0},24.27);
+tl.set("#leg30",{opacity:1},24.27).set("#leg30",{opacity:0},25.61);
+tl.set("#leg31",{opacity:1},25.85).set("#leg31",{opacity:0},26.42);
+tl.set("#leg32",{opacity:1},26.42).set("#leg32",{opacity:0},27.31);
+tl.set("#leg33",{opacity:1},27.31).set("#leg33",{opacity:0},28.39);
+tl.set("#leg34",{opacity:1},28.39).set("#leg34",{opacity:0},29.29);
+tl.set("#leg35",{opacity:1},29.29).set("#leg35",{opacity:0},29.75);
+tl.set("#leg36",{opacity:1},29.75).set("#leg36",{opacity:0},30.77);
+tl.set("#leg37",{opacity:1},30.77).set("#leg37",{opacity:0},31.37);
+tl.set("#leg38",{opacity:1},31.37).set("#leg38",{opacity:0},32.81);
+tl.set("#leg39",{opacity:1},32.81).set("#leg39",{opacity:0},33.47);
+tl.set("#leg40",{opacity:1},33.47).set("#leg40",{opacity:0},34.47);
+tl.set("#leg41",{opacity:1},34.47).set("#leg41",{opacity:0},35.17);
+tl.set("#leg42",{opacity:1},35.17).set("#leg42",{opacity:0},35.87);
+tl.set("#leg43",{opacity:1},35.87).set("#leg43",{opacity:0},37.53);
+tl.set("#leg44",{opacity:1},37.53).set("#leg44",{opacity:0},38.23);
+tl.set("#leg45",{opacity:1},38.23).set("#leg45",{opacity:0},38.85);
+tl.set("#leg46",{opacity:1},38.85).set("#leg46",{opacity:0},40.15);
+tl.set("#leg47",{opacity:1},40.15).set("#leg47",{opacity:0},40.33);
+tl.set("#leg48",{opacity:1},40.33).set("#leg48",{opacity:0},41.23);
+tl.set("#leg49",{opacity:1},41.23).set("#leg49",{opacity:0},41.53);
+tl.set("#leg50",{opacity:1},41.53).set("#leg50",{opacity:0},42.25);
+tl.set("#leg51",{opacity:1},42.83).set("#leg51",{opacity:0},44.05);
+tl.set("#leg52",{opacity:1},44.05).set("#leg52",{opacity:0},44.65);
+tl.set("#leg53",{opacity:1},44.65).set("#leg53",{opacity:0},45.31);
+tl.set("#leg54",{opacity:1},45.31).set("#leg54",{opacity:0},45.59);
+tl.set("#leg55",{opacity:1},45.59).set("#leg55",{opacity:0},46.15);
+tl.set("#leg56",{opacity:1},46.15).set("#leg56",{opacity:0},46.55);
+tl.set("#leg57",{opacity:1},46.55).set("#leg57",{opacity:0},47.45);
+tl.set("#leg58",{opacity:1},47.45).set("#leg58",{opacity:0},48.65);
+tl.set("#leg59",{opacity:1},48.97).set("#leg59",{opacity:0},49.35);
+tl.set("#leg60",{opacity:1},49.35).set("#leg60",{opacity:0},51.03);
+tl.set("#leg61",{opacity:1},51.03).set("#leg61",{opacity:0},51.97);
+tl.set("#leg62",{opacity:1},51.97).set("#leg62",{opacity:0},52.49);
+tl.set("#leg63",{opacity:1},52.49).set("#leg63",{opacity:0},53.51);
+tl.from(["#la0", "#la1", "#la2", "#la3", "#la4", "#la6", "#la7", "#la8"],{y:-60,scale:1.6,opacity:0,duration:0.17,ease:"steps(2)",stagger:0.08},0.00);
+tl.from(["#lb0", "#lb1", "#lb2", "#lb4", "#lb6", "#lb7"],{y:-60,scale:1.6,opacity:0,duration:0.17,ease:"steps(2)",stagger:0.08},1.40);
+tl.from(["#lc0", "#lc1", "#lc2", "#lc3"],{y:-60,scale:1.6,opacity:0,duration:0.17,ease:"steps(2)",stagger:0.08},4.81);
+tl.set("#alfinete",{opacity:0},0);
+tl.from("#alfinete",{y:-260,scale:2.6,duration:0.25,ease:"steps(3)"},5.86);
+tl.set("#alfinete",{opacity:1},5.86);
+tl.from("#buraco",{scale:0,duration:0.5,ease:"steps(6)"},6.16);
+tl.from("#fita",{x:500,opacity:0,duration:0.25,ease:"steps(3)"},7.75);
+tl.to("#buraco",{opacity:0,duration:0.1,ease:"steps(2)"},8.00);
+tl.to("#alfinete",{y:-300,opacity:0,duration:0.3,ease:"steps(4)"},7.80);
+tl.from("#boneco",{y:80,opacity:0,duration:0.3,ease:"steps(4)"},8.10);
+tl.to("#boneco",{scale:0.62,duration:0.8,ease:"steps(10)"},8.80);
+tl.from("#balao",{scale:0,opacity:0,duration:0.3,ease:"steps(4)"},8.80);
+tl.from("#g0",{scaleY:0,duration:0.2,ease:"steps(2)"},10.30);
+tl.from("#g1",{scaleY:0,duration:0.2,ease:"steps(2)"},10.65);
+tl.from("#g2",{scaleY:0,duration:0.2,ease:"steps(2)"},11.00);
+tl.from("#g3",{scaleY:0,duration:0.2,ease:"steps(2)"},11.35);
+tl.from("#mao",{x:420,y:420,duration:0.6,ease:"steps(7)"},13.49);
+tl.to("#mao",{x:520,y:-60,rotation:12,duration:2.0,ease:"steps(24)"},13.69);
+tl.set("#f-sp",{opacity:0},0).set("#f-sp",{opacity:1},13.69);
+tl.to("#jn-esq",{x:-1150,rotation:-9,duration:2.0,ease:"steps(24)"},13.69);
+tl.to("#jn-dir",{x:1150,rotation:9,duration:2.0,ease:"steps(24)"},13.69);
+tl.to(".cabeca, #manchete, #fita",{opacity:0,y:-120,duration:0.8,ease:"steps(10)"},13.69);
+tl.from("#sp-tag",{x:-300,opacity:0,duration:0.3,ease:"steps(4)"},16.74);
+tl.from("#pr-a",{scaleY:0,duration:0.6,ease:"steps(7)"},18.25);
+tl.from("#pr-a-tag",{scale:0,duration:0.25,ease:"steps(3)"},19.13);
+tl.from("#pr-a-seta",{y:120,opacity:0,duration:0.6,ease:"steps(7)"},19.33);
+tl.from("#pr-b",{scaleY:0,duration:0.6,ease:"steps(7)"},20.31);
+tl.from("#selo",{scale:0,rotation:-30,duration:0.3,ease:"steps(4)"},17.87);
+tl.from("#pr-b-tag",{scale:0,duration:0.25,ease:"steps(3)"},20.64);
+tl.from("#janp0",{scale:0,duration:0.08,ease:"steps(1)"},20.64);
+tl.from("#janp1",{scale:0,duration:0.08,ease:"steps(1)"},20.82);
+tl.from("#janp2",{scale:0,duration:0.08,ease:"steps(1)"},21.00);
+tl.from("#janp3",{scale:0,duration:0.08,ease:"steps(1)"},21.18);
+tl.from("#janp4",{scale:0,duration:0.08,ease:"steps(1)"},21.36);
+tl.from("#janp5",{scale:0,duration:0.08,ease:"steps(1)"},21.54);
+tl.from("#janp6",{scale:0,duration:0.08,ease:"steps(1)"},21.72);
+tl.from("#janp7",{scale:0,duration:0.08,ease:"steps(1)"},21.90);
+tl.from("#janp8",{scale:0,duration:0.08,ease:"steps(1)"},22.08);
+tl.from("#janp9",{scale:0,duration:0.08,ease:"steps(1)"},22.26);
+tl.from("#janp10",{scale:0,duration:0.08,ease:"steps(1)"},22.44);
+tl.from("#janp11",{scale:0,duration:0.08,ease:"steps(1)"},22.62);
+tl.from("#tira1",{x:-700,rotation:-8,opacity:0,duration:0.25,ease:"steps(3)"},22.07);
+tl.from("#tira2",{x:-700,rotation:-8,opacity:0,duration:0.25,ease:"steps(3)"},17.67);
+tl.from("#tira3",{x:-700,rotation:-8,opacity:0,duration:0.25,ease:"steps(3)"},17.67);
+tl.from("#carimbo",{scale:2.4,opacity:0,duration:0.17,ease:"steps(2)"},24.27);
+tl.from("#f-nit",{x:1180,duration:0.5,ease:"steps(6)"},25.40);
+tl.from("#f-fim",{x:1180,duration:0.5,ease:"steps(6)"},42.38);
+tl.from("#f-cta",{x:1180,duration:0.5,ease:"steps(6)"},48.52);
+tl.from("#f-vin",{x:1180,duration:0.5,ease:"steps(6)"},53.46);
+tl.from("#sol",{scale:0,duration:0.3,ease:"steps(4)"},27.43);
+tl.from(["#povo0", "#povo1", "#povo2", "#povo3", "#povo4", "#povo5", "#povo6", "#povo7", "#povo8", "#povo9", "#povo10", "#povo11", "#povo12", "#povo13", "#povo14"],{scale:0,duration:0.09,ease:"steps(1)",stagger:0.07},27.73);
+tl.from("#t41",{scale:0,rotation:-10,duration:0.25,ease:"steps(3)"},28.39);
+tl.to("#sol",{rotationY:90,duration:0.35,ease:"steps(4)"},32.57);
+tl.set("#lua",{rotationY:-90},0);
+tl.to("#lua",{rotationY:0,duration:0.35,ease:"steps(4)"},32.92);
+tl.from("#noite",{opacity:0,duration:0.5,ease:"steps(6)"},32.57);
+tl.to(["#povo0", "#povo1", "#povo2", "#povo3", "#povo4", "#povo5", "#povo6", "#povo7", "#povo8", "#povo9", "#povo10", "#povo11", "#povo12", "#povo13", "#povo14"],{x:900,duration:0.5,ease:"steps(6)",stagger:0.04},30.57);
+tl.from("#casa0",{scale:0,duration:0.25,ease:"steps(3)"},30.01);
+tl.to("#t41",{opacity:0,duration:0.1,ease:"steps(2)"},30.01);
+tl.from("#t5",{scale:0,rotation:10,duration:0.25,ease:"steps(3)"},30.01);
+tl.to("#noite",{opacity:0,duration:0.5,ease:"steps(6)"},33.47);
+tl.to("#lua",{scale:0,duration:0.3,ease:"steps(4)"},33.47);
+tl.to("#sol",{rotationY:0,duration:0.3,ease:"steps(4)"},33.77);
+tl.from("#grua1",{scaleY:0,duration:0.4,ease:"steps(5)"},33.47);
+tl.from("#grua2",{scaleY:0,duration:0.4,ease:"steps(5)"},33.72);
+tl.to("#t5",{opacity:0,duration:0.1,ease:"steps(2)"},33.97);
+tl.from("#t35",{scale:0,rotation:-10,duration:0.25,ease:"steps(3)"},33.97);
+tl.from("#pn0",{y:-700,opacity:0,duration:0.25,ease:"steps(3)"},34.17);
+tl.from("#pn1",{y:-700,opacity:0,duration:0.25,ease:"steps(3)"},34.49);
+tl.from("#pn2",{y:-700,opacity:0,duration:0.25,ease:"steps(3)"},34.81);
+tl.from("#pn3",{y:-700,opacity:0,duration:0.25,ease:"steps(3)"},35.13);
+tl.from("#pn4",{y:-700,opacity:0,duration:0.25,ease:"steps(3)"},35.45);
+tl.from("#pn5",{y:-700,opacity:0,duration:0.25,ease:"steps(3)"},35.77);
+tl.from("#pn6",{y:-700,opacity:0,duration:0.25,ease:"steps(3)"},36.09);
+const cont={v:0};tl.to(cont,{v:35,duration:2.4,ease:"steps(12)",onUpdate:()=>{document.getElementById("cont").textContent=Math.round(cont.v)+"%"}},34.07);
+tl.to("#t35",{opacity:0,duration:0.1,ease:"steps(2)"},38.53);
+tl.from("#tx2",{scale:0,rotation:10,duration:0.25,ease:"steps(3)"},38.53);
+tl.from("#casa1",{scale:0,duration:0.17,ease:"steps(2)"},38.95);
+tl.from("#casa2",{scale:0,duration:0.17,ease:"steps(2)"},39.17);
+tl.from("#casa3",{scale:0,duration:0.17,ease:"steps(2)"},39.39);
+tl.from("#casa4",{scale:0,duration:0.17,ease:"steps(2)"},39.61);
+tl.from("#casa5",{scale:0,duration:0.17,ease:"steps(2)"},39.83);
+tl.from("#calcada",{x:-900,duration:0.3,ease:"steps(4)"},40.15);
+tl.from("#toldo",{y:-400,opacity:0,duration:0.4,ease:"steps(5)"},41.53);
+tl.to("#toldo",{y:-14,duration:0.5,ease:"steps(3)",yoyo:true,repeat:5},41.93);
+tl.from("#recorte-j",{x:-600,duration:0.3,ease:"steps(4)"},42.83);
+tl.from("#recorte-m",{x:600,duration:0.3,ease:"steps(4)"},43.03);
+tl.from("#alf2",{y:-260,scale:2.6,duration:0.25,ease:"steps(3)"},43.33);
+tl.from("#s-esp",{x:-500,duration:0.3,ease:"steps(4)"},44.17);
+tl.from("#risco1",{scaleX:0,transformOrigin:"left center",duration:0.35,ease:"steps(4)"},44.55);
+tl.from("#s-cor",{x:500,duration:0.3,ease:"steps(4)"},44.85);
+tl.from("#risco2",{scaleX:0,transformOrigin:"left center",duration:0.35,ease:"steps(4)"},45.30);
+tl.from("#escolher",{scale:0,rotation:-12,duration:0.25,ease:"steps(3)"},45.73);
+tl.to("#recorte-j",{scale:0.25,rotation:-220,x:-1500,y:200,opacity:0,duration:0.6,ease:"steps(7)"},43.99);
+tl.to("#s-esp, #s-cor, #risco1, #risco2",{opacity:0,duration:0.4,ease:"steps(5)"},44.19);
+tl.from("#frase-fim",{x:-700,rotation:-8,opacity:0,duration:0.25,ease:"steps(3)"},47.45);
+tl.from("#cta1",{scale:0,rotation:-10,duration:0.25,ease:"steps(3)"},49.07);
+tl.from("#fita2",{opacity:0,x:-200,duration:0.2,ease:"steps(2)"},49.32);
+tl.from("#cta2",{scale:0,rotation:10,duration:0.25,ease:"steps(3)"},52.09);
+tl.from("#fita3",{opacity:0,x:200,duration:0.2,ease:"steps(2)"},52.34);
+window.__timelines["main"] = tl;
+</script>
+<script type="module">
+import { iniciar } from "./assets/pinciara3d.js";
+iniciar(document.getElementById("palco"), [{ cena: "vinheta", inicio: 53.91, dur: 3.0, tema: "escuro" }]);
+</script>
+</body>
+</html>

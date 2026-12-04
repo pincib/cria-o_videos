@@ -1,0 +1,122 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #123a6b; }
+#root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Space Mono", monospace; color: #e8f1ff; }
+:root { --ouro: #ffbb00; --marinho: #1f2d4a; --azul: #123a6b; --linha: #e8f1ff; --fraco: rgba(232,241,255,.35); --vermelho: #ff6b5b; }
+em { font-style: normal; color: var(--ouro); }
+
+/* papel blueprint: grade fina + grade maior + margem técnica */
+.cena, #wipe {
+  background:
+    linear-gradient(rgba(232,241,255,.16) 2px, transparent 2px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgba(232,241,255,.16) 2px, transparent 2px) 0 0 / 120px 120px,
+    linear-gradient(rgba(232,241,255,.07) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(232,241,255,.07) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(ellipse at 50% 40%, #1a4c86, #123a6b 70%, #0d2c54);
+}
+.cena { position: absolute; inset: 0; opacity: 0; }
+.cena::before { content: ""; position: absolute; inset: 36px; border: 3px solid var(--fraco); pointer-events: none; }
+.cena::after { content: "PINCIARA IMÓVEIS EXCLUSIVOS · NITERÓI"; position: absolute; right: 56px; bottom: 50px; font-size: 20px; letter-spacing: .2em; color: var(--fraco); }
+#wipe { position: absolute; top: 0; left: 0; width: 1180px; height: 1920px; z-index: 20; border-left: 6px solid var(--ouro); }
+.carimbo-w { position: absolute; left: 380px; top: 860px; padding: 16px 40px; border: 5px solid var(--linha); font-size: 52px; letter-spacing: .3em; font-weight: 700; }
+
+/* selo da prancha (title block) */
+.selo-prancha { position: absolute; left: 90px; right: 90px; top: 120px; border: 3px solid var(--linha); padding: 14px 24px; }
+.selo-prancha b { display: block; font-size: 30px; letter-spacing: .12em; }
+.selo-prancha span { font-size: 22px; color: var(--fraco); letter-spacing: .1em; }
+
+/* tipografia técnica: contorno */
+.big { position: absolute; left: 0; right: 0; text-align: center; font-family: "Archivo Black"; font-size: 150px; line-height: 1;
+  color: transparent; -webkit-text-stroke: 3px var(--linha); }
+.big em { color: var(--ouro); -webkit-text-stroke: 0; }
+.cota { position: absolute; left: 140px; right: 140px; height: 0; border-top: 2px solid var(--fraco); }
+.cota::before, .cota::after { content: ""; position: absolute; top: -14px; width: 2px; height: 28px; background: var(--fraco); }
+.cota::before { left: 0; } .cota::after { right: 0; }
+.cota span { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); font-size: 20px; color: var(--fraco); letter-spacing: .2em; }
+
+.mid { position: absolute; left: 90px; right: 90px; text-align: center; font-family: "Archivo Black"; font-size: 84px; line-height: 1.1;
+  border: 3px solid var(--linha); padding: 22px 20px; background: rgba(18,58,107,.6); }
+.mid.cinza { color: var(--fraco); border-style: dashed; border-color: var(--fraco); }
+.mid.claro { color: var(--linha); }
+#pilha .mid { left: 120px; right: auto; padding: 12px 32px; font-size: 74px; }
+.rotulo { position: absolute; left: 90px; right: 90px; text-align: left; font-size: 34px; letter-spacing: .2em; font-weight: 700;
+  border-bottom: 3px solid var(--linha); padding-bottom: 10px; }
+.rotulo::before { content: "▸ "; color: var(--ouro); }
+.chip { position: absolute; padding: 10px 26px; border: 3px solid var(--linha); font-family: "Space Mono"; font-weight: 700; font-size: 38px;
+  white-space: nowrap; background: rgba(18,58,107,.85); letter-spacing: .05em; }
+.chip.ouro { border-color: var(--ouro); color: var(--ouro); }
+.risca { position: absolute; left: -3%; right: -3%; top: 50%; height: 8px; margin-top: -4px; background: var(--vermelho); transform-origin: left center; }
+.risca.ouro { background: var(--ouro); }
+.rel { position: relative; display: inline-block; }
+.q { position: absolute; right: 110px; top: 1120px; width: 220px; height: 220px; font-family: "Archivo Black"; font-size: 170px; line-height: 210px;
+  text-align: center; border: 5px solid var(--ouro); color: var(--ouro); border-radius: 50%; }
+
+/* cena 1: planta de situação + marco */
+.mapa { position: absolute; left: 110px; top: 1000px; width: 860px; height: 400px; }
+.mapa svg { width: 100%; height: 100%; display: block; }
+.up { position: absolute; right: 50px; top: 20px; font-size: 110px; color: var(--ouro); line-height: 1; }
+.alfinete { position: absolute; left: 500px; top: 1150px; width: 80px; height: 80px; border: 5px solid var(--ouro); border-radius: 50%; }
+.alfinete b { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+  background: linear-gradient(var(--ouro), var(--ouro)) center / 4px 100% no-repeat, linear-gradient(var(--ouro), var(--ouro)) center / 100% 4px no-repeat; }
+
+/* cena 2 */
+.graf { position: absolute; left: 90px; top: 300px; width: 900px; height: 460px; border: 3px solid var(--linha); }
+
+/* cena 3: colunas em corte */
+#barras3 { position: absolute; inset: 0; }
+.col { position: absolute; top: 560px; width: 280px; height: 700px; }
+.barra { position: absolute; left: 0; bottom: 70px; width: 100%; height: 630px; transform-origin: bottom center; border: 4px solid var(--linha); }
+.barra.ouro { border-color: var(--ouro); background: repeating-linear-gradient(45deg, rgba(255,187,0,.35) 0 4px, transparent 4px 18px); }
+.barra.cinza { background: repeating-linear-gradient(-45deg, rgba(232,241,255,.2) 0 3px, transparent 3px 18px); }
+.col span { position: absolute; bottom: 0; left: -40px; right: -40px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: .1em; }
+.media { position: absolute; left: 130px; width: 820px; top: 860px; border-top: 5px dashed var(--vermelho); transform-origin: left center; }
+.media span { position: absolute; right: 0; top: -60px; font-size: 38px; font-weight: 700; color: var(--vermelho); }
+
+/* cena 4: fachadas em elevação */
+.predio { position: absolute; top: 540px; width: 340px; height: 800px; padding: 50px 34px; border: 4px solid var(--linha); background: rgba(18,58,107,.5); }
+.predio::after { content: ""; position: absolute; left: -40px; right: -40px; bottom: -4px; border-bottom: 4px solid var(--linha); }
+.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 22px; }
+.grade i { display: block; height: 90px; border: 3px solid var(--linha); background: rgba(232,241,255,.25); }
+#pa .grade i { background: transparent; }
+.tira { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 8px 40px; font-family: "Archivo Black"; font-size: 80px;
+  border: 3px solid var(--linha); background: var(--azul); }
+.carimbo { position: absolute; left: 0; right: 0; margin: 0 auto; top: 1080px; width: max-content; padding: 16px 40px; border: 8px double var(--ouro);
+  color: var(--ouro); font-family: "Archivo Black"; font-size: 68px; line-height: 1.05; text-align: center; background: var(--azul); }
+
+/* cena 5 */
+.linha-b { position: absolute; left: 90px; right: 90px; height: 140px; }
+.linha-b span { font-size: 32px; font-weight: 700; letter-spacing: .15em; }
+.trilho { position: absolute; left: 0; right: 220px; top: 60px; height: 56px; border: 3px solid var(--linha); }
+.enche { height: 100%; background: repeating-linear-gradient(45deg, var(--ouro) 0 6px, transparent 6px 16px); transform-origin: left center; }
+.enche.cinza { background: repeating-linear-gradient(45deg, var(--linha) 0 4px, transparent 4px 16px); }
+.linha-b b { position: absolute; right: 0; top: 30px; font-family: "Archivo Black"; font-size: 72px; line-height: 1; }
+.dn { position: absolute; left: 110px; right: 110px; top: 720px; height: 440px; border: 4px solid var(--linha); overflow: hidden; background: rgba(255,187,0,.12); }
+.astro { position: absolute; left: 320px; top: 60px; width: 210px; height: 210px; border-radius: 50%; border: 5px solid var(--ouro);
+  background: repeating-linear-gradient(45deg, rgba(255,187,0,.4) 0 4px, transparent 4px 14px); }
+.astro.lua { border-color: var(--linha); background: none; box-shadow: inset -40px -10px 0 rgba(232,241,255,.35); }
+.dn-txt { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-family: "Archivo Black"; font-size: 58px; color: var(--linha) !important; }
+.dn-txt span { position: absolute; left: 0; right: 0; bottom: 0; }
+#g5b .num { position: absolute; left: 0; right: 0; top: 320px; text-align: center; font-family: "Archivo Black"; font-size: 300px; line-height: 1;
+  -webkit-text-stroke: 4px var(--ouro); }
+#g5b .num em { color: transparent; }
+#g5b .sub { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 46px; font-weight: 700; line-height: 1.25; letter-spacing: .05em; }
+.card { position: absolute; width: 410px; height: 200px; border: 3px solid var(--linha); display: flex; align-items: center; justify-content: center;
+  font-family: "Archivo Black"; font-size: 42px; background: rgba(18,58,107,.6); }
+.card::before { content: "LOTE"; position: absolute; left: 12px; top: 8px; font-family: "Space Mono"; font-size: 18px; color: var(--fraco); }
+#k1, #k3 { border-color: var(--ouro); color: var(--ouro); }
+
+/* cena 6 */
+.opcao { position: absolute; left: 160px; right: 160px; height: 140px; display: flex; align-items: center; justify-content: center;
+  font-family: "Archivo Black"; font-size: 76px; border: 3px solid var(--linha); background: var(--azul); }
+.lista { position: absolute; left: 150px; top: 800px; font-size: 46px; font-weight: 700; line-height: 1.6; }
+.painel { position: absolute; inset: 0; background:
+  linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 24px, #0b2242; }
+#s7 { background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 24px, #0b2242; }
+.logo { position: absolute; left: 340px; top: 220px; width: 400px; }
+
+/* legenda: etiqueta técnica, baixa (~79%), chave em dourado */
+.leg { position: absolute; left: 0; right: 0; top: 1470px; text-align: center; opacity: 0; white-space: nowrap; }
+.leg span { display: inline-block; background: #0b2242; color: #fff; font-family: "Montserrat"; font-weight: 800; font-size: 54px; line-height: 1.15;
+  padding: 10px 28px; border: 3px solid var(--linha); }
+#legendas { position: absolute; inset: 0; z-index: 30; }
+#palco { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#f-vin::before, #f-vin::after { display: none; }

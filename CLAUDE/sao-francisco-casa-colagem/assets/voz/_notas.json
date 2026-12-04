@@ -1,0 +1,72 @@
+{
+ "c2_0": {
+  "texto": "Consultório, estúdio, restaurante, escritório…",
+  "ouvido": "consultórios, estudios, restaurantes, escritório.",
+  "nota": 0.25
+ },
+ "c2_1": {
+  "texto": "Tudo funcionando em casa de rua, com jardim e garagem.",
+  "ouvido": "Tudo funcionou em casa de rua com jardim e garagem.",
+  "nota": 0.9
+ },
+ "c3_1": {
+  "texto": "Icaraí de um lado, Charitas do outro,",
+  "ouvido": "e carrega-se um lado, chaleitas do outro.",
+  "nota": 0.57
+ },
+ "c4_1": {
+  "texto": "estacionamento, fachada própria e espaço.",
+  "ouvido": "Estacionamento, baixada própria e espaço.",
+  "nota": 0.8
+ },
+ "c5_1": {
+  "texto": "De dia, a rua é de bairro: casa, árvore, silêncio.",
+  "ouvido": "De dia, a Rua de Bairro casa, a Arvulicidência.",
+  "nota": 0.74
+ },
+ "c5_2": {
+  "texto": "É raro um lugar ter movimento sem perder o sossego.",
+  "ouvido": "É raro o lugar ter movimento sem perder o sucego.",
+  "nota": 0.8
+ },
+ "c5_3": {
+  "texto": "Por isso tanta família também escolhe morar aqui.",
+  "ouvido": "Por isso tanto família também escolhe morar aqui.",
+  "nota": 0.88
+ },
+ "c6_0": {
+  "texto": "Então se você tem um negócio procurando endereço,",
+  "ouvido": "Então, se você ter um negócio procurando o nirês...",
+  "nota": 0.71
+ },
+ "c6_1": {
+  "texto": "ou uma família procurando espaço,",
+  "ouvido": "Uma família procurando espaço.",
+  "nota": 0.89
+ },
+ "c6_2": {
+  "texto": "talvez a resposta não seja um andar a mais num prédio.",
+  "ouvido": "Talvez a resposta não seja um andar, mas um prédio.",
+  "nota": 0.76
+ },
+ "c6_3": {
+  "texto": "Talvez seja uma casa em São Francisco.",
+  "ouvido": "talvez seja uma cara em seu francismo.",
+  "nota": 0.57
+ },
+ "c7_0": {
+  "texto": "A gente está no bairro e conhece essas ruas uma a uma.",
+  "ouvido": "A gente está no barro e conhece essas ruas uma um.",
+  "nota": 0.78
+ },
+ "c7_1": {
+  "texto": "Quer saber mais?",
+  "ouvido": "Quê saber mais?",
+  "nota": 0.67
+ },
+ "c7_2": {
+  "texto": "Escreve \"São Francisco\" aqui nos comentários.",
+  "ouvido": "Escreve um francísico aqui nos comentários.",
+  "nota": 0.67
+ }
+}

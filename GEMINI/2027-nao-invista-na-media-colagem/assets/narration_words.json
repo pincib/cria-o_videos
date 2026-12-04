@@ -1,0 +1,2026 @@
+{
+  "voice": "pt-BR-AntonioNeural",
+  "narration_duration": 129.496,
+  "outro_duration": 3.0,
+  "total_duration": 132.496,
+  "blocks": [
+    {
+      "id": "b1_hook",
+      "start": 0.0,
+      "end": 10.848,
+      "duration": 10.848
+    },
+    {
+      "id": "b2_pessimism",
+      "start": 11.128,
+      "end": 27.4,
+      "duration": 16.272
+    },
+    {
+      "id": "b3_sp",
+      "start": 27.68,
+      "end": 52.4,
+      "duration": 24.72
+    },
+    {
+      "id": "b4_bridge",
+      "start": 52.68,
+      "end": 61.2,
+      "duration": 8.52
+    },
+    {
+      "id": "b5_niteroi_today",
+      "start": 61.48,
+      "end": 76.744,
+      "duration": 15.264
+    },
+    {
+      "id": "b6_niteroi_turn",
+      "start": 77.024,
+      "end": 100.976,
+      "duration": 23.952
+    },
+    {
+      "id": "b7_resolution",
+      "start": 101.256,
+      "end": 119.04,
+      "duration": 17.784
+    },
+    {
+      "id": "b8_cta",
+      "start": 119.32,
+      "end": 129.496,
+      "duration": 10.176
+    }
+  ],
+  "words": [
+    {
+      "word": "Juros",
+      "start": 0.099,
+      "end": 0.467,
+      "block": "b1_hook"
+    },
+    {
+      "word": "de",
+      "start": 0.479,
+      "end": 0.601,
+      "block": "b1_hook"
+    },
+    {
+      "word": "treze",
+      "start": 0.614,
+      "end": 0.908,
+      "block": "b1_hook"
+    },
+    {
+      "word": "por",
+      "start": 0.92,
+      "end": 1.079,
+      "block": "b1_hook"
+    },
+    {
+      "word": "cento",
+      "start": 1.092,
+      "end": 1.398,
+      "block": "b1_hook"
+    },
+    {
+      "word": "e",
+      "start": 1.41,
+      "end": 1.435,
+      "block": "b1_hook"
+    },
+    {
+      "word": "o",
+      "start": 1.447,
+      "end": 1.496,
+      "block": "b1_hook"
+    },
+    {
+      "word": "país",
+      "start": 1.508,
+      "end": 1.851,
+      "block": "b1_hook"
+    },
+    {
+      "word": "crescendo",
+      "start": 1.864,
+      "end": 2.293,
+      "block": "b1_hook"
+    },
+    {
+      "word": "menos",
+      "start": 2.305,
+      "end": 2.673,
+      "block": "b1_hook"
+    },
+    {
+      "word": "de",
+      "start": 2.685,
+      "end": 2.795,
+      "block": "b1_hook"
+    },
+    {
+      "word": "um",
+      "start": 2.807,
+      "end": 2.918,
+      "block": "b1_hook"
+    },
+    {
+      "word": "por",
+      "start": 2.93,
+      "end": 3.065,
+      "block": "b1_hook"
+    },
+    {
+      "word": "cento",
+      "start": 3.077,
+      "end": 3.506,
+      "block": "b1_hook"
+    },
+    {
+      "word": "Essa",
+      "start": 4.351,
+      "end": 4.669,
+      "block": "b1_hook"
+    },
+    {
+      "word": "é",
+      "start": 4.681,
+      "end": 4.718,
+      "block": "b1_hook"
+    },
+    {
+      "word": "a",
+      "start": 4.73,
+      "end": 4.767,
+      "block": "b1_hook"
+    },
+    {
+      "word": "previsão",
+      "start": 4.779,
+      "end": 5.245,
+      "block": "b1_hook"
+    },
+    {
+      "word": "pra",
+      "start": 5.257,
+      "end": 5.417,
+      "block": "b1_hook"
+    },
+    {
+      "word": "dois",
+      "start": 5.429,
+      "end": 5.637,
+      "block": "b1_hook"
+    },
+    {
+      "word": "mil",
+      "start": 5.649,
+      "end": 5.772,
+      "block": "b1_hook"
+    },
+    {
+      "word": "e",
+      "start": 5.784,
+      "end": 5.846,
+      "block": "b1_hook"
+    },
+    {
+      "word": "vinte",
+      "start": 5.858,
+      "end": 6.115,
+      "block": "b1_hook"
+    },
+    {
+      "word": "e",
+      "start": 6.127,
+      "end": 6.152,
+      "block": "b1_hook"
+    },
+    {
+      "word": "sete",
+      "start": 6.164,
+      "end": 6.618,
+      "block": "b1_hook"
+    },
+    {
+      "word": "E",
+      "start": 7.463,
+      "end": 7.574,
+      "block": "b1_hook"
+    },
+    {
+      "word": "mesmo",
+      "start": 7.586,
+      "end": 7.941,
+      "block": "b1_hook"
+    },
+    {
+      "word": "assim",
+      "start": 7.953,
+      "end": 8.297,
+      "block": "b1_hook"
+    },
+    {
+      "word": "tem",
+      "start": 8.529,
+      "end": 8.664,
+      "block": "b1_hook"
+    },
+    {
+      "word": "endereço",
+      "start": 8.676,
+      "end": 9.203,
+      "block": "b1_hook"
+    },
+    {
+      "word": "que",
+      "start": 9.216,
+      "end": 9.301,
+      "block": "b1_hook"
+    },
+    {
+      "word": "vai",
+      "start": 9.314,
+      "end": 9.461,
+      "block": "b1_hook"
+    },
+    {
+      "word": "disparar",
+      "start": 9.473,
+      "end": 9.988,
+      "block": "b1_hook"
+    },
+    {
+      "word": "Olhando",
+      "start": 11.227,
+      "end": 11.668,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "só",
+      "start": 11.68,
+      "end": 11.827,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "pra",
+      "start": 11.84,
+      "end": 11.999,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "essa",
+      "start": 12.011,
+      "end": 12.244,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "manchete",
+      "start": 12.256,
+      "end": 12.881,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "a",
+      "start": 13.078,
+      "end": 13.127,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "reação",
+      "start": 13.139,
+      "end": 13.604,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "mais",
+      "start": 13.617,
+      "end": 13.825,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "natural",
+      "start": 13.837,
+      "end": 14.278,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "é",
+      "start": 14.291,
+      "end": 14.34,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "pisar",
+      "start": 14.352,
+      "end": 14.756,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "no",
+      "start": 14.769,
+      "end": 14.867,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "freio",
+      "start": 14.879,
+      "end": 15.247,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "Pensar",
+      "start": 16.091,
+      "end": 16.594,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "segura",
+      "start": 16.949,
+      "end": 17.488,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "espera",
+      "start": 17.758,
+      "end": 18.077,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "a",
+      "start": 18.089,
+      "end": 18.126,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "poeira",
+      "start": 18.138,
+      "end": 18.481,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "baixar",
+      "start": 18.493,
+      "end": 18.947,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "E",
+      "start": 19.792,
+      "end": 19.902,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "faz",
+      "start": 19.915,
+      "end": 20.148,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "sentido",
+      "start": 20.16,
+      "end": 20.687,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "quando",
+      "start": 20.956,
+      "end": 21.177,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "o",
+      "start": 21.189,
+      "end": 21.202,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "noticiário",
+      "start": 21.214,
+      "end": 21.827,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "fala",
+      "start": 21.839,
+      "end": 22.084,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "em",
+      "start": 22.096,
+      "end": 22.157,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "juros",
+      "start": 22.17,
+      "end": 22.488,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "altos",
+      "start": 22.501,
+      "end": 22.844,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "e",
+      "start": 22.856,
+      "end": 22.942,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "economia",
+      "start": 22.954,
+      "end": 23.395,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "travada",
+      "start": 23.407,
+      "end": 23.947,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "parece",
+      "start": 24.167,
+      "end": 24.633,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "que",
+      "start": 24.645,
+      "end": 24.706,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "o",
+      "start": 24.719,
+      "end": 24.743,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "mercado",
+      "start": 24.755,
+      "end": 25.221,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "inteiro",
+      "start": 25.233,
+      "end": 25.613,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "congela",
+      "start": 25.626,
+      "end": 26.152,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "junto",
+      "start": 26.165,
+      "end": 26.545,
+      "block": "b2_pessimism"
+    },
+    {
+      "word": "Só",
+      "start": 27.779,
+      "end": 28.098,
+      "block": "b3_sp"
+    },
+    {
+      "word": "que",
+      "start": 28.11,
+      "end": 28.183,
+      "block": "b3_sp"
+    },
+    {
+      "word": "a",
+      "start": 28.196,
+      "end": 28.232,
+      "block": "b3_sp"
+    },
+    {
+      "word": "cidade",
+      "start": 28.245,
+      "end": 28.735,
+      "block": "b3_sp"
+    },
+    {
+      "word": "não",
+      "start": 28.747,
+      "end": 28.919,
+      "block": "b3_sp"
+    },
+    {
+      "word": "se",
+      "start": 28.931,
+      "end": 29.041,
+      "block": "b3_sp"
+    },
+    {
+      "word": "move",
+      "start": 29.054,
+      "end": 29.372,
+      "block": "b3_sp"
+    },
+    {
+      "word": "igual",
+      "start": 29.384,
+      "end": 29.74,
+      "block": "b3_sp"
+    },
+    {
+      "word": "Olha",
+      "start": 30.584,
+      "end": 30.866,
+      "block": "b3_sp"
+    },
+    {
+      "word": "o",
+      "start": 30.879,
+      "end": 30.903,
+      "block": "b3_sp"
+    },
+    {
+      "word": "que",
+      "start": 30.915,
+      "end": 31.001,
+      "block": "b3_sp"
+    },
+    {
+      "word": "já",
+      "start": 31.013,
+      "end": 31.173,
+      "block": "b3_sp"
+    },
+    {
+      "word": "acontece",
+      "start": 31.185,
+      "end": 31.712,
+      "block": "b3_sp"
+    },
+    {
+      "word": "em",
+      "start": 31.724,
+      "end": 31.773,
+      "block": "b3_sp"
+    },
+    {
+      "word": "São",
+      "start": 31.785,
+      "end": 31.994,
+      "block": "b3_sp"
+    },
+    {
+      "word": "Paulo",
+      "start": 32.006,
+      "end": 32.349,
+      "block": "b3_sp"
+    },
+    {
+      "word": "sob",
+      "start": 32.361,
+      "end": 32.68,
+      "block": "b3_sp"
+    },
+    {
+      "word": "esses",
+      "start": 32.692,
+      "end": 32.95,
+      "block": "b3_sp"
+    },
+    {
+      "word": "mesmos",
+      "start": 32.962,
+      "end": 33.403,
+      "block": "b3_sp"
+    },
+    {
+      "word": "juros",
+      "start": 33.415,
+      "end": 33.869,
+      "block": "b3_sp"
+    },
+    {
+      "word": "De",
+      "start": 34.714,
+      "end": 34.898,
+      "block": "b3_sp"
+    },
+    {
+      "word": "um",
+      "start": 34.91,
+      "end": 35.033,
+      "block": "b3_sp"
+    },
+    {
+      "word": "lado",
+      "start": 35.045,
+      "end": 35.388,
+      "block": "b3_sp"
+    },
+    {
+      "word": "escritórios",
+      "start": 35.621,
+      "end": 36.222,
+      "block": "b3_sp"
+    },
+    {
+      "word": "nos",
+      "start": 36.234,
+      "end": 36.32,
+      "block": "b3_sp"
+    },
+    {
+      "word": "endereços",
+      "start": 36.332,
+      "end": 36.932,
+      "block": "b3_sp"
+    },
+    {
+      "word": "mais",
+      "start": 36.945,
+      "end": 37.202,
+      "block": "b3_sp"
+    },
+    {
+      "word": "disputados",
+      "start": 37.214,
+      "end": 37.876,
+      "block": "b3_sp"
+    },
+    {
+      "word": "batendo",
+      "start": 37.888,
+      "end": 38.28,
+      "block": "b3_sp"
+    },
+    {
+      "word": "recorde",
+      "start": 38.293,
+      "end": 38.795,
+      "block": "b3_sp"
+    },
+    {
+      "word": "de",
+      "start": 38.807,
+      "end": 38.881,
+      "block": "b3_sp"
+    },
+    {
+      "word": "aluguel",
+      "start": 38.893,
+      "end": 39.359,
+      "block": "b3_sp"
+    },
+    {
+      "word": "Do",
+      "start": 40.204,
+      "end": 40.425,
+      "block": "b3_sp"
+    },
+    {
+      "word": "outro",
+      "start": 40.437,
+      "end": 40.768,
+      "block": "b3_sp"
+    },
+    {
+      "word": "prédios",
+      "start": 41.038,
+      "end": 41.442,
+      "block": "b3_sp"
+    },
+    {
+      "word": "perdendo",
+      "start": 41.454,
+      "end": 41.883,
+      "block": "b3_sp"
+    },
+    {
+      "word": "força",
+      "start": 41.896,
+      "end": 42.312,
+      "block": "b3_sp"
+    },
+    {
+      "word": "e",
+      "start": 42.325,
+      "end": 42.349,
+      "block": "b3_sp"
+    },
+    {
+      "word": "esvaziando",
+      "start": 42.361,
+      "end": 42.974,
+      "block": "b3_sp"
+    },
+    {
+      "word": "mês",
+      "start": 42.986,
+      "end": 43.207,
+      "block": "b3_sp"
+    },
+    {
+      "word": "após",
+      "start": 43.219,
+      "end": 43.673,
+      "block": "b3_sp"
+    },
+    {
+      "word": "mês",
+      "start": 43.685,
+      "end": 44.089,
+      "block": "b3_sp"
+    },
+    {
+      "word": "Mesma",
+      "start": 44.935,
+      "end": 45.339,
+      "block": "b3_sp"
+    },
+    {
+      "word": "cidade",
+      "start": 45.352,
+      "end": 45.891,
+      "block": "b3_sp"
+    },
+    {
+      "word": "Mesmo",
+      "start": 46.736,
+      "end": 47.178,
+      "block": "b3_sp"
+    },
+    {
+      "word": "ano",
+      "start": 47.19,
+      "end": 47.472,
+      "block": "b3_sp"
+    },
+    {
+      "word": "Mesmos",
+      "start": 48.317,
+      "end": 48.795,
+      "block": "b3_sp"
+    },
+    {
+      "word": "juros",
+      "start": 48.807,
+      "end": 49.298,
+      "block": "b3_sp"
+    },
+    {
+      "word": "Resultados",
+      "start": 50.143,
+      "end": 50.805,
+      "block": "b3_sp"
+    },
+    {
+      "word": "opostos",
+      "start": 50.817,
+      "end": 51.553,
+      "block": "b3_sp"
+    },
+    {
+      "word": "Quem",
+      "start": 52.779,
+      "end": 52.987,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "decide",
+      "start": 53.0,
+      "end": 53.453,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "pela",
+      "start": 53.465,
+      "end": 53.625,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "manchete",
+      "start": 53.637,
+      "end": 54.176,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "quase",
+      "start": 54.188,
+      "end": 54.507,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "sempre",
+      "start": 54.519,
+      "end": 54.973,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "olha",
+      "start": 54.985,
+      "end": 55.279,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "pra",
+      "start": 55.291,
+      "end": 55.426,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "média",
+      "start": 55.438,
+      "end": 55.794,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "do",
+      "start": 55.806,
+      "end": 55.892,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "país",
+      "start": 55.904,
+      "end": 56.406,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "Só",
+      "start": 57.251,
+      "end": 57.545,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "que",
+      "start": 57.557,
+      "end": 57.668,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "ninguém",
+      "start": 57.68,
+      "end": 58.06,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "compra",
+      "start": 58.072,
+      "end": 58.391,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "a",
+      "start": 58.403,
+      "end": 58.428,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "média",
+      "start": 58.44,
+      "end": 58.807,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "você",
+      "start": 59.065,
+      "end": 59.322,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "compra",
+      "start": 59.334,
+      "end": 59.678,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "um",
+      "start": 59.69,
+      "end": 59.788,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "endereço",
+      "start": 59.8,
+      "end": 60.339,
+      "block": "b4_bridge"
+    },
+    {
+      "word": "Traz",
+      "start": 61.579,
+      "end": 61.824,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "isso",
+      "start": 61.836,
+      "end": 62.216,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "pra",
+      "start": 62.229,
+      "end": 62.363,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "Niterói",
+      "start": 62.376,
+      "end": 62.817,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "e",
+      "start": 62.829,
+      "end": 62.89,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "olha",
+      "start": 62.903,
+      "end": 63.148,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "pro",
+      "start": 63.16,
+      "end": 63.307,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "Centro",
+      "start": 63.319,
+      "end": 63.736,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "como",
+      "start": 63.748,
+      "end": 63.932,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "exemplo",
+      "start": 63.944,
+      "end": 64.422,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "Hoje",
+      "start": 65.267,
+      "end": 65.683,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "ele",
+      "start": 65.904,
+      "end": 66.039,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "concentra",
+      "start": 66.051,
+      "end": 66.59,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "quarenta",
+      "start": 66.603,
+      "end": 66.982,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "e",
+      "start": 66.995,
+      "end": 67.019,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "um",
+      "start": 67.031,
+      "end": 67.178,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "por",
+      "start": 67.191,
+      "end": 67.338,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "cento",
+      "start": 67.35,
+      "end": 67.681,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "dos",
+      "start": 67.693,
+      "end": 67.791,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "empregos",
+      "start": 67.804,
+      "end": 68.306,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "da",
+      "start": 68.318,
+      "end": 68.404,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "cidade",
+      "start": 68.416,
+      "end": 68.882,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "mas",
+      "start": 69.188,
+      "end": 69.397,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "só",
+      "start": 69.409,
+      "end": 69.531,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "cinco",
+      "start": 69.544,
+      "end": 69.911,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "por",
+      "start": 69.924,
+      "end": 70.071,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "cento",
+      "start": 70.083,
+      "end": 70.414,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "dos",
+      "start": 70.426,
+      "end": 70.585,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "moradores",
+      "start": 70.598,
+      "end": 71.296,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "Na",
+      "start": 72.142,
+      "end": 72.35,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "prática",
+      "start": 72.362,
+      "end": 72.877,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "um",
+      "start": 73.183,
+      "end": 73.33,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "bairro",
+      "start": 73.343,
+      "end": 73.698,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "lotado",
+      "start": 73.71,
+      "end": 74.176,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "de",
+      "start": 74.188,
+      "end": 74.286,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "dia",
+      "start": 74.299,
+      "end": 74.617,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "e",
+      "start": 74.862,
+      "end": 74.96,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "vazio",
+      "start": 74.973,
+      "end": 75.377,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "à",
+      "start": 75.389,
+      "end": 75.451,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "noite",
+      "start": 75.463,
+      "end": 75.879,
+      "block": "b5_niteroi_today"
+    },
+    {
+      "word": "Mas",
+      "start": 77.123,
+      "end": 77.344,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "olha",
+      "start": 77.356,
+      "end": 77.736,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "o",
+      "start": 77.748,
+      "end": 77.785,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "que",
+      "start": 77.797,
+      "end": 77.907,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "começou",
+      "start": 77.92,
+      "end": 78.385,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "a",
+      "start": 78.398,
+      "end": 78.422,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "mudar",
+      "start": 78.434,
+      "end": 78.814,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "Trinta",
+      "start": 79.659,
+      "end": 79.953,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "e",
+      "start": 79.965,
+      "end": 80.002,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "cinco",
+      "start": 80.014,
+      "end": 80.296,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "por",
+      "start": 80.308,
+      "end": 80.455,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "cento",
+      "start": 80.468,
+      "end": 80.799,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "dos",
+      "start": 80.811,
+      "end": 80.958,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "lançamentos",
+      "start": 80.97,
+      "end": 81.681,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "residenciais",
+      "start": 81.693,
+      "end": 82.453,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "de",
+      "start": 82.465,
+      "end": 82.551,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "dois",
+      "start": 82.563,
+      "end": 82.772,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "mil",
+      "start": 82.784,
+      "end": 82.919,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "e",
+      "start": 82.931,
+      "end": 82.992,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "vinte",
+      "start": 83.004,
+      "end": 83.262,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "e",
+      "start": 83.274,
+      "end": 83.299,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "cinco",
+      "start": 83.311,
+      "end": 83.642,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "foram",
+      "start": 83.654,
+      "end": 83.936,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "lá",
+      "start": 83.948,
+      "end": 84.169,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "E",
+      "start": 85.014,
+      "end": 85.137,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "a",
+      "start": 85.149,
+      "end": 85.21,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "prefeitura",
+      "start": 85.223,
+      "end": 85.786,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "quer",
+      "start": 85.799,
+      "end": 86.007,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "mais",
+      "start": 86.019,
+      "end": 86.264,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "do",
+      "start": 86.276,
+      "end": 86.374,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "que",
+      "start": 86.387,
+      "end": 86.485,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "dobrar",
+      "start": 86.497,
+      "end": 86.828,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "o",
+      "start": 86.84,
+      "end": 86.877,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "número",
+      "start": 86.889,
+      "end": 87.22,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "de",
+      "start": 87.232,
+      "end": 87.318,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "moradores",
+      "start": 87.33,
+      "end": 87.906,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "da",
+      "start": 87.919,
+      "end": 88.029,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "região",
+      "start": 88.041,
+      "end": 88.507,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "Quando",
+      "start": 89.352,
+      "end": 89.647,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "milhares",
+      "start": 89.659,
+      "end": 90.051,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "de",
+      "start": 90.063,
+      "end": 90.137,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "pessoas",
+      "start": 90.149,
+      "end": 90.639,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "passam",
+      "start": 90.651,
+      "end": 91.007,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "a",
+      "start": 91.019,
+      "end": 91.044,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "morar",
+      "start": 91.056,
+      "end": 91.374,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "onde",
+      "start": 91.387,
+      "end": 91.632,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "antes",
+      "start": 91.644,
+      "end": 91.95,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "só",
+      "start": 91.963,
+      "end": 92.122,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "se",
+      "start": 92.134,
+      "end": 92.269,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "trabalhava",
+      "start": 92.281,
+      "end": 92.882,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "o",
+      "start": 93.176,
+      "end": 93.274,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "bairro",
+      "start": 93.286,
+      "end": 93.691,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "deixa",
+      "start": 93.703,
+      "end": 94.022,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "de",
+      "start": 94.034,
+      "end": 94.107,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "apagar",
+      "start": 94.12,
+      "end": 94.487,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "às",
+      "start": 94.499,
+      "end": 94.659,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "seis",
+      "start": 94.671,
+      "end": 94.928,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "da",
+      "start": 94.941,
+      "end": 95.088,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "tarde",
+      "start": 95.1,
+      "end": 95.529,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "Você",
+      "start": 96.374,
+      "end": 96.705,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "já",
+      "start": 96.718,
+      "end": 96.852,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "imagina",
+      "start": 96.865,
+      "end": 97.343,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "o",
+      "start": 97.355,
+      "end": 97.392,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "que",
+      "start": 97.404,
+      "end": 97.477,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "acontece",
+      "start": 97.49,
+      "end": 98.09,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "com",
+      "start": 98.102,
+      "end": 98.274,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "a",
+      "start": 98.286,
+      "end": 98.323,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "rua",
+      "start": 98.335,
+      "end": 98.58,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "quando",
+      "start": 98.593,
+      "end": 98.887,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "isso",
+      "start": 98.899,
+      "end": 99.169,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "vira",
+      "start": 99.181,
+      "end": 99.414,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "realidade",
+      "start": 99.426,
+      "end": 100.112,
+      "block": "b6_niteroi_turn"
+    },
+    {
+      "word": "Os",
+      "start": 101.355,
+      "end": 101.551,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "números",
+      "start": 101.563,
+      "end": 101.931,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "do",
+      "start": 101.943,
+      "end": 102.054,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "país",
+      "start": 102.066,
+      "end": 102.433,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "podem",
+      "start": 102.446,
+      "end": 102.728,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "parecer",
+      "start": 102.74,
+      "end": 103.193,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "duros",
+      "start": 103.206,
+      "end": 103.573,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "no",
+      "start": 103.585,
+      "end": 103.683,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "papel.",
+      "start": 103.696,
+      "end": 104.125,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "Mas",
+      "start": 104.969,
+      "end": 105.153,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "o",
+      "start": 105.165,
+      "end": 105.263,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "movimento",
+      "start": 105.276,
+      "end": 105.815,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "real",
+      "start": 105.827,
+      "end": 106.17,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "acontece",
+      "start": 106.182,
+      "end": 106.734,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "quarteirão",
+      "start": 106.746,
+      "end": 107.322,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "por",
+      "start": 107.334,
+      "end": 107.494,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "quarteirão",
+      "start": 107.506,
+      "end": 108.156,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "Dois",
+      "start": 109.001,
+      "end": 109.295,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "mil",
+      "start": 109.307,
+      "end": 109.405,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "e",
+      "start": 109.418,
+      "end": 109.467,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "vinte",
+      "start": 109.479,
+      "end": 109.675,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "e",
+      "start": 109.687,
+      "end": 109.712,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "sete",
+      "start": 109.724,
+      "end": 110.116,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "não",
+      "start": 110.129,
+      "end": 110.276,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "é",
+      "start": 110.288,
+      "end": 110.349,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "o",
+      "start": 110.361,
+      "end": 110.459,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "ano",
+      "start": 110.472,
+      "end": 110.717,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "de",
+      "start": 110.729,
+      "end": 110.815,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "esperar",
+      "start": 110.827,
+      "end": 111.317,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "nem",
+      "start": 111.33,
+      "end": 111.538,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "de",
+      "start": 111.55,
+      "end": 111.66,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "correr",
+      "start": 111.673,
+      "end": 112.04,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "É",
+      "start": 112.886,
+      "end": 113.021,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "o",
+      "start": 113.033,
+      "end": 113.155,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "ano",
+      "start": 113.168,
+      "end": 113.413,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "de",
+      "start": 113.425,
+      "end": 113.499,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "escolher",
+      "start": 113.511,
+      "end": 113.977,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "Não",
+      "start": 114.822,
+      "end": 115.092,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "invista",
+      "start": 115.104,
+      "end": 115.594,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "na",
+      "start": 115.606,
+      "end": 115.692,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "média",
+      "start": 115.705,
+      "end": 116.109,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "Invista",
+      "start": 116.955,
+      "end": 117.531,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "no",
+      "start": 117.543,
+      "end": 117.616,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "endereço",
+      "start": 117.629,
+      "end": 118.18,
+      "block": "b7_resolution"
+    },
+    {
+      "word": "Salva",
+      "start": 119.419,
+      "end": 119.836,
+      "block": "b8_cta"
+    },
+    {
+      "word": "esse",
+      "start": 119.848,
+      "end": 120.032,
+      "block": "b8_cta"
+    },
+    {
+      "word": "vídeo",
+      "start": 120.044,
+      "end": 120.35,
+      "block": "b8_cta"
+    },
+    {
+      "word": "pra",
+      "start": 120.363,
+      "end": 120.534,
+      "block": "b8_cta"
+    },
+    {
+      "word": "não",
+      "start": 120.546,
+      "end": 120.718,
+      "block": "b8_cta"
+    },
+    {
+      "word": "decidir",
+      "start": 120.73,
+      "end": 121.22,
+      "block": "b8_cta"
+    },
+    {
+      "word": "no",
+      "start": 121.233,
+      "end": 121.343,
+      "block": "b8_cta"
+    },
+    {
+      "word": "susto",
+      "start": 121.355,
+      "end": 121.809,
+      "block": "b8_cta"
+    },
+    {
+      "word": "E",
+      "start": 122.653,
+      "end": 122.764,
+      "block": "b8_cta"
+    },
+    {
+      "word": "se",
+      "start": 122.776,
+      "end": 122.898,
+      "block": "b8_cta"
+    },
+    {
+      "word": "quiser",
+      "start": 122.911,
+      "end": 123.266,
+      "block": "b8_cta"
+    },
+    {
+      "word": "analisar",
+      "start": 123.278,
+      "end": 123.719,
+      "block": "b8_cta"
+    },
+    {
+      "word": "endereços",
+      "start": 123.732,
+      "end": 124.148,
+      "block": "b8_cta"
+    },
+    {
+      "word": "estratégicos",
+      "start": 124.161,
+      "end": 124.908,
+      "block": "b8_cta"
+    },
+    {
+      "word": "em",
+      "start": 124.92,
+      "end": 125.043,
+      "block": "b8_cta"
+    },
+    {
+      "word": "Niterói",
+      "start": 125.055,
+      "end": 125.509,
+      "block": "b8_cta"
+    },
+    {
+      "word": "com",
+      "start": 125.521,
+      "end": 125.668,
+      "block": "b8_cta"
+    },
+    {
+      "word": "a",
+      "start": 125.68,
+      "end": 125.705,
+      "block": "b8_cta"
+    },
+    {
+      "word": "nossa",
+      "start": 125.717,
+      "end": 125.987,
+      "block": "b8_cta"
+    },
+    {
+      "word": "equipe",
+      "start": 125.999,
+      "end": 126.354,
+      "block": "b8_cta"
+    },
+    {
+      "word": "manda",
+      "start": 126.648,
+      "end": 126.93,
+      "block": "b8_cta"
+    },
+    {
+      "word": "dois",
+      "start": 126.943,
+      "end": 127.151,
+      "block": "b8_cta"
+    },
+    {
+      "word": "mil",
+      "start": 127.163,
+      "end": 127.273,
+      "block": "b8_cta"
+    },
+    {
+      "word": "e",
+      "start": 127.286,
+      "end": 127.347,
+      "block": "b8_cta"
+    },
+    {
+      "word": "vinte",
+      "start": 127.359,
+      "end": 127.568,
+      "block": "b8_cta"
+    },
+    {
+      "word": "e",
+      "start": 127.58,
+      "end": 127.604,
+      "block": "b8_cta"
+    },
+    {
+      "word": "sete",
+      "start": 127.617,
+      "end": 127.984,
+      "block": "b8_cta"
+    },
+    {
+      "word": "no",
+      "start": 127.996,
+      "end": 128.082,
+      "block": "b8_cta"
+    },
+    {
+      "word": "direct",
+      "start": 128.094,
+      "end": 128.634,
+      "block": "b8_cta"
+    }
+  ]
+}

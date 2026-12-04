@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- GERADO por build.py: edite build.py / estilo.css e rode python build.py -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f4f1ea; }
+#root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Montserrat", sans-serif;
+  background: #f4f1ea; color: #1f2d4a; }
+:root { --ouro: #ffbb00; --marinho: #1f2d4a; --papel: #f4f1ea; --cinza: #a8a49b; }
+em { font-style: normal; color: var(--ouro); }
+
+.cena { position: absolute; inset: 0; opacity: 0; background: var(--papel); }
+#wipe { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; background: var(--marinho); z-index: 20;
+  border-left: 18px solid var(--ouro); }
+
+/* tipografia */
+.big { position: absolute; left: 0; right: 0; text-align: center; font-family: "Archivo Black"; font-size: 170px; line-height: 1; letter-spacing: -.02em; }
+.mid { position: absolute; left: 60px; right: 60px; text-align: center; font-family: "Archivo Black"; font-size: 96px; line-height: 1.05; }
+.mid.cinza { color: var(--cinza); }
+.mid.claro { color: var(--papel); }
+.rotulo { position: absolute; left: 0; right: 0; text-align: center; font-family: "Space Mono"; font-weight: 700; font-size: 46px; letter-spacing: .25em; }
+.chip { position: absolute; padding: 14px 30px; background: var(--marinho); color: var(--papel); font-family: "Archivo Black"; font-size: 46px;
+  border-radius: 10px; white-space: nowrap; box-shadow: 0 10px 24px rgba(31,45,74,.25); }
+.chip.ouro { background: var(--ouro); color: var(--marinho); }
+.risca { position: absolute; left: -2%; right: -2%; top: 50%; height: 14px; margin-top: -7px; background: #c62a1f; transform-origin: left center; }
+.risca.ouro { background: var(--ouro); }
+.rel { position: relative; display: inline-block; }
+.q { position: absolute; right: 90px; top: 1120px; font-family: "Archivo Black"; font-size: 260px; color: var(--ouro); line-height: 1; }
+
+/* cena 1 */
+.mapa { position: absolute; left: 110px; top: 900px; width: 860px; height: 420px; }
+.mapa svg { width: 100%; height: 100%; }
+.up { position: absolute; right: 60px; top: 40px; font-size: 140px; color: var(--ouro); line-height: 1; }
+.pin { position: absolute; left: 470px; top: 860px; width: 120px; height: 120px; background: var(--ouro);
+  border-radius: 50% 50% 50% 0; box-shadow: 0 12px 20px rgba(0,0,0,.3); }
+.pin::after { content: ""; position: absolute; left: 36px; top: 36px; width: 48px; height: 48px; border-radius: 50%; background: var(--marinho); }
+
+/* cena 2 */
+.graf { position: absolute; left: 90px; top: 300px; width: 900px; height: 460px; }
+#pilha .mid { text-align: left; }
+
+/* cena 3 */
+#barras3 { position: absolute; inset: 0; }
+.col { position: absolute; top: 560px; width: 280px; height: 700px; }
+.barra { position: absolute; left: 0; bottom: 70px; width: 100%; height: 630px; border-radius: 12px 12px 0 0; transform-origin: bottom center; }
+.barra.ouro { background: var(--ouro); } .barra.cinza { background: var(--cinza); }
+.col span { position: absolute; bottom: 0; left: -40px; right: -40px; text-align: center; font-family: "Space Mono"; font-weight: 700; font-size: 36px; }
+.media { position: absolute; left: 130px; width: 820px; top: 860px; border-top: 10px dashed var(--marinho); transform-origin: left center; }
+.media span { position: absolute; right: 0; top: -70px; font-family: "Archivo Black"; font-size: 44px; }
+
+/* cena 4 */
+.predio { position: absolute; top: 540px; width: 340px; height: 800px; background: var(--marinho); border-radius: 8px 8px 0 0; padding: 50px 34px; }
+.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 22px; }
+.grade i { display: block; height: 90px; background: #e9e2c8; border-radius: 4px; }
+#pa .grade i { background: #3a4d74; }
+.tira { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 40px; background: var(--papel);
+  font-family: "Archivo Black"; font-size: 84px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.carimbo { position: absolute; left: 0; right: 0; margin: 0 auto; top: 1080px; width: max-content; padding: 16px 40px; border: 12px solid #c62a1f;
+  color: #c62a1f; font-family: "Archivo Black"; font-size: 72px; line-height: 1.05; text-align: center; background: rgba(244,241,234,.92); }
+
+/* cena 5 */
+.linha-b { position: absolute; left: 90px; right: 90px; height: 120px; }
+.linha-b span { font-family: "Space Mono"; font-weight: 700; font-size: 36px; }
+.trilho { position: absolute; left: 0; right: 200px; top: 56px; height: 56px; background: #e3ddd0; border-radius: 28px; overflow: hidden; }
+.enche { height: 100%; background: var(--marinho); transform-origin: left center; border-radius: 28px; }
+.enche.cinza { background: var(--cinza); }
+.linha-b b { position: absolute; right: 0; top: 30px; font-family: "Archivo Black"; font-size: 84px; line-height: 1; }
+.dn { position: absolute; left: 90px; right: 90px; top: 700px; height: 440px; border-radius: 24px; background: #fde7a6; overflow: hidden; }
+.astro { position: absolute; left: 340px; top: 70px; width: 220px; height: 220px; border-radius: 50%; background: var(--ouro); }
+.astro.lua { background: #efe9d6; box-shadow: inset -40px -10px 0 #c9c1a8; }
+.dn-txt { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font-family: "Archivo Black"; font-size: 64px; }
+.dn-txt span { position: absolute; left: 0; right: 0; bottom: 0; }
+#g5b .num { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: "Archivo Black"; font-size: 340px; line-height: 1; }
+#g5b .sub { position: absolute; left: 0; right: 0; top: 720px; text-align: center; font-family: "Archivo Black"; font-size: 60px; line-height: 1.1; }
+.card { position: absolute; width: 410px; height: 200px; background: #fff; border-radius: 18px; border-bottom: 14px solid var(--ouro);
+  display: flex; align-items: center; justify-content: center; font-family: "Archivo Black"; font-size: 44px; box-shadow: 0 12px 28px rgba(31,45,74,.18); }
+
+/* cena 6 */
+.opcao { position: absolute; left: 140px; right: 140px; height: 140px; border: 6px solid var(--marinho); border-radius: 18px;
+  display: flex; align-items: center; justify-content: center; font-family: "Archivo Black"; font-size: 80px; background: var(--papel); }
+.lista { position: absolute; left: 150px; top: 800px; font-family: "Archivo Black"; font-size: 54px; line-height: 1.55; }
+.painel, .painel-fixo { background: var(--marinho) !important; }
+.painel { position: absolute; inset: 0; }
+.logo { position: absolute; left: 340px; top: 220px; width: 400px; }
+
+/* legenda: baixa (~79%), curta, chave em dourado */
+.leg { position: absolute; left: 0; right: 0; top: 1470px; text-align: center; opacity: 0; white-space: nowrap; }
+.leg span { display: inline-block; background: var(--marinho); color: var(--papel); font-weight: 800; font-size: 54px; line-height: 1.15;
+  padding: 12px 30px; border-radius: 14px; border: 4px solid var(--ouro); }
+#legendas { position: absolute; inset: 0; z-index: 30; }
+#palco { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="96.82" data-width="1080" data-height="1920">
+
+  <div id="s1" class="cena" style="opacity:1">
+    <div id="l1" class="big" style="top:250px">JUROS <em>13%</em></div>
+    <div id="l2" class="big" style="top:450px">PIB <em>&lt; 1%</em></div>
+    <div id="l3" class="big" style="top:640px;font-size:210px"><em>2027</em></div>
+    <div id="mapa1" class="mapa"><svg viewBox="0 0 860 420"><rect width="860" height="420" rx="28" fill="#1f2d4a"/>
+      <path d="M0 140 L860 90 M0 300 L860 330 M220 0 L260 420 M560 0 L520 420" stroke="#3a4d74" stroke-width="22"/>
+      <rect x="290" y="130" width="200" height="170" fill="#2b3d63"/></svg>
+      <div id="up1" class="up">▲</div></div>
+    <div id="pin1" class="pin"></div>
+    <div id="onde1" class="chip" style="left:290px;top:1180px">ONDE? POR QUÊ?</div>
+  </div>
+
+  <div id="s2" class="cena">
+    <div class="rotulo" style="top:200px">O PAÍS · 2027</div>
+    <svg class="graf" viewBox="0 0 900 460"><path d="M0 40 H900 M0 230 H900 M0 420 H900" stroke="#d9d4c8" stroke-width="3"/>
+      <path id="linha2" d="M20 60 L160 120 L280 100 L420 230 L560 210 L700 340 L880 420" stroke="#1f2d4a" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1600"/></svg>
+    <div id="parc" class="chip ouro" style="left:640px;top:260px">PARCELA ↑</div>
+    <div id="pilha">
+      <div id="w-seg" class="mid" style="top:860px">SEGURAR.</div>
+      <div id="w-esp" class="mid" style="top:990px">ESPERAR.</div>
+      <div id="w-dep" class="mid" style="top:1120px">DEIXAR PRA DEPOIS.</div>
+    </div>
+    <div id="med2" class="mid cinza" style="top:930px">A MÉDIA VAI<br>PARECER RUIM</div>
+    <div id="q2" class="q">?</div>
+  </div>
+
+  <div id="s3" class="cena">
+    <div id="na3" class="mid cinza" style="top:190px">NA MÉDIA<b id="risca3" class="risca"></b></div>
+    <div id="end3" class="mid" style="top:320px">NUM <em>ENDEREÇO</em></div>
+    <div id="barras3">
+      <div class="col" style="left:190px"><div id="bup" class="barra ouro"></div><span>ENCHENDO</span></div>
+      <div class="col" style="left:610px"><div id="bdn" class="barra cinza"></div><span>ESVAZIANDO</span></div>
+      <div id="med3" class="media"><span>MÉDIA</span></div>
+    </div>
+    <div id="morno" class="chip" style="left:250px;top:1230px">UM NÚMERO MORNO</div>
+  </div>
+
+  <div id="s4" class="cena">
+    <div id="sp" class="rotulo" style="top:190px">SÃO PAULO</div>
+    <div id="juros4" class="chip" style="left:400px;top:290px">JUROS 13%</div>
+    <div id="pa" class="predio" style="left:150px"><div class="grade"><i id="ja0"></i><i id="ja1"></i><i id="ja2"></i><i id="ja3"></i><i id="ja4"></i><i id="ja5"></i><i id="ja6"></i><i id="ja7"></i><i id="ja8"></i><i id="ja9"></i><i id="ja10"></i><i id="ja11"></i><i id="ja12"></i><i id="ja13"></i><i id="ja14"></i><i id="ja15"></i><i id="ja16"></i><i id="ja17"></i><i id="ja18"></i><i id="ja19"></i><i id="ja20"></i><i id="ja21"></i><i id="ja22"></i><i id="ja23"></i></div></div>
+    <div id="pb" class="predio" style="left:590px"><div class="grade"><i id="jb0"></i><i id="jb1"></i><i id="jb2"></i><i id="jb3"></i><i id="jb4"></i><i id="jb5"></i><i id="jb6"></i><i id="jb7"></i><i id="jb8"></i><i id="jb9"></i><i id="jb10"></i><i id="jb11"></i><i id="jb12"></i><i id="jb13"></i><i id="jb14"></i><i id="jb15"></i><i id="jb16"></i><i id="jb17"></i><i id="jb18"></i><i id="jb19"></i><i id="jb20"></i><i id="jb21"></i><i id="jb22"></i><i id="jb23"></i></div></div>
+    <div id="tag-a" class="chip ouro" style="left:70px;top:440px;font-size:38px">ALUGUEL RECORDE</div>
+    <div id="tag-b" class="chip" style="left:620px;top:440px;font-size:38px">ESVAZIANDO</div>
+    <div id="tiras4">
+      <div id="t-cid" class="tira" style="top:640px">MESMA CIDADE.</div>
+      <div id="t-ano" class="tira" style="top:780px">MESMO ANO.</div>
+      <div id="t-jur" class="tira" style="top:920px">MESMOS JUROS.</div>
+      <div id="opostos" class="carimbo">RESULTADOS<br>OPOSTOS</div>
+    </div>
+    <div id="onde4" class="tira" style="top:780px;font-size:110px">RUIM <em>ONDE?</em></div>
+  </div>
+
+  <div id="s5" class="cena">
+    <div id="nit" class="rotulo" style="top:190px">NITERÓI · CENTRO</div>
+    <div id="g5a">
+      <div class="linha-b" style="top:330px"><span>EMPREGOS</span><div class="trilho"><div id="bar41" class="enche" style="width:41%"></div></div><b id="lab41"><em>41%</em></b></div>
+      <div class="linha-b" style="top:500px"><span>MORADORES</span><div class="trilho"><div id="bar5" class="enche cinza" style="width:5%"></div></div><b id="lab5"><em>5%</em></b></div>
+      <div id="dn" class="dn"><div id="sol" class="astro"></div><div id="lua" class="astro lua"></div>
+        <div id="dn-txt" class="dn-txt"><span id="dn-a">DE DIA: LOTADO</span><span id="dn-b" style="opacity:0">À NOITE: VAZIO</span></div></div>
+    </div>
+    <div id="g5b">
+      <div class="num"><em><span id="cnt">0</span>%</em></div>
+      <div class="sub">DOS LANÇAMENTOS<br>RESIDENCIAIS DE 2025</div>
+      <div id="x2" class="chip ouro" style="left:250px;top:1020px;font-size:64px">MORADORES ×2</div>
+    </div>
+    <div id="g5c">
+      <div id="k0" class="card" style="left:110px;top:330px">PADARIA</div>
+      <div id="k1" class="card" style="left:560px;top:330px">MERCADO</div>
+      <div id="k2" class="card" style="left:110px;top:580px">ACADEMIA</div>
+      <div id="k3" class="card" style="left:560px;top:580px">RESTAURANTE</div>
+      <div id="viva" class="mid" style="top:860px;font-size:90px">RUA VIVA</div>
+      <div id="antes" class="carimbo" style="top:1050px">QUEM CHEGA<br>ANTES</div>
+    </div>
+  </div>
+
+  <div id="s6" class="cena">
+    <div id="e0" class="opcao" style="top:220px">ESPERAR<b id="r0" class="risca"></b></div>
+    <div id="e1" class="opcao" style="top:400px">CORRER<b id="r1" class="risca"></b></div>
+    <div id="e2" class="opcao" style="top:580px">ESCOLHER</div>
+    <div class="lista">
+      <p id="ck0">✓ A RUA</p><p id="ck1">✓ A QUADRA</p><p id="ck2">✓ QUEM VAI MORAR</p><p id="ck3">✓ O QUE VAI ABRIR</p><p id="ck4">✓ O QUE A CIDADE PLANEJA</p>
+    </div>
+    <div id="fim6" class="painel">
+      <div id="fim-a" class="mid claro" style="top:520px">NÃO INVISTA<br>NA <span class="rel">MÉDIA<b id="risca6" class="risca ouro"></b></span>.</div>
+      <div id="fim-b" class="mid claro" style="top:860px">INVISTA NO<br><em>ENDEREÇO.</em></div>
+    </div>
+  </div>
+
+  <div id="s7" class="cena painel-fixo">
+    <img id="logo7" src="assets/logo-pinciara.svg" class="logo" alt="Pinciara">
+    <div id="cta-a" class="mid claro" style="top:560px;font-size:64px">QUER SABER QUAIS<br>ENDEREÇOS OLHAR?</div>
+    <div id="cta-b" class="mid claro" style="top:820px">MANDE <em>2027</em><br>NO DIRECT</div>
+    <div id="cta-c" class="chip ouro" style="left:190px;top:1120px;font-size:66px">@pinciaraimoveis</div>
+  </div>
+
+  <div id="f-vin" class="cena" style="background:#050505"><canvas id="palco" width="1080" height="1920"></canvas></div>
+  <div id="wipe"></div>
+  <div id="legendas" class="clip" data-start="0" data-duration="93.82" data-track-index="3" data-track-kind="captions">
+    <p id="leg0" class="leg"><span>Juros de <em>13%.</em></span></p>
+    <p id="leg1" class="leg"><span>O país crescendo menos</span></p>
+    <p id="leg2" class="leg"><span>de <em>1%.</em></span></p>
+    <p id="leg3" class="leg"><span>Essa é a previsão</span></p>
+    <p id="leg4" class="leg"><span>pra <em>2027.</em></span></p>
+    <p id="leg5" class="leg"><span>Parece o pior momento</span></p>
+    <p id="leg6" class="leg"><span>pra comprar imóvel, né?</span></p>
+    <p id="leg7" class="leg"><span>Pois é.</span></p>
+    <p id="leg8" class="leg"><span>Mesmo assim,</span></p>
+    <p id="leg9" class="leg"><span>tem <em>endereço</em> que vai</span></p>
+    <p id="leg10" class="leg"><span><em>disparar.</em></span></p>
+    <p id="leg11" class="leg"><span>E eu vou te</span></p>
+    <p id="leg12" class="leg"><span>mostrar <em>onde,</em></span></p>
+    <p id="leg13" class="leg"><span>e por quê.</span></p>
+    <p id="leg14" class="leg"><span>Primeiro,</span></p>
+    <p id="leg15" class="leg"><span>vamos ser honestos.</span></p>
+    <p id="leg16" class="leg"><span>Com juros altos,</span></p>
+    <p id="leg17" class="leg"><span>o financiamento pesa,</span></p>
+    <p id="leg18" class="leg"><span>a parcela assusta,</span></p>
+    <p id="leg19" class="leg"><span>e a reação natural</span></p>
+    <p id="leg20" class="leg"><span>é segurar, esperar,</span></p>
+    <p id="leg21" class="leg"><span>deixar pra depois.</span></p>
+    <p id="leg22" class="leg"><span>Olhando pro país inteiro,</span></p>
+    <p id="leg23" class="leg"><span>faz sentido.</span></p>
+    <p id="leg24" class="leg"><span>A <em>média</em> vai parecer</span></p>
+    <p id="leg25" class="leg"><span>ruim.</span></p>
+    <p id="leg26" class="leg"><span>Só que tem um</span></p>
+    <p id="leg27" class="leg"><span><em>problema</em> nessa conta.</span></p>
+    <p id="leg28" class="leg"><span>Ninguém compra imóvel na</span></p>
+    <p id="leg29" class="leg"><span><em>média.</em></span></p>
+    <p id="leg30" class="leg"><span>Você compra num <em>endereço.</em></span></p>
+    <p id="leg31" class="leg"><span>A <em>média</em> pega o</span></p>
+    <p id="leg32" class="leg"><span>bairro que está <em>esvaziando</em></span></p>
+    <p id="leg33" class="leg"><span>e o bairro que</span></p>
+    <p id="leg34" class="leg"><span>está <em>enchendo,</em></span></p>
+    <p id="leg35" class="leg"><span>mistura tudo,</span></p>
+    <p id="leg36" class="leg"><span>e entrega um número</span></p>
+    <p id="leg37" class="leg"><span><em>morno,</em></span></p>
+    <p id="leg38" class="leg"><span>que não conta a</span></p>
+    <p id="leg39" class="leg"><span>história de nenhum dos</span></p>
+    <p id="leg40" class="leg"><span>dois.</span></p>
+    <p id="leg41" class="leg"><span>Olha São Paulo.</span></p>
+    <p id="leg42" class="leg"><span>Os mesmos juros pra</span></p>
+    <p id="leg43" class="leg"><span>todo mundo.</span></p>
+    <p id="leg44" class="leg"><span>E mesmo assim,</span></p>
+    <p id="leg45" class="leg"><span>tem escritório batendo <em>recorde</em></span></p>
+    <p id="leg46" class="leg"><span>de aluguel,</span></p>
+    <p id="leg47" class="leg"><span>enquanto outro prédio,</span></p>
+    <p id="leg48" class="leg"><span>a poucos quilômetros,</span></p>
+    <p id="leg49" class="leg"><span>vai <em>esvaziando</em> andar por</span></p>
+    <p id="leg50" class="leg"><span>andar.</span></p>
+    <p id="leg51" class="leg"><span>Mesma cidade.</span></p>
+    <p id="leg52" class="leg"><span>Mesmo ano.</span></p>
+    <p id="leg53" class="leg"><span>Mesmos juros.</span></p>
+    <p id="leg54" class="leg"><span>Resultados <em>opostos.</em></span></p>
+    <p id="leg55" class="leg"><span>Então,</span></p>
+    <p id="leg56" class="leg"><span>quando disserem que o</span></p>
+    <p id="leg57" class="leg"><span>mercado está ruim, pergunta:</span></p>
+    <p id="leg58" class="leg"><span>ruim <em>onde?</em></span></p>
+    <p id="leg59" class="leg"><span>Agora traz isso pra</span></p>
+    <p id="leg60" class="leg"><span>Niterói.</span></p>
+    <p id="leg61" class="leg"><span>O Centro concentra <em>41%</em></span></p>
+    <p id="leg62" class="leg"><span>dos empregos da cidade,</span></p>
+    <p id="leg63" class="leg"><span>e só <em>5%</em> dos</span></p>
+    <p id="leg64" class="leg"><span>moradores.</span></p>
+    <p id="leg65" class="leg"><span>De dia, lotado.</span></p>
+    <p id="leg66" class="leg"><span>À noite, vazio.</span></p>
+    <p id="leg67" class="leg"><span>Mas olha o movimento:</span></p>
+    <p id="leg68" class="leg"><span><em>35%</em> dos lançamentos residenciais</span></p>
+    <p id="leg69" class="leg"><span>de 2025 foram ali.</span></p>
+    <p id="leg70" class="leg"><span>E a prefeitura quer</span></p>
+    <p id="leg71" class="leg"><span>mais que <em>dobrar</em> o</span></p>
+    <p id="leg72" class="leg"><span>número de moradores do</span></p>
+    <p id="leg73" class="leg"><span>Centro.</span></p>
+    <p id="leg74" class="leg"><span>Pensa comigo:</span></p>
+    <p id="leg75" class="leg"><span>mais gente morando,</span></p>
+    <p id="leg76" class="leg"><span>o que vem logo</span></p>
+    <p id="leg77" class="leg"><span>atrás?</span></p>
+    <p id="leg78" class="leg"><span>Padaria, mercado, academia,</span></p>
+    <p id="leg79" class="leg"><span>restaurante aberto até mais</span></p>
+    <p id="leg80" class="leg"><span>tarde.</span></p>
+    <p id="leg81" class="leg"><span>Rua viva de dia</span></p>
+    <p id="leg82" class="leg"><span>e de noite.</span></p>
+    <p id="leg83" class="leg"><span>E quem chega <em>antes</em></span></p>
+    <p id="leg84" class="leg"><span>desse movimento costuma pagar</span></p>
+    <p id="leg85" class="leg"><span>menos do que quem</span></p>
+    <p id="leg86" class="leg"><span>chega depois.</span></p>
+    <p id="leg87" class="leg"><span>Por isso,</span></p>
+    <p id="leg88" class="leg"><span><em>2027</em> não é o</span></p>
+    <p id="leg89" class="leg"><span>ano de esperar.</span></p>
+    <p id="leg90" class="leg"><span>Nem de correr e</span></p>
+    <p id="leg91" class="leg"><span>comprar qualquer coisa.</span></p>
+    <p id="leg92" class="leg"><span>É o ano de</span></p>
+    <p id="leg93" class="leg"><span><em>escolher.</em></span></p>
+    <p id="leg94" class="leg"><span>Estudar a rua,</span></p>
+    <p id="leg95" class="leg"><span>a quadra,</span></p>
+    <p id="leg96" class="leg"><span>quem vai morar ali,</span></p>
+    <p id="leg97" class="leg"><span>o que vai abrir</span></p>
+    <p id="leg98" class="leg"><span>ali,</span></p>
+    <p id="leg99" class="leg"><span>o que a cidade</span></p>
+    <p id="leg100" class="leg"><span>está planejando ali.</span></p>
+    <p id="leg101" class="leg"><span>Não invista na <em>média.</em></span></p>
+    <p id="leg102" class="leg"><span>Invista no <em>endereço.</em></span></p>
+    <p id="leg103" class="leg"><span>Quer saber quais endereços</span></p>
+    <p id="leg104" class="leg"><span>a gente está olhando</span></p>
+    <p id="leg105" class="leg"><span>pra <em>2027?</em></span></p>
+    <p id="leg106" class="leg"><span>Manda <em>2027</em> no direct</span></p>
+    <p id="leg107" class="leg"><span>do <em>@pinciaraimoveis.</em></span></p>
+  </div>
+<audio id="voz-c1" src="assets/voz/c1.mp3" data-start="0.00" data-duration="11.08" data-track-index="4"></audio>
+<audio id="voz-c2" src="assets/voz/c2.mp3" data-start="11.53" data-duration="11.35" data-track-index="4"></audio>
+<audio id="voz-c3" src="assets/voz/c3.mp3" data-start="23.33" data-duration="9.89" data-track-index="4"></audio>
+<audio id="voz-c4" src="assets/voz/c4.mp3" data-start="33.68" data-duration="14.31" data-track-index="4"></audio>
+<audio id="voz-c5" src="assets/voz/c5.mp3" data-start="48.44" data-duration="26.06" data-track-index="4"></audio>
+<audio id="voz-c6" src="assets/voz/c6.mp3" data-start="74.95" data-duration="11.67" data-track-index="4"></audio>
+<audio id="voz-c7" src="assets/voz/c7.mp3" data-start="87.07" data-duration="6.30" data-track-index="4"></audio>
+<audio id="trilha" src="assets/trilha.mp3" data-start="0" data-duration="96.82" data-track-index="5" data-volume="0.35"></audio>
+<audio id="sfx0" src="assets/sfx/tap.wav" data-start="0.00" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx1" src="assets/sfx/tap.wav" data-start="1.36" data-duration="0.06" data-track-index="7"></audio>
+<audio id="sfx2" src="assets/sfx/tap.wav" data-start="4.13" data-duration="0.06" data-track-index="8"></audio>
+<audio id="sfx3" src="assets/sfx/alfinete.wav" data-start="8.44" data-duration="0.15" data-track-index="9"></audio>
+<audio id="sfx4" src="assets/sfx/pop.wav" data-start="8.92" data-duration="0.12" data-track-index="6"></audio>
+<audio id="sfx5" src="assets/sfx/desliza.wav" data-start="11.18" data-duration="0.50" data-track-index="7"></audio>
+<audio id="sfx6" src="assets/sfx/pop.wav" data-start="14.71" data-duration="0.12" data-track-index="8"></audio>
+<audio id="sfx7" src="assets/sfx/tap.wav" data-start="16.55" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx8" src="assets/sfx/tap.wav" data-start="17.09" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx9" src="assets/sfx/pop.wav" data-start="21.99" data-duration="0.12" data-track-index="7"></audio>
+<audio id="sfx10" src="assets/sfx/desliza.wav" data-start="22.98" data-duration="0.50" data-track-index="8"></audio>
+<audio id="sfx11" src="assets/sfx/caneta.wav" data-start="24.97" data-duration="0.35" data-track-index="9"></audio>
+<audio id="sfx12" src="assets/sfx/caneta.wav" data-start="29.09" data-duration="0.35" data-track-index="6"></audio>
+<audio id="sfx13" src="assets/sfx/pop.wav" data-start="30.71" data-duration="0.12" data-track-index="7"></audio>
+<audio id="sfx14" src="assets/sfx/desliza.wav" data-start="33.33" data-duration="0.50" data-track-index="8"></audio>
+<audio id="sfx15" src="assets/sfx/pop.wav" data-start="37.70" data-duration="0.12" data-track-index="9"></audio>
+<audio id="sfx16" src="assets/sfx/pop.wav" data-start="40.26" data-duration="0.12" data-track-index="6"></audio>
+<audio id="sfx17" src="assets/sfx/desliza.wav" data-start="42.00" data-duration="0.50" data-track-index="7"></audio>
+<audio id="sfx18" src="assets/sfx/desliza.wav" data-start="42.72" data-duration="0.50" data-track-index="8"></audio>
+<audio id="sfx19" src="assets/sfx/desliza.wav" data-start="43.62" data-duration="0.50" data-track-index="9"></audio>
+<audio id="sfx20" src="assets/sfx/carimbo.wav" data-start="43.97" data-duration="0.18" data-track-index="6"></audio>
+<audio id="sfx21" src="assets/sfx/pop.wav" data-start="47.64" data-duration="0.12" data-track-index="7"></audio>
+<audio id="sfx22" src="assets/sfx/desliza.wav" data-start="48.09" data-duration="0.50" data-track-index="8"></audio>
+<audio id="sfx23" src="assets/sfx/tap.wav" data-start="50.82" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx24" src="assets/sfx/tap.wav" data-start="53.32" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx25" src="assets/sfx/pop.wav" data-start="62.68" data-duration="0.12" data-track-index="7"></audio>
+<audio id="sfx26" src="assets/sfx/pop.wav" data-start="66.78" data-duration="0.12" data-track-index="8"></audio>
+<audio id="sfx27" src="assets/sfx/pop.wav" data-start="67.42" data-duration="0.12" data-track-index="9"></audio>
+<audio id="sfx28" src="assets/sfx/pop.wav" data-start="67.90" data-duration="0.12" data-track-index="6"></audio>
+<audio id="sfx29" src="assets/sfx/pop.wav" data-start="68.44" data-duration="0.12" data-track-index="7"></audio>
+<audio id="sfx30" src="assets/sfx/carimbo.wav" data-start="71.64" data-duration="0.18" data-track-index="8"></audio>
+<audio id="sfx31" src="assets/sfx/desliza.wav" data-start="74.60" data-duration="0.50" data-track-index="9"></audio>
+<audio id="sfx32" src="assets/sfx/caneta.wav" data-start="77.63" data-duration="0.35" data-track-index="6"></audio>
+<audio id="sfx33" src="assets/sfx/caneta.wav" data-start="79.12" data-duration="0.35" data-track-index="7"></audio>
+<audio id="sfx34" src="assets/sfx/carimbo.wav" data-start="79.47" data-duration="0.18" data-track-index="8"></audio>
+<audio id="sfx35" src="assets/sfx/tap.wav" data-start="80.25" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx36" src="assets/sfx/tap.wav" data-start="81.01" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx37" src="assets/sfx/tap.wav" data-start="82.11" data-duration="0.06" data-track-index="7"></audio>
+<audio id="sfx38" src="assets/sfx/tap.wav" data-start="82.87" data-duration="0.06" data-track-index="8"></audio>
+<audio id="sfx39" src="assets/sfx/tap.wav" data-start="83.95" data-duration="0.06" data-track-index="9"></audio>
+<audio id="sfx40" src="assets/sfx/caneta.wav" data-start="85.21" data-duration="0.35" data-track-index="6"></audio>
+<audio id="sfx41" src="assets/sfx/carimbo.wav" data-start="85.52" data-duration="0.18" data-track-index="7"></audio>
+<audio id="sfx42" src="assets/sfx/desliza.wav" data-start="86.72" data-duration="0.50" data-track-index="8"></audio>
+<audio id="sfx43" src="assets/sfx/pop.wav" data-start="90.39" data-duration="0.12" data-track-index="9"></audio>
+<audio id="sfx44" src="assets/sfx/tap.wav" data-start="92.13" data-duration="0.06" data-track-index="6"></audio>
+<audio id="sfx45" src="assets/sfx/desliza.wav" data-start="93.47" data-duration="0.50" data-track-index="7"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set("#wipe",{x:1200},0.00);
+tl.set("#pin1",{rotation:-45},0.00);
+tl.set("#opostos, #antes",{rotation:-6},0.00);
+tl.set("#bup, #bdn",{scaleY:0.55},0.00);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"power2.inOut"},11.18);
+tl.set("#s1",{opacity:0},11.53);
+tl.set("#s2",{opacity:1},11.53);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"power2.inOut"},22.98);
+tl.set("#s2",{opacity:0},23.33);
+tl.set("#s3",{opacity:1},23.33);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"power2.inOut"},33.33);
+tl.set("#s3",{opacity:0},33.68);
+tl.set("#s4",{opacity:1},33.68);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"power2.inOut"},48.09);
+tl.set("#s4",{opacity:0},48.44);
+tl.set("#s5",{opacity:1},48.44);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"power2.inOut"},74.60);
+tl.set("#s5",{opacity:0},74.95);
+tl.set("#s6",{opacity:1},74.95);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"power2.inOut"},86.72);
+tl.set("#s6",{opacity:0},87.07);
+tl.set("#s7",{opacity:1},87.07);
+tl.fromTo("#wipe",{x:1200},{x:-1200,duration:0.7,ease:"power2.inOut"},93.47);
+tl.set("#s7",{opacity:0},93.82);
+tl.set("#f-vin",{opacity:1},93.82);
+tl.from("#l1",{scale:2.2,opacity:0,duration:0.35,ease:"expo.out"},0.00);
+tl.from("#l2",{scale:2.2,opacity:0,duration:0.35,ease:"expo.out"},1.36);
+tl.from("#l3",{scale:2.2,opacity:0,duration:0.35,ease:"expo.out"},4.13);
+tl.to("#s1 .big, #s1 .big em",{color:"#a8a49b",duration:0.6,ease:"power2.inOut"},5.32);
+tl.from("#mapa1",{y:200,opacity:0,duration:0.5,ease:"power3.out"},7.50);
+tl.from("#pin1",{y:-500,opacity:0,duration:0.45,ease:"bounce.out"},8.14);
+tl.from("#up1",{y:120,opacity:0,duration:0.4,ease:"back.out(2)"},8.92);
+tl.from("#onde1",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},10.18);
+tl.fromTo("#linha2",{strokeDashoffset:1600},{strokeDashoffset:0,duration:5.02,ease:"none"},11.53);
+tl.from("#parc",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},14.71);
+tl.from("#w-seg",{x:-300,opacity:0,duration:0.3,ease:"power3.out"},16.55);
+tl.from("#w-esp",{x:-300,opacity:0,duration:0.3,ease:"power3.out"},17.09);
+tl.from("#w-dep",{x:-300,opacity:0,duration:0.3,ease:"power3.out"},17.09);
+tl.to("#pilha",{opacity:0,duration:0.3,ease:"power2.inOut"},19.83);
+tl.from("#med2",{y:60,opacity:0,duration:0.4,ease:"power3.out"},20.13);
+tl.from("#q2",{scale:0,rotation:-30,duration:0.4,ease:"back.out(2.5)"},21.99);
+tl.from("#na3",{y:40,opacity:0,duration:0.35,ease:"power3.out"},23.38);
+tl.from("#risca3",{scaleX:0,duration:0.3,ease:"power2.out"},24.97);
+tl.from("#end3",{scale:0.4,opacity:0,duration:0.45,ease:"back.out(1.7)"},25.61);
+tl.from("#barras3",{y:80,opacity:0,duration:0.4,ease:"power3.out"},26.43);
+tl.to("#bdn",{scaleY:0.2,duration:0.8,ease:"power2.out"},27.23);
+tl.to("#bup",{scaleY:1,duration:0.8,ease:"power2.out"},28.57);
+tl.from("#med3",{scaleX:0,opacity:0,duration:0.5,ease:"power2.out"},29.09);
+tl.from("#morno",{scale:0.4,opacity:0,duration:0.4,ease:"back.out(1.7)"},30.71);
+tl.from("#sp",{y:-60,opacity:0,duration:0.4,ease:"power3.out"},33.73);
+tl.from("#juros4",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},34.72);
+tl.from("#pa, #pb",{y:300,opacity:0,stagger:0.1,duration:0.5,ease:"power3.out"},34.92);
+tl.set("#ja0",{background:"#ffbb00"},37.70);
+tl.set("#jb0",{background:"#2a3550"},40.26);
+tl.set("#ja1",{background:"#ffbb00"},37.74);
+tl.set("#jb1",{background:"#2a3550"},40.33);
+tl.set("#ja2",{background:"#ffbb00"},37.78);
+tl.set("#jb2",{background:"#2a3550"},40.40);
+tl.set("#ja3",{background:"#ffbb00"},37.82);
+tl.set("#jb3",{background:"#2a3550"},40.47);
+tl.set("#ja4",{background:"#ffbb00"},37.86);
+tl.set("#jb4",{background:"#2a3550"},40.54);
+tl.set("#ja5",{background:"#ffbb00"},37.90);
+tl.set("#jb5",{background:"#2a3550"},40.61);
+tl.set("#ja6",{background:"#ffbb00"},37.94);
+tl.set("#jb6",{background:"#2a3550"},40.68);
+tl.set("#ja7",{background:"#ffbb00"},37.98);
+tl.set("#jb7",{background:"#2a3550"},40.75);
+tl.set("#ja8",{background:"#ffbb00"},38.02);
+tl.set("#jb8",{background:"#2a3550"},40.82);
+tl.set("#ja9",{background:"#ffbb00"},38.06);
+tl.set("#jb9",{background:"#2a3550"},40.89);
+tl.set("#ja10",{background:"#ffbb00"},38.10);
+tl.set("#jb10",{background:"#2a3550"},40.96);
+tl.set("#ja11",{background:"#ffbb00"},38.14);
+tl.set("#jb11",{background:"#2a3550"},41.03);
+tl.set("#ja12",{background:"#ffbb00"},38.18);
+tl.set("#jb12",{background:"#2a3550"},41.10);
+tl.set("#ja13",{background:"#ffbb00"},38.22);
+tl.set("#jb13",{background:"#2a3550"},41.17);
+tl.set("#ja14",{background:"#ffbb00"},38.26);
+tl.set("#jb14",{background:"#2a3550"},41.24);
+tl.set("#ja15",{background:"#ffbb00"},38.30);
+tl.set("#jb15",{background:"#2a3550"},41.31);
+tl.set("#ja16",{background:"#ffbb00"},38.34);
+tl.set("#jb16",{background:"#2a3550"},41.38);
+tl.set("#ja17",{background:"#ffbb00"},38.38);
+tl.set("#jb17",{background:"#2a3550"},41.45);
+tl.set("#ja18",{background:"#ffbb00"},38.42);
+tl.set("#jb18",{background:"#2a3550"},41.52);
+tl.set("#ja19",{background:"#ffbb00"},38.46);
+tl.set("#jb19",{background:"#2a3550"},41.59);
+tl.set("#ja20",{background:"#ffbb00"},38.50);
+tl.set("#jb20",{background:"#2a3550"},41.66);
+tl.set("#ja21",{background:"#ffbb00"},38.54);
+tl.set("#jb21",{background:"#2a3550"},41.73);
+tl.set("#ja22",{background:"#ffbb00"},38.58);
+tl.set("#jb22",{background:"#2a3550"},41.80);
+tl.set("#ja23",{background:"#ffbb00"},38.62);
+tl.set("#jb23",{background:"#2a3550"},41.87);
+tl.from("#tag-a",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},37.70);
+tl.from("#tag-b",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},40.26);
+tl.from("#t-cid",{x:-1100,duration:0.3,ease:"power3.out"},42.00);
+tl.from("#t-ano",{x:-1100,duration:0.3,ease:"power3.out"},42.72);
+tl.from("#t-jur",{x:-1100,duration:0.3,ease:"power3.out"},43.62);
+tl.from("#opostos",{scale:2.5,opacity:0,duration:0.3,ease:"back.out(2)"},43.82);
+tl.to("#tiras4",{opacity:0,duration:0.3,ease:"power2.inOut"},44.74);
+tl.from("#onde4",{scale:0.4,opacity:0,duration:0.4,ease:"back.out(1.7)"},47.64);
+tl.from("#nit",{y:-60,opacity:0,duration:0.4,ease:"power3.out"},48.49);
+tl.from("#bar41",{scaleX:0,duration:0.7,ease:"power3.out"},50.82);
+tl.from("#lab41",{opacity:0,x:-40,duration:0.3,ease:"power3.out"},50.82);
+tl.from("#bar5",{scaleX:0,duration:0.5,ease:"power3.out"},53.32);
+tl.from("#lab5",{opacity:0,x:-40,duration:0.3,ease:"power3.out"},53.32);
+tl.from("#dn",{y:80,opacity:0,duration:0.4,ease:"power3.out"},54.02);
+tl.to("#dn",{backgroundColor:"#1f2d4a",duration:0.5,ease:"power2.inOut"},54.90);
+tl.to("#sol",{y:260,opacity:0,duration:0.5,ease:"power2.inOut"},54.90);
+tl.from("#lua",{y:-200,opacity:0,duration:0.5,ease:"power3.out"},54.90);
+tl.to("#dn-txt",{color:"#f4f1ea",duration:0.4,ease:"power2.inOut"},54.90);
+tl.set("#dn-a",{opacity:0},54.90).set("#dn-b",{opacity:1},54.90);
+tl.to("#g5a",{opacity:0,duration:0.35,ease:"power2.inOut"},56.74);
+tl.from("#g5b",{y:80,opacity:0,duration:0.4,ease:"power3.out"},56.94);
+tl.to("#cnt",{textContent:35,snap:{textContent:1},duration:1,ease:"power2.out"},57.26);
+tl.from("#x2",{scale:0.4,opacity:0,duration:0.4,ease:"back.out(1.7)"},62.68);
+tl.to("#g5b",{opacity:0,duration:0.35,ease:"power2.inOut"},63.82);
+tl.from("#g5c",{opacity:0,duration:0.35,ease:"power3.out"},64.02);
+tl.from("#k0",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},66.78);
+tl.from("#k1",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},67.42);
+tl.from("#k2",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},67.90);
+tl.from("#k3",{scale:0.4,opacity:0,duration:0.35,ease:"back.out(1.7)"},68.44);
+tl.from("#viva",{y:60,opacity:0,duration:0.4,ease:"power3.out"},69.52);
+tl.from("#antes",{scale:2,opacity:0,duration:0.4,ease:"back.out(2)"},71.54);
+tl.from("#e0",{x:600,opacity:0,duration:0.35,ease:"power3.out"},77.07);
+tl.from("#e1",{x:600,opacity:0,duration:0.35,ease:"power3.out"},77.83);
+tl.from("#e2",{x:600,opacity:0,duration:0.35,ease:"power3.out"},79.47);
+tl.from("#r0",{scaleX:0,duration:0.3,ease:"power2.out"},77.63);
+tl.from("#r1",{scaleX:0,duration:0.3,ease:"power2.out"},79.12);
+tl.to("#e2",{backgroundColor:"#ffbb00",scale:1.08,duration:0.3,ease:"power2.inOut"},79.47);
+tl.from("#ck0",{x:-80,opacity:0,duration:0.3,ease:"power3.out"},80.25);
+tl.from("#ck1",{x:-80,opacity:0,duration:0.3,ease:"power3.out"},81.01);
+tl.from("#ck2",{x:-80,opacity:0,duration:0.3,ease:"power3.out"},82.11);
+tl.from("#ck3",{x:-80,opacity:0,duration:0.3,ease:"power3.out"},82.87);
+tl.from("#ck4",{x:-80,opacity:0,duration:0.3,ease:"power3.out"},83.95);
+tl.from("#fim6",{y:1920,duration:0.45,ease:"power3.inOut"},84.71);
+tl.from("#fim-a",{y:80,opacity:0,duration:0.4,ease:"power3.out"},84.91);
+tl.from("#risca6",{scaleX:0,duration:0.3,ease:"power2.out"},85.21);
+tl.from("#fim-b",{scale:0.4,opacity:0,duration:0.45,ease:"back.out(1.7)"},85.37);
+tl.from("#logo7",{y:-60,opacity:0,duration:0.5,ease:"power3.out"},87.12);
+tl.from("#cta-a",{y:60,opacity:0,duration:0.4,ease:"power3.out"},87.17);
+tl.from("#cta-b",{scale:0.4,opacity:0,duration:0.4,ease:"back.out(1.7)"},90.39);
+tl.from("#cta-c",{scale:0.4,opacity:0,duration:0.4,ease:"back.out(1.7)"},92.13);
+tl.set("#leg0",{opacity:1},0.00).set("#leg0",{opacity:0},0.90);
+tl.set("#leg1",{opacity:1},0.90).set("#leg1",{opacity:0},2.38);
+tl.set("#leg2",{opacity:1},2.38).set("#leg2",{opacity:0},3.06);
+tl.set("#leg3",{opacity:1},3.06).set("#leg3",{opacity:0},3.72);
+tl.set("#leg4",{opacity:1},3.72).set("#leg4",{opacity:0},4.82);
+tl.set("#leg5",{opacity:1},4.82).set("#leg5",{opacity:0},5.60);
+tl.set("#leg6",{opacity:1},5.60).set("#leg6",{opacity:0},7.02);
+tl.set("#leg7",{opacity:1},7.02).set("#leg7",{opacity:0},7.50);
+tl.set("#leg8",{opacity:1},7.50).set("#leg8",{opacity:0},8.06);
+tl.set("#leg9",{opacity:1},8.06).set("#leg9",{opacity:0},8.92);
+tl.set("#leg10",{opacity:1},8.92).set("#leg10",{opacity:0},9.62);
+tl.set("#leg11",{opacity:1},9.62).set("#leg11",{opacity:0},9.86);
+tl.set("#leg12",{opacity:1},9.86).set("#leg12",{opacity:0},10.48);
+tl.set("#leg13",{opacity:1},10.48).set("#leg13",{opacity:0},11.26);
+tl.set("#leg14",{opacity:1},11.53).set("#leg14",{opacity:0},11.95);
+tl.set("#leg15",{opacity:1},11.95).set("#leg15",{opacity:0},12.75);
+tl.set("#leg16",{opacity:1},12.75).set("#leg16",{opacity:0},13.47);
+tl.set("#leg17",{opacity:1},13.47).set("#leg17",{opacity:0},14.67);
+tl.set("#leg18",{opacity:1},14.67).set("#leg18",{opacity:0},15.75);
+tl.set("#leg19",{opacity:1},15.75).set("#leg19",{opacity:0},16.35);
+tl.set("#leg20",{opacity:1},16.35).set("#leg20",{opacity:0},17.09);
+tl.set("#leg21",{opacity:1},17.09).set("#leg21",{opacity:0},18.43);
+tl.set("#leg22",{opacity:1},18.43).set("#leg22",{opacity:0},19.49);
+tl.set("#leg23",{opacity:1},19.49).set("#leg23",{opacity:0},20.09);
+tl.set("#leg24",{opacity:1},20.09).set("#leg24",{opacity:0},20.83);
+tl.set("#leg25",{opacity:1},20.83).set("#leg25",{opacity:0},21.53);
+tl.set("#leg26",{opacity:1},21.53).set("#leg26",{opacity:0},21.99);
+tl.set("#leg27",{opacity:1},21.99).set("#leg27",{opacity:0},23.05);
+tl.set("#leg28",{opacity:1},23.33).set("#leg28",{opacity:0},24.51);
+tl.set("#leg29",{opacity:1},24.51).set("#leg29",{opacity:0},24.97);
+tl.set("#leg30",{opacity:1},24.97).set("#leg30",{opacity:0},26.17);
+tl.set("#leg31",{opacity:1},26.17).set("#leg31",{opacity:0},26.79);
+tl.set("#leg32",{opacity:1},26.79).set("#leg32",{opacity:0},28.05);
+tl.set("#leg33",{opacity:1},28.05).set("#leg33",{opacity:0},28.47);
+tl.set("#leg34",{opacity:1},28.47).set("#leg34",{opacity:0},29.09);
+tl.set("#leg35",{opacity:1},29.09).set("#leg35",{opacity:0},29.91);
+tl.set("#leg36",{opacity:1},29.91).set("#leg36",{opacity:0},30.71);
+tl.set("#leg37",{opacity:1},30.71).set("#leg37",{opacity:0},31.47);
+tl.set("#leg38",{opacity:1},31.47).set("#leg38",{opacity:0},31.99);
+tl.set("#leg39",{opacity:1},31.99).set("#leg39",{opacity:0},32.81);
+tl.set("#leg40",{opacity:1},32.81).set("#leg40",{opacity:0},33.29);
+tl.set("#leg41",{opacity:1},33.68).set("#leg41",{opacity:0},34.46);
+tl.set("#leg42",{opacity:1},34.46).set("#leg42",{opacity:0},35.14);
+tl.set("#leg43",{opacity:1},35.14).set("#leg43",{opacity:0},35.90);
+tl.set("#leg44",{opacity:1},35.90).set("#leg44",{opacity:0},36.82);
+tl.set("#leg45",{opacity:1},36.82).set("#leg45",{opacity:0},38.00);
+tl.set("#leg46",{opacity:1},38.00).set("#leg46",{opacity:0},38.44);
+tl.set("#leg47",{opacity:1},38.44).set("#leg47",{opacity:0},39.34);
+tl.set("#leg48",{opacity:1},39.34).set("#leg48",{opacity:0},40.00);
+tl.set("#leg49",{opacity:1},40.00).set("#leg49",{opacity:0},41.34);
+tl.set("#leg50",{opacity:1},41.34).set("#leg50",{opacity:0},41.70);
+tl.set("#leg51",{opacity:1},41.70).set("#leg51",{opacity:0},42.56);
+tl.set("#leg52",{opacity:1},42.56).set("#leg52",{opacity:0},43.08);
+tl.set("#leg53",{opacity:1},43.08).set("#leg53",{opacity:0},43.82);
+tl.set("#leg54",{opacity:1},43.82).set("#leg54",{opacity:0},44.74);
+tl.set("#leg55",{opacity:1},44.74).set("#leg55",{opacity:0},45.24);
+tl.set("#leg56",{opacity:1},45.24).set("#leg56",{opacity:0},46.40);
+tl.set("#leg57",{opacity:1},46.40).set("#leg57",{opacity:0},47.53);
+tl.set("#leg58",{opacity:1},47.53).set("#leg58",{opacity:0},48.08);
+tl.set("#leg59",{opacity:1},48.44).set("#leg59",{opacity:0},49.14);
+tl.set("#leg60",{opacity:1},49.14).set("#leg60",{opacity:0},49.56);
+tl.set("#leg61",{opacity:1},49.56).set("#leg61",{opacity:0},51.50);
+tl.set("#leg62",{opacity:1},51.50).set("#leg62",{opacity:0},52.56);
+tl.set("#leg63",{opacity:1},52.56).set("#leg63",{opacity:0},53.49);
+tl.set("#leg64",{opacity:1},53.49).set("#leg64",{opacity:0},53.82);
+tl.set("#leg65",{opacity:1},53.82).set("#leg65",{opacity:0},54.46);
+tl.set("#leg66",{opacity:1},54.46).set("#leg66",{opacity:0},56.30);
+tl.set("#leg67",{opacity:1},56.30).set("#leg67",{opacity:0},57.26);
+tl.set("#leg68",{opacity:1},57.26).set("#leg68",{opacity:0},59.70);
+tl.set("#leg69",{opacity:1},59.70).set("#leg69",{opacity:0},61.70);
+tl.set("#leg70",{opacity:1},61.70).set("#leg70",{opacity:0},62.44);
+tl.set("#leg71",{opacity:1},62.44).set("#leg71",{opacity:0},63.04);
+tl.set("#leg72",{opacity:1},63.04).set("#leg72",{opacity:0},63.76);
+tl.set("#leg73",{opacity:1},63.76).set("#leg73",{opacity:0},64.02);
+tl.set("#leg74",{opacity:1},64.02).set("#leg74",{opacity:0},64.66);
+tl.set("#leg75",{opacity:1},64.66).set("#leg75",{opacity:0},65.66);
+tl.set("#leg76",{opacity:1},65.66).set("#leg76",{opacity:0},66.12);
+tl.set("#leg77",{opacity:1},66.12).set("#leg77",{opacity:0},66.78);
+tl.set("#leg78",{opacity:1},66.78).set("#leg78",{opacity:0},68.44);
+tl.set("#leg79",{opacity:1},68.44).set("#leg79",{opacity:0},69.18);
+tl.set("#leg80",{opacity:1},69.18).set("#leg80",{opacity:0},69.52);
+tl.set("#leg81",{opacity:1},69.52).set("#leg81",{opacity:0},70.32);
+tl.set("#leg82",{opacity:1},70.32).set("#leg82",{opacity:0},71.16);
+tl.set("#leg83",{opacity:1},71.16).set("#leg83",{opacity:0},71.72);
+tl.set("#leg84",{opacity:1},71.72).set("#leg84",{opacity:0},73.12);
+tl.set("#leg85",{opacity:1},73.12).set("#leg85",{opacity:0},73.68);
+tl.set("#leg86",{opacity:1},73.68).set("#leg86",{opacity:0},74.52);
+tl.set("#leg87",{opacity:1},74.95).set("#leg87",{opacity:0},75.25);
+tl.set("#leg88",{opacity:1},75.25).set("#leg88",{opacity:0},76.67);
+tl.set("#leg89",{opacity:1},76.67).set("#leg89",{opacity:0},77.63);
+tl.set("#leg90",{opacity:1},77.63).set("#leg90",{opacity:0},78.23);
+tl.set("#leg91",{opacity:1},78.23).set("#leg91",{opacity:0},79.09);
+tl.set("#leg92",{opacity:1},79.09).set("#leg92",{opacity:0},79.47);
+tl.set("#leg93",{opacity:1},79.47).set("#leg93",{opacity:0},79.88);
+tl.set("#leg94",{opacity:1},79.88).set("#leg94",{opacity:0},80.97);
+tl.set("#leg95",{opacity:1},80.97).set("#leg95",{opacity:0},81.71);
+tl.set("#leg96",{opacity:1},81.71).set("#leg96",{opacity:0},82.63);
+tl.set("#leg97",{opacity:1},82.63).set("#leg97",{opacity:0},83.05);
+tl.set("#leg98",{opacity:1},83.05).set("#leg98",{opacity:0},83.31);
+tl.set("#leg99",{opacity:1},83.31).set("#leg99",{opacity:0},83.67);
+tl.set("#leg100",{opacity:1},83.67).set("#leg100",{opacity:0},84.71);
+tl.set("#leg101",{opacity:1},84.71).set("#leg101",{opacity:0},85.37);
+tl.set("#leg102",{opacity:1},85.37).set("#leg102",{opacity:0},86.65);
+tl.set("#leg103",{opacity:1},87.07).set("#leg103",{opacity:0},88.25);
+tl.set("#leg104",{opacity:1},88.25).set("#leg104",{opacity:0},88.91);
+tl.set("#leg105",{opacity:1},88.91).set("#leg105",{opacity:0},90.39);
+tl.set("#leg106",{opacity:1},90.39).set("#leg106",{opacity:0},92.09);
+tl.set("#leg107",{opacity:1},92.09).set("#leg107",{opacity:0},93.49);
+window.__timelines["main"] = tl;
+</script>
+<script type="module">
+import { iniciar } from "./assets/pinciara3d.js";
+iniciar(document.getElementById("palco"), [{ cena: "vinheta", inicio: 93.82, dur: 3.0, tema: "escuro" }]);
+</script>
+</body>
+</html>

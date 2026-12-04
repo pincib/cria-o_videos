@@ -1,0 +1,87 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f4f1ea; }
+#root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Montserrat", sans-serif;
+  background: #f4f1ea; color: #1f2d4a; }
+:root { --ouro: #ffbb00; --marinho: #1f2d4a; --papel: #f4f1ea; --cinza: #a8a49b; }
+em { font-style: normal; color: var(--ouro); }
+
+.cena { position: absolute; inset: 0; opacity: 0; background: var(--papel); }
+#wipe { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; background: var(--marinho); z-index: 20;
+  border-left: 18px solid var(--ouro); }
+
+/* tipografia */
+.big { position: absolute; left: 0; right: 0; text-align: center; font-family: "Archivo Black"; font-size: 170px; line-height: 1; letter-spacing: -.02em; }
+.mid { position: absolute; left: 60px; right: 60px; text-align: center; font-family: "Archivo Black"; font-size: 96px; line-height: 1.05; }
+.mid.cinza { color: var(--cinza); }
+.mid.claro { color: var(--papel); }
+.rotulo { position: absolute; left: 0; right: 0; text-align: center; font-family: "Space Mono"; font-weight: 700; font-size: 46px; letter-spacing: .25em; }
+.chip { position: absolute; padding: 14px 30px; background: var(--marinho); color: var(--papel); font-family: "Archivo Black"; font-size: 46px;
+  border-radius: 10px; white-space: nowrap; box-shadow: 0 10px 24px rgba(31,45,74,.25); }
+.chip.ouro { background: var(--ouro); color: var(--marinho); }
+.risca { position: absolute; left: -2%; right: -2%; top: 50%; height: 14px; margin-top: -7px; background: #c62a1f; transform-origin: left center; }
+.risca.ouro { background: var(--ouro); }
+.rel { position: relative; display: inline-block; }
+.q { position: absolute; right: 90px; top: 1120px; font-family: "Archivo Black"; font-size: 260px; color: var(--ouro); line-height: 1; }
+
+/* cena 1 */
+.mapa { position: absolute; left: 110px; top: 900px; width: 860px; height: 420px; }
+.mapa svg { width: 100%; height: 100%; }
+.up { position: absolute; right: 60px; top: 40px; font-size: 140px; color: var(--ouro); line-height: 1; }
+.pin { position: absolute; left: 470px; top: 860px; width: 120px; height: 120px; background: var(--ouro);
+  border-radius: 50% 50% 50% 0; box-shadow: 0 12px 20px rgba(0,0,0,.3); }
+.pin::after { content: ""; position: absolute; left: 36px; top: 36px; width: 48px; height: 48px; border-radius: 50%; background: var(--marinho); }
+
+/* cena 2 */
+.graf { position: absolute; left: 90px; top: 300px; width: 900px; height: 460px; }
+#pilha .mid { text-align: left; }
+
+/* cena 3 */
+#barras3 { position: absolute; inset: 0; }
+.col { position: absolute; top: 560px; width: 280px; height: 700px; }
+.barra { position: absolute; left: 0; bottom: 70px; width: 100%; height: 630px; border-radius: 12px 12px 0 0; transform-origin: bottom center; }
+.barra.ouro { background: var(--ouro); } .barra.cinza { background: var(--cinza); }
+.col span { position: absolute; bottom: 0; left: -40px; right: -40px; text-align: center; font-family: "Space Mono"; font-weight: 700; font-size: 36px; }
+.media { position: absolute; left: 130px; width: 820px; top: 860px; border-top: 10px dashed var(--marinho); transform-origin: left center; }
+.media span { position: absolute; right: 0; top: -70px; font-family: "Archivo Black"; font-size: 44px; }
+
+/* cena 4 */
+.predio { position: absolute; top: 540px; width: 340px; height: 800px; background: var(--marinho); border-radius: 8px 8px 0 0; padding: 50px 34px; }
+.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 22px; }
+.grade i { display: block; height: 90px; background: #e9e2c8; border-radius: 4px; }
+#pa .grade i { background: #3a4d74; }
+.tira { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 40px; background: var(--papel);
+  font-family: "Archivo Black"; font-size: 84px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.carimbo { position: absolute; left: 0; right: 0; margin: 0 auto; top: 1080px; width: max-content; padding: 16px 40px; border: 12px solid #c62a1f;
+  color: #c62a1f; font-family: "Archivo Black"; font-size: 72px; line-height: 1.05; text-align: center; background: rgba(244,241,234,.92); }
+
+/* cena 5 */
+.linha-b { position: absolute; left: 90px; right: 90px; height: 120px; }
+.linha-b span { font-family: "Space Mono"; font-weight: 700; font-size: 36px; }
+.trilho { position: absolute; left: 0; right: 200px; top: 56px; height: 56px; background: #e3ddd0; border-radius: 28px; overflow: hidden; }
+.enche { height: 100%; background: var(--marinho); transform-origin: left center; border-radius: 28px; }
+.enche.cinza { background: var(--cinza); }
+.linha-b b { position: absolute; right: 0; top: 30px; font-family: "Archivo Black"; font-size: 84px; line-height: 1; }
+.dn { position: absolute; left: 90px; right: 90px; top: 700px; height: 440px; border-radius: 24px; background: #fde7a6; overflow: hidden; }
+.astro { position: absolute; left: 340px; top: 70px; width: 220px; height: 220px; border-radius: 50%; background: var(--ouro); }
+.astro.lua { background: #efe9d6; box-shadow: inset -40px -10px 0 #c9c1a8; }
+.dn-txt { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font-family: "Archivo Black"; font-size: 64px; }
+.dn-txt span { position: absolute; left: 0; right: 0; bottom: 0; }
+#g5b .num { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: "Archivo Black"; font-size: 340px; line-height: 1; }
+#g5b .sub { position: absolute; left: 0; right: 0; top: 720px; text-align: center; font-family: "Archivo Black"; font-size: 60px; line-height: 1.1; }
+.card { position: absolute; width: 410px; height: 200px; background: #fff; border-radius: 18px; border-bottom: 14px solid var(--ouro);
+  display: flex; align-items: center; justify-content: center; font-family: "Archivo Black"; font-size: 44px; box-shadow: 0 12px 28px rgba(31,45,74,.18); }
+
+/* cena 6 */
+.opcao { position: absolute; left: 140px; right: 140px; height: 140px; border: 6px solid var(--marinho); border-radius: 18px;
+  display: flex; align-items: center; justify-content: center; font-family: "Archivo Black"; font-size: 80px; background: var(--papel); }
+.lista { position: absolute; left: 150px; top: 800px; font-family: "Archivo Black"; font-size: 54px; line-height: 1.55; }
+.painel, .painel-fixo { background: var(--marinho) !important; }
+.painel { position: absolute; inset: 0; }
+.logo { position: absolute; left: 340px; top: 220px; width: 400px; }
+
+/* legenda: baixa (~79%), curta, chave em dourado */
+.leg { position: absolute; left: 0; right: 0; top: 1470px; text-align: center; opacity: 0; white-space: nowrap; }
+.leg span { display: inline-block; background: var(--marinho); color: var(--papel); font-weight: 800; font-size: 54px; line-height: 1.15;
+  padding: 12px 30px; border-radius: 14px; border: 4px solid var(--ouro); }
+#legendas { position: absolute; inset: 0; z-index: 30; }
+#palco { position: absolute; inset: 0; width: 1080px; height: 1920px; }
